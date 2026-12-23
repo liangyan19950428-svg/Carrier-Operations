@@ -4,6 +4,8 @@ Carrier Operations adds a designable aviation force to Terra Invicta. Carriers t
 
 [b]Version 0.12.3 public beta. Target game version: 1.0.65. English and Simplified Chinese follow your selected game language.[/b]
 
+[url=https://github.com/liangyan19950428-svg/Carrier-Operations/issues/new/choose]Report a bug or suggest a change[/url] · [url=https://github.com/liangyan19950428-svg/Carrier-Operations]GitHub repository[/url]
+
 Fixed a crash when fleets evaluate surface landing sites, including during AI planning. Updated the ship designer integration for saved aircraft designs and baselines.
 
 [h2]Installation[/h2]
@@ -57,4 +59,6 @@ The first faction to proactively clear debris in an Earth interface orbit earns 
 [h2]Public beta[/h2]
 Human AI factions have purchasing, replacement and maintenance logic for aviation forces. This part has not yet received full campaign validation; reports on long-term behavior and balance are welcome. Combat-strength estimates and aviation economics will continue to be refined.
 
-For bug reports, include game and mod versions, other enabled mods, reproduction steps, and the relevant save and Player.log. Ship models reuse assets from the base game. Aviation facility layout artwork and some function icons were created with AI assistance.
+When opening a GitHub issue, include the game, mod and UMM versions, other enabled mods and steps to reproduce the problem. For crashes, paste the first relevant exception and stack trace from Player.log. Remove personal details and keep full logs and saves private.
+
+Ship models reuse assets from the base game. Aviation facility layout artwork and some function icons were created with AI assistance.
