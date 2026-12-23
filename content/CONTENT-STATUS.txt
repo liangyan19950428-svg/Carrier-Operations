@@ -1,0 +1,22 @@
+Carrier Operations: development content only
+
+Templates and Chinese/English localization are generated in dev/.
+No installed game, Workshop item, or save is modified by the generator.
+content-manifest.json is the packaging authority: defaultLoadEnabled is false.
+Do not ship these templates as verified carrier gameplay yet. Runtime 0.6 implements
+designer, hangar slots, inventory, mass/MC, paid construction, launch, settlement,
+paid shipyard service and embedded-save integration; these require live-game validation.
+Runtime 0.12 implements transfers, aircraft and carrier refits, and human AI aviation procurement; in-game validation remains required.
+
+Each hangar is one ordinary utility module; old service templates remain zero-cost
+compatibility placeholders. Runtime supplies hull restrictions, aircraft, MC and replenishment.
+The command bridge keeps ReduceFleetMCConsumption as its first and only vanilla rule.
+Its ECM/targeting support is defined separately for runtime implementation.
+Aircraft noShipyardBuild=true is intentional; a separate design-only interface is required.
+Equipment policy denies unlisted equipment; 38 open-cycle drive families, 23 power plants and upgraded batteries/heat sinks are included.
+Four minimal design recipes validate availability and mounting, not live game behavior.
+
+All 221 new template IDs begin CO_. Existing vanilla templates are not replaced.
+The same-tier human carrier models and STO aircraft are installed-game references, not copied assets.
+Provisional fields are listed per template in the manifest. Numbers in this content are
+development data, not measured battle balance or evidence of successful game loading.

@@ -1,0 +1,8 @@
+TIBatteryTemplate.displayName.CO_FighterLithiumIonBattery=Aircraft Lithium-Ion Battery
+TIBatteryTemplate.description.CO_FighterLithiumIonBattery=A compact energy store using a gel electrolyte to transfer ions. Occupies one utility slot and is exclusive to carrier aircraft. Unlocked by the first Carrier Strike Craft project.
+TIBatteryTemplate.displayName.CO_FighterGrapheneBattery=Aircraft Graphene Battery
+TIBatteryTemplate.description.CO_FighterGrapheneBattery=Graphene electrodes improve energy density and recharge rate. Occupies one utility slot and is exclusive to carrier aircraft. Requires the corresponding energy-storage project.
+TIBatteryTemplate.displayName.CO_FighterQuantumBattery=Aircraft Quantum Battery
+TIBatteryTemplate.description.CO_FighterQuantumBattery=Stores energy in electronic excitations with reduced electrochemical losses. Occupies one utility slot and is exclusive to carrier aircraft. Requires the corresponding energy-storage project.
+TIBatteryTemplate.displayName.CO_FighterSuperconductingCoilBattery=Aircraft Superconducting Coil Battery
+TIBatteryTemplate.description.CO_FighterSuperconductingCoilBattery=Superconducting coils store energy in a magnetic field with high density and rapid recharging. Occupies one utility slot and is exclusive to carrier aircraft. Requires the corresponding energy-storage project.

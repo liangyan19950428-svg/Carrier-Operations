@@ -1,0 +1,59 @@
+Carrier Operations 0.7.0 — dedicated aircraft AI adapter
+
+AircraftFlightAI dispatches the native CombatShipBehaviourTree.Update through a
+Harmony prefix only for an exact live CombatAircraftRegistry binding. Native
+combatAIControl owns authority. There is no new ShipRole enum or strategic ship.
+AircraftRoleUi exposes the aircraft-only Carrier Strike role in the native
+designer and role strings, while preserving a valid SS_Interceptor value in new
+designs and the simulator. Existing live aircraft dispatch by exact registration.
+The tactical launch panel shows a read-only phase for selected friendly aircraft;
+its control button reuses native SetAIControlCommand/ReleaseAIControlCommand,
+including Guardian management. Mixed group selections filter out ordinary ships.
+This display does not instantiate a Flight, choose a target or write navigation.
+
+FlightPlanner is the independent km / km-s / km-s2 policy core. Runtime converts
+the native 0.05 units/km scale, supplies observed target motion and actual craft
+acceleration/dv/rotation delay. Only friendly formation waypoints are consulted.
+AircraftNavigation writes the next uncommitted AdjustableWaypoint, never the
+current physical state or already-committed leg. Its 10-second interval patches
+are scoped to temporary mod aircraft; ordinary ships retain native intervals.
+Rotation may require multiple segments. Native collision avoidance takes priority.
+
+AircraftWeapons closes the attack gate synchronously at registration/AI activation
+because native weapons update before the behaviour tree. Native Offense mode,
+range, arc, ammo, cooldown, ECM and damage checks remain. Acquisition filters the
+native result; it does not manufacture one. Dedicated point defense is preserved.
+
+Native AI-off, waypoint manipulation and player movement/target/weapon commands
+return individual craft to manual authority. Saved weapon modes are restored only
+if still equal to the AI's last write. AI-issued disengage is canceled on handoff;
+explicit player disengage is preserved. Phase and release start survive toggles.
+General equipment commands, such as radiator operation, do not force handoff.
+
+Manual input provenance (2026-10-27 fix): native BeginInputHandling is invoked
+by mouse hover, so it MUST NOT revoke AI ownership. Waypoint UI movement,
+rotation and reset handlers establish a scoped map of candidate waypoints;
+ownership transfers only when one of those actual waypoints is edited. Batch
+edits affect the owners of edited points, not every selected ship automatically.
+SetWeaponModeAction is also shared with target-departure and salvo housekeeping;
+only the weapon UI's ChangeFireMode scope marks its actions as player input.
+Fuel exhaustion's native cancellation commands run in a maintenance scope.
+Scopes restore through Harmony finalizers. Actual ownership loss logs aircraft
+ID and reason, and the selected-aircraft status displays the reason. Faults still
+stop AI and do not automatically re-enable it.
+
+Formation -> Approach -> WeaponRelease -> LateralEgress -> ArmoredCoast.
+Trigger 1000km predicted next waypoint; actual fire gate 600km; release timeout12s.
+Limit speed using actual turn/control delay, 80% thrust and remaining dv reserve.
+Safety uses 400km hard line, 450km preferred envelope; coast requires minimum420km
+over180s against observed tracks and currently increasing separation >=0.1km/s.
+Safety is a local estimate, not a guarantee against future enemy commands.
+Update decisions every simulated second; scan threatening projectiles every10s.
+Do not use native AllStop for lateral escape. No magical dodge, turn or velocity.
+Native disengagement time/distance and single-wave inventory rules stay in force.
+
+Validation: strict C#5 compilation, native source/IL contracts, independent Python
+protocol and kinematics models. No Unity execution, live Harmony application or
+combat validation yet. New C# regression fixtures are compilation-only because of
+the established Windows AppControl restriction. Reports reside under
+work/aircraft-ai-20261022 and are deliberately excluded from player packages.

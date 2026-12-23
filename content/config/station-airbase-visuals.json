@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "status": "content-and-icon-bindings-implemented; gameplay-validation-pending",
+  "gameBaseline": "1.0.53b",
+  "stationGameplayImplemented": true,
+  "installed": false,
+  "modelPolicy": "Reference installed vanilla orbital prefabs; do not redistribute or mutate the original asset bundles.",
+  "iconPolicy": "Catalog and detail panels retain the aviation badge and UI grade overlay. Completed management-grid facilities use six original transparent overhead sprites, with distinct orbital and surface silhouettes and structural progression by tier. Empty and construction cells retain native artwork.",
+  "customIconLogicalSize": 512,
+  "customIconPixelsPerUnitAtLogicalSize": 100,
+  "modules": [
+    {
+      "templateId": "CO_OrbitalAirbaseT1",
+      "stationTier": 1,
+      "surface": false,
+      "sourceTemplateName": "SpaceDock",
+      "aircraftCapacity": 8,
+      "maximumAircraftTier": 2,
+      "aircraftServiceLanes": 1,
+      "requiredProjectName": "CO_Project_OrbitalAirbaseT1",
+      "stationModelResource": "habmodules/station_T1_SpaceDock_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T1_generic",
+      "stationIconFallback": "habmodules/station_T1_SpaceDock",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/station_T1_SpaceDock",
+      "managementLayoutIconFile": "dev/Icons/co_orbital_airbase_layout_1.png"
+    },
+    {
+      "templateId": "CO_OrbitalAirbaseT2",
+      "stationTier": 2,
+      "surface": false,
+      "sourceTemplateName": "Shipyard",
+      "aircraftCapacity": 16,
+      "maximumAircraftTier": 3,
+      "aircraftServiceLanes": 2,
+      "requiredProjectName": "CO_Project_OrbitalAirbaseT2",
+      "stationModelResource": "habmodules/station_T2_Shipyard_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T2_large",
+      "stationIconFallback": "habmodules/station_T2_Shipyard",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/station_T2_Shipyard",
+      "managementLayoutIconFile": "dev/Icons/co_orbital_airbase_layout_2.png"
+    },
+    {
+      "templateId": "CO_OrbitalAirbaseT3",
+      "stationTier": 3,
+      "surface": false,
+      "sourceTemplateName": "Spaceworks",
+      "aircraftCapacity": 32,
+      "maximumAircraftTier": 4,
+      "aircraftServiceLanes": 4,
+      "requiredProjectName": "CO_Project_OrbitalAirbaseT3",
+      "stationModelResource": "habmodules/station_T3_Spaceworks_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T3_large",
+      "stationIconFallback": "habmodules/station_T3_Spaceworks",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/station_T3_Spaceworks",
+      "managementLayoutIconFile": "dev/Icons/co_orbital_airbase_layout_3.png"
+    },
+    {
+      "templateId": "CO_SurfaceAirbaseT1",
+      "stationTier": 1,
+      "surface": true,
+      "sourceTemplateName": "SpaceDock",
+      "aircraftCapacity": 16,
+      "maximumAircraftTier": 2,
+      "aircraftServiceLanes": 2,
+      "requiredProjectName": "CO_Project_SurfaceAirbaseT1",
+      "stationModelResource": "habmodules/station_T1_SpaceDock_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T1_generic",
+      "stationIconFallback": "habmodules/station_T1_SpaceDock",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/base_T1_SpaceDock",
+      "managementLayoutIconFile": "dev/Icons/co_surface_airbase_layout_1.png"
+    },
+    {
+      "templateId": "CO_SurfaceAirbaseT2",
+      "stationTier": 2,
+      "surface": true,
+      "sourceTemplateName": "Shipyard",
+      "aircraftCapacity": 32,
+      "maximumAircraftTier": 3,
+      "aircraftServiceLanes": 4,
+      "requiredProjectName": "CO_Project_SurfaceAirbaseT2",
+      "stationModelResource": "habmodules/station_T2_Shipyard_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T2_large",
+      "stationIconFallback": "habmodules/station_T2_Shipyard",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/base_T2_Shipyard",
+      "managementLayoutIconFile": "dev/Icons/co_surface_airbase_layout_2.png"
+    },
+    {
+      "templateId": "CO_SurfaceAirbaseT3",
+      "stationTier": 3,
+      "surface": true,
+      "sourceTemplateName": "Spaceworks",
+      "aircraftCapacity": 64,
+      "maximumAircraftTier": 4,
+      "aircraftServiceLanes": 8,
+      "requiredProjectName": "CO_Project_SurfaceAirbaseT3",
+      "stationModelResource": "habmodules/station_T3_Spaceworks_Module",
+      "stationDestructionResource": "habmodules/stationdestruction_T3_large",
+      "stationIconFallback": "habmodules/station_T3_Spaceworks",
+      "customIconFile": "dev/Icons/co_orbital_airbase.png",
+      "managementIconFallback": "habmodules/base_T3_Spaceworks",
+      "managementLayoutIconFile": "dev/Icons/co_surface_airbase_layout_3.png"
+    }
+  ],
+  "stationContentImplemented": true,
+  "stationIconHooksImplemented": true,
+  "constructionPolicy": "One airport per hab. Orbital capacity 8/16/32; surface capacity 16/32/64. Paid new aircraft, seven operational days of free survivor servicing, fixed upkeep.",
+  "upgradePolicy": "Native onePerHab and T1-T3 upgrade paths. Preserve 0.10 inventory, orders and cooldown during upgrades. No migration of legacy 0.9 airport inventories.",
+  "missionControlPolicy": "Zero MC income in module templates; station-core MC costs remain native. missionControl is output, not a per-module usage field.",
+  "sourceHashes": {
+    "TIHabModuleTemplate.json": "c88e0a156ebe77f565848f1c3e196395ad9f071c312370470c35b44691d8053b",
+    "TIProjectTemplate.json": "65c4af0411555b0babe86001f1cf5d0e83999b831d6d72e7319702c2c03542d7"
+  },
+  "surfaceGravityPowerMW": {
+    "maxG0.05": [
+      20,
+      60,
+      160
+    ],
+    "maxG0.2": [
+      30,
+      90,
+      240
+    ],
+    "maxG0.5": [
+      60,
+      180,
+      480
+    ],
+    "higherGravity": [
+      100,
+      300,
+      800
+    ]
+  },
+  "localMiningBonus": [
+    0.01,
+    0.02,
+    0.05
+  ],
+  "surfaceLaunchDeltaVDiscount": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "managementLayoutLogicalSize": 512,
+  "managementLayoutGradeOverlay": false
+}

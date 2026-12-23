@@ -1,0 +1,69 @@
+<div id="co-designer-review">
+  <style>
+    #co-designer-review{font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#bbdae4;--co-bg:#0e181d;--co-edge:#38515f;--co-panel:#263d48}
+    #co-designer-review *{box-sizing:border-box}
+    #co-designer-review .co-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;background:var(--co-panel);border:1px solid var(--co-edge);padding-right:100px}
+    #co-designer-review label{display:flex;align-items:center;gap:8px;font-size:16px}
+    #co-designer-review select,#co-designer-review button{font:inherit;color:#d9f1f5;background:#162832;border:1px solid #688493;padding:7px 11px;min-height:36px}
+    #co-designer-review select{max-width:100%}
+    #co-designer-review input{accent-color:#6ebbc9;width:18px;height:18px}
+    #co-designer-review .co-surface{background:var(--co-bg);border:1px solid var(--co-edge);border-top:0;padding:0 0 14px}
+    #co-designer-review .co-heading{padding:14px 20px 4px;font-size:21px;font-weight:500}
+    #co-designer-review .co-meta{padding:4px 20px 10px;font-size:15px;line-height:1.7}
+    #co-designer-review .co-model{display:block;max-width:calc(100% - 40px);height:64px;object-fit:contain;object-position:left;margin:0 20px 8px}
+    #co-designer-review .co-board{width:100%;max-width:1008px;margin:auto}
+    #co-designer-review .co-board svg{display:block;width:100%;height:auto}
+    #co-designer-review .co-annotation{fill:#b8dae2;font-family:"Microsoft YaHei",sans-serif}
+    #co-designer-review .co-legend{padding:10px 20px 0;font-size:15px;line-height:1.8;display:flex;flex-wrap:wrap;gap:4px 20px}
+    #co-designer-review .co-selected{padding:8px 20px 0;min-height:34px;font-size:15px;line-height:1.7;color:#e1f6f8}
+    #co-designer-review .co-slot{cursor:default}
+    #co-designer-review .co-slot:hover .co-hit{stroke:#85d2df;stroke-width:2;fill:#4b839122}
+    #co-designer-review .co-caption{margin:0;padding:12px 20px;font-size:14px;background:#1c303b;line-height:1.7}
+    #co-designer-review .co-hidden{display:none}
+    @media(max-width:600px){#co-designer-review .co-toolbar{padding-right:16px}#co-designer-review .co-heading{font-size:18px}#co-designer-review .co-decoration{display:none}}
+  </style>
+  <div class="co-toolbar">
+    <label>船体 <select aria-label="选择新增船体" data-co="ship"></select></label>
+    <label><input type="checkbox" data-co="labels" checked>标注槽位编号</label>
+  </div>
+  <div class="co-surface">
+    <div class="co-heading" data-co="name"></div>
+    <div class="co-meta" data-co="meta"></div>
+    <img class="co-model" data-co="model" alt="对应原版模型简图">
+    <div class="co-board" data-co="board"></div>
+    <div class="co-legend"><span>设＝设备</span><span>体＝船体武器</span><span>首＝舰首武器</span><span>尾／侧／首甲＝装甲</span></div>
+    <div class="co-selected" data-co="selected" aria-live="polite">选择槽位查看位置。</div>
+  </div>
+  <p class="co-caption">现行空船槽位复绘 · 格子尚未调整 · 模型名称为本次替换后的对应关系</p>
+  <script type="application/json" data-co="data">__CO_PREVIEW_DATA__</script>
+  <script>
+    (()=>{
+      const root=document.getElementById('co-designer-review');
+      const data=JSON.parse(root.querySelector('[data-co="data"]').textContent);
+      const ship=root.querySelector('[data-co="ship"]');
+      const labels=root.querySelector('[data-co="labels"]');
+      const board=root.querySelector('[data-co="board"]');
+      const saved=window.openai?.widgetState?.modelContent;
+      data.forEach(d=>{const option=document.createElement('option');option.value=d.id;option.textContent=d.name;ship.append(option);});
+      if(saved&&data.some(d=>d.id===saved.hull))ship.value=saved.hull;
+      if(typeof saved?.labels==='boolean')labels.checked=saved.labels;
+      function remember(){window.openai?.setWidgetState?.({modelContent:{hull:ship.value,labels:labels.checked},privateContent:null})?.catch(()=>{});}
+      function resize(){const size=Math.max(16,11*840/Math.max(board.clientWidth,280));board.querySelectorAll('.co-annotation').forEach(t=>t.setAttribute('font-size',size));}
+      function show(){
+        const d=data.find(d=>d.id===ship.value)||data[0];
+        root.querySelector('[data-co="name"]').textContent=d.name;
+        root.querySelector('[data-co="meta"]').textContent=`设备 ${d.utility} 格 · 船体武器 ${d.hull} 格 · 舰首武器 ${d.nose} 格 ｜ 船体 ${d.mass.toLocaleString()} 吨 · ${d.length} × ${d.width} 米 ｜ 模型：${d.model}`;
+        root.querySelector('[data-co="model"]').src=d.modelImage;
+        board.innerHTML=d.svg;
+        board.querySelectorAll('.co-annotation').forEach(t=>t.classList.toggle('co-hidden',!labels.checked));
+        root.querySelector('[data-co="selected"]').textContent='选择槽位查看位置。';
+        board.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('click',()=>{const cell=d.slots.find(x=>String(x.index)===s.dataset.slot);root.querySelector('[data-co="selected"]').textContent=`${d.name} · ${cell.label} · 网格 (${cell.x}, ${cell.y})`; }));
+        resize();
+      }
+      ship.addEventListener('change',()=>{show();remember();});
+      labels.addEventListener('change',()=>{show();remember();});
+      window.addEventListener('openai:set_globals',event=>{const s=event.detail?.globals?.widgetState?.modelContent;if(!s)return;if(data.some(d=>d.id===s.hull))ship.value=s.hull;if(typeof s.labels==='boolean')labels.checked=s.labels;show();});
+      new ResizeObserver(resize).observe(board);show();
+    })();
+  </script>
+</div>

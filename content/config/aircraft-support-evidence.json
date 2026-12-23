@@ -1,0 +1,182 @@
+[
+  {
+    "id": "CO_FighterLithiumIonBattery",
+    "sourceId": "Lithium-IonBattery",
+    "templateType": "TIBatteryTemplate",
+    "requiredProjectName": "CO_Project_FighterT1",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": true,
+    "massScale": 0.18181818181818182,
+    "capacityScale": 0.16666666666666666,
+    "rechargeScale": 0.2,
+    "rule": "Released 2 t battery performance preserved for existing designs."
+  },
+  {
+    "id": "CO_FighterGrapheneBattery",
+    "sourceId": "GrapheneBattery",
+    "templateType": "TIBatteryTemplate",
+    "requiredProjectName": "Project_GrapheneBattery",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": true,
+    "massScale": 0.09090909090909091,
+    "capacityScale": 0.08333333333333333,
+    "rechargeScale": 0.09999999999999999,
+    "rule": "Released 2 t battery performance preserved for existing designs."
+  },
+  {
+    "id": "CO_FighterQuantumBattery",
+    "sourceId": "QuantumBattery",
+    "templateType": "TIBatteryTemplate",
+    "requiredProjectName": "Project_QuantumBattery",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.07692307692307693,
+    "capacityScale": 0.076923076925,
+    "rechargeScale": 0.07692307999999999,
+    "rule": "2 t package; native energy capacity and recharge rate per tonne retained."
+  },
+  {
+    "id": "CO_FighterSuperconductingCoilBattery",
+    "sourceId": "SuperconductingCoilBattery",
+    "templateType": "TIBatteryTemplate",
+    "requiredProjectName": "Project_SuperconductingCoilBattery",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.1,
+    "capacityScale": 0.1,
+    "rechargeScale": 0.1,
+    "rule": "2 t package; native energy capacity and recharge rate per tonne retained."
+  },
+  {
+    "id": "CO_FighterWaterHeatSink",
+    "sourceId": "WaterHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_Warships",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": true,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterPotassiumHeatSink",
+    "sourceId": "PotassiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_PotassiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterSodiumHeatSink",
+    "sourceId": "SodiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_SodiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterLithiumHeatSink",
+    "sourceId": "LithiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_LithiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterMoltenSaltHeatSink",
+    "sourceId": "MoltenSaltHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_MoltenSaltHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterExoticHeatSink",
+    "sourceId": "ExoticHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_ExoticHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavyWaterHeatSink",
+    "sourceId": "HeavyWaterHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_Warships",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavyPotassiumHeatSink",
+    "sourceId": "HeavyPotassiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_PotassiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavySodiumHeatSink",
+    "sourceId": "HeavySodiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_SodiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavyLithiumHeatSink",
+    "sourceId": "HeavyLithiumHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_LithiumHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavyMoltenSaltHeatSink",
+    "sourceId": "HeavyMoltenSaltHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_MoltenSaltHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  },
+  {
+    "id": "CO_FighterHeavyExoticHeatSink",
+    "sourceId": "HeavyExoticHeatSink",
+    "templateType": "TIHeatSinkTemplate",
+    "requiredProjectName": "Project_ExoticHeatSink",
+    "aircraftHullProject": "CO_Project_FighterT1",
+    "legacyPerformancePreserved": false,
+    "massScale": 0.02,
+    "capacityScale": 0.02,
+    "rule": "All active human light/heavy variants; preserve native heat capacity per tonne."
+  }
+]

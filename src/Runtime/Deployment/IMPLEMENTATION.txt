@@ -1,0 +1,125 @@
+Carrier Operations — 航空战力接入（2026-10-27）
+
+原版 InitializeCombat / CacheCombatValues 在抑制航空附加分的作用域内保存本体初始值。
+成功预留本场飞机后，在创建实体之前一次性把整个选定波次计入对应派系初始战力。
+空间站飞机计入其派系航空兵；initialHabStrength只保存固定防御，避免重复。
+起飞把当前战力从待发计划移交实际飞机，不再增加初始战力；拒绝自动结果保持同一初始值。
+明确放飞失败移除该机初始贡献，取消全部战斗撤销该波次一次；已阵亡飞机仍属于历史初始战力。
+combatBalance按初始舰队值与原归属的空间站固定防御重算，保持原版战后学习和结果归因一致。
+TryGetPendingCombatRatings以锁定战斗为边界：返回true且空列表时绝不可回退到全库存。
+仅计选定、未创建实体、未失败且平台仍在场/机库有效的飞机，接口返回批次副本。
+评分本身不生成飞机，不扣库存、不修改武器伤害，也不影响原版国家空天战机。
+
+Carrier Operations 0.6.1 — 局内放飞安全修复（2026-10-23）
+
+玩家日志确认0.5.0放飞16架后发生NaN航迹。旧同侧350m间距小于显示比例下
+原生避碰边界；原生AssignAvoidanceReposition未检查碰撞时刻-currentTime分母。
+AircraftLaunchSafety按模型尺寸及冻结_collisionBoxSize检查出生点，涵盖全部在场
+舰船和空间站；创建后、库存提交前检查所有初始航段的中点/末端有限状态。
+仅临时CO飞机拦截过去/当前/极近时间或会溢出的原生避碰提案，保留已有航迹。
+不瞬移、不注入速度，不关闭原生物理碰撞；正常未来避碰保持原版行为。
+源码/独立模型检查71项通过，实战复测尚未进行。
+
+Carrier Operations 0.5.0 — 局内放飞（2026-10-22）
+
+以下规则替代本文历史版本中关于战前立即生成、共享舰船上限和初始位置的说明。
+战前仅预留攻击波；手动战斗初始化时没有临时飞机进入原版舰船和增援队列。
+TacticalDeployment 查询实际在场母舰，原子登记实际起飞，再扣载荷。
+NativeAircraftLaunch 使用原生 CreateShip，加上舰队、AI和HUD动态登记，
+继承母舰当前速度与朝向。每架一次，独立飞机上限，普通舰船配额不变。
+局内插入使用原生私有 AddShipToFleet 单船入口，避免批量入口重置整个舰队队形。
+初始自动结算仍创建战略临时飞机；拒绝该模拟时先恢复同一库存预留再启动战场。
+战中切换自动结算在原生场景清理后补上剩余符合条件的飞机。
+结算明确区分 WasLaunched=false 的待发飞机；油弹消耗与物理损伤分离，
+交给库存后端执行有限被动补给，实际补给本身不能修复损伤。
+当前实际游戏版本契约与验证报告见 work/midbattle-20261022，实机尚待验收。
+
+以下为0.3.x历史接入记录（冲突处以上述0.5.0规则为准）：
+Carrier Operations — 战前出动与临时战斗飞机接入
+日期：2026-10-20
+
+接入边界
+ICarrierDeploymentBackend.cs 为库存与部署的共同接口。Main 将真实库存后端
+赋给 CarrierDeployment.Backend；无后端、库存未就绪、没有显式选择均不生成飞机。
+默认选择数量为 0。当前玩家可逐机库选择或点击“全部放飞”，不替 AI 自动决策。
+全部放飞按当前机库顺序填充到战场舰船上限，明确显示不足时的选中/可用数量；
+提交一次完整选择，保留逐机库调整和“全部留舰”。实际生成仍在原版战斗按钮之后。
+
+原版核查与接入点
+1. 原版 CreateFighterGameStates 在 SetRequiresBidding 中、CacheCombatValues 之前调用。
+   它会把国家空天战机加进舰队，随后参与追击/竞价、预战 Δv 支出。
+   本实现改接 HandlePrecombat 的 postfix；只有 combatOccurs 且非 autoDestroyHab 时出动。
+   因而远征/追击阶段仍只有母舰与正常舰船，舰载机不拖累追击 Δv。
+2. PrecombatController.OpenResolutionUI 的 postfix 显示独立舰载机面板。
+   使用“上一机库/下一机库”和 +/- 选择数量，最后使用原版手动战斗/自动结算按钮。
+   原版国家 STO 面板、国家库存、STOFighterPlans 字典均不写入。
+   UI/库存读取失败会清空旧选择，不会在不可见旧选项下继续放飞。
+3. 库存后端先原子预留既有已付费飞机。冻结蓝图克隆为 CO_Sortie_<battle>_<batch>。
+   CreateGameState + InitWithTemplate 生成临时 TISpaceShipState，然后调用既有母舰舰队的
+   AddShipsToFleet（原生会 JoinFleet、更新资源和队形）。
+   不新建 staging Fleet，避免该复杂工厂中途异常留下拿不到引用的临时舰队。
+   AddShipsToFleet 不创建新飞机 visualizer；按 FleetVisController.InitializeModel 的原生
+   每船流程创建 StrategyShipController，并调用其 Initialize(shipPrefab,ship,fleetVis)。
+   所有临时 state、模板及可视化根对象均登记供清理；失败撤销预留。
+4. 为飞机补上 maxDeltaVAvailableForCombat_kps，记录新增 initialFactionFleetStrengths。
+   生成失败/取消时减回战力缓存并移除 Δv 项；重复清理不重复扣减。
+5. SpaceCombatManager.CreateShip 的 prefix 仅调整已登记临时飞机的位置：
+   母舰左右至少 1km、同组间隔 0.25km，超 16 架增加纵向层，采用原生 0.05 场景比例。
+   初始速度仍为原版给本舰队的速度。母舰尚未生成控制器时使用其编队偏移计算位置。
+   Initialize 完成后将实际战斗控制器与所属母舰登记到 CombatAircraftRegistry，
+   指挥舰桥支持因而只跟随实际所属母舰。
+6. 临时飞机精确 state 集合上的 SetMissionControlConsumption 后缀将 MC 设为 0；
+   本机原版即使船体 MC=0 仍会强制最少 1，spawnedFighters 并不自动豁免。
+   自动模拟 BecomeCopyOf 后再次设为 0，月维护也对这个精确集合归零。
+   普通舰船/独立建造飞机/相似船体不享受此豁免。
+7. EndCombatForStrategyGame 的 prefix 在原生 PostCombat 改变损伤/舰队之前快照每机结果：
+   击毁、严重损伤、最坏系统/部件/装甲损伤、耗弹比例、耗油比例、飞机/母舰是否脱离、
+   母舰是否毁灭。AircraftIndex 在每个机库 batch 内从 0 开始，与库存预留索引一致。
+8. CleanUpFighterGameStates 的 prefix 做本模组独立结算和删除临时 state/模板/可视对象，
+   然后原版继续处理自己的国家战机；不使用国家条目，不扣国家库存。
+   EndCombatForStrategyGame finalizer 再次尝试尚未完成的清理/结算，成功后幂等。
+   CancelCombat 则无战损归还原预留；Initialize 手动战斗初始化异常也撤销本次出动。
+   清理/后端异常会保留 token 供重试，不能把失败冒充已完成。
+9. 原版战后会重建/合并舰队，清理时仅 combat.fleets 不足以找全幸存载机舰。
+   Reservation.Participants 在放飞前保存真实参战船快照，后端使用它找可回收替代母舰。
+   母舰被毁后只允许本场同派系存活且机库有效的舰船接收；存在未完成付费服务的
+   接收母舰整体排除。先遍历所有兼容机库寻找物理空位；没有空位才替换一个未付款、
+   尚未出击的 requiresRebuild 重建占位。存活飞机和已付款服务目标不替换。
+   接收使用原有 StoredAircraft 对象，保留其冻结图纸、损伤和剩余燃料；
+   不免费改装，不生成额外飞机。全库存 ID 集合随插入/替换更新，每库仍最多四机。
+
+手动、自动、撤退
+- 两种战斗共用同一预留和最终清理入口。
+- 拒绝自动结算并改为手动时，不重新预留或再生成一波。
+- 原版 RecordShipDisengaged 和最终 hasDisengaged 均记录；没有战中回收/再出击。
+- 出动后如果超出原版 maxShipsInCombat，小飞机可能被列入后备而母舰不同时参战。
+  第一版因此在选择时及实际出动前检查总数，超过上限拒绝出动，保持库存。
+- 只有本场实战参战母舰可出动；延伸追击中被留在场外的母舰不能继续放飞机。
+
+验证情况
+- tests/Deployment/audit_native_paths.py 对本机原版及接入实现做 21 条静态契约断言，
+  当前全部通过。native-path-audit.json 留存方法契约、安装程序集 SHA256 和本地证据 hash。
+  原版反编译代码仅在本地 work 目录，未复制到源代码发布目录。
+- 已完成救援重建占位接入后 36 源完整 C#5 /warnaserror 编译。
+  后续服务功能合并后的最终全量编译以 tests/Deployment/compile-runtime.ps1 和根代理
+  构建记录为准。tests/Economics 另含 27 条造舰扣费、MC、质量与实际 IL 静态契约检查。
+- tests/Deployment/TransferTests.cs 提供独立纯数据接收槽选择回归用例；经
+  compile-transfer-tests.ps1 严格编译通过。未执行测试程序，因此不宣称断言运行通过。
+- 未执行 Unity/Harmony 运行时测试、未启动游戏、未修改游戏安装或真实存档。
+  未以其他宿主绕过此前 Windows 应用控制对测试 EXE 的拒绝。
+
+尚未完成/需游戏内验证
+- 必须实测原生 prefab 初始化、场景切换、出动/取消/自动结算拒绝/母舰损毁、
+  战后清理、异常注入与库存守恒。静态断言和编译不能证明这些运行时行为已通过。
+- 面板位置、缩放、字体、输入遮挡和分辨率适应尚未目视验证；当前提示为中文。
+- 此处是0.3.x历史记录；0.6.0已接入专用飞行AI、10秒航点、600km攻击与侧向脱离。
+  实机行为尚待验证，详见 ../FlightAI/IMPLEMENTATION.txt。
+- 尚不支持 AI 自动选择出动，不支持保存并恢复战斗中的临时出动 session。
+  持久化层在存在未结算预留时应拒绝存档；战前自动存档保留。
+- 加载另一个战役时先调用 DiscardRuntimeForCampaignLoad，只清旧内存关联，
+  不把上一个战役的飞机“归还”进新战役。
+- 付费返厂维修/补机、换装由独立库存服务接入。部署模块不会瞬间免费恢复飞机；
+  后端暂定服务损伤只是第一版规则，完整服务进度与平衡按对应模块验收。
+- 装甲损耗按 maxArmor>0 的各面取 max(1-GetArmorIntegrity())，与系统/部件损伤
+  一起取最大值，确保纯装甲受损飞机也负担整备工作。GetArmorIntegrity 已含 chippedPct；
+  无装甲面不计。它是暂定保守整备债，不是逐层装甲资源重建精算。

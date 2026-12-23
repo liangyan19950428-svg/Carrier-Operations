@@ -1,0 +1,24 @@
+Carrier Operations 0.12.3 | Terra Invicta 1.0.65
+
+修复舰队评估地表着陆地点时的崩溃。即使玩家没有下达命令，AI 规划行动时也会触发旧版的错误。
+着陆资格和补给条件由游戏判断。己方正常运行的机场仍可降低再次起飞所需的 Δv。
+修复在舰船设计工具中打开舰载机图纸或装配基础方案时的接口错误，保留图纸中的外观。
+本次更新未更改存档格式、航空库存或平衡数值。从 0.12.2 更新后可继续原战役。
+
+Fixed a crash when evaluating surface landing sites. AI fleet planning could trigger it without any player input.
+The game handles landing eligibility and resupply. Operational friendly airfields still reduce the delta-v needed to launch again.
+Fixed an API mismatch when opening saved aircraft designs or loading a baseline in the ship designer. The saved hull appearance is preserved.
+No changes to the save format, aircraft inventory or balance. Existing 0.12.2 campaigns can continue after updating.
+
+Carrier Operations 0.12.2 - First Workshop public beta
+
+首次创意工坊公开测试包。
+包含：六种航空舰、四代突击机、轨道空港与地面机场、局内放飞、自动结算支持、专用飞行 AI、有限舰载油弹储备、整备、逐架生产、调拨、付费改装、轨道垃圾清理和中英双语。
+航空设施管理布局使用六张独立透明设施图；调拨和图纸选择使用下拉菜单。
+公开构建排除了专用测试存档初始化及加速代码，不包含测试存档、个人日志或游戏本体程序集。
+AI 派系自主采购逻辑已提供，仍需要更多长期战役反馈。
+
+First Workshop public beta. Includes six aviation hulls, four strike-craft generations, orbital and surface airbases, tactical launch and auto-resolution, dedicated flight AI, limited onboard supply, servicing, individual production, transfers, paid refits, debris cleanup and English/Simplified Chinese.
+Six separate transparent facility sprites are used in habitat layouts. Transfers and blueprint selection use dropdown menus.
+The public build excludes tagged test-save initialization and acceleration code. Test saves, personal logs and base-game assemblies are not included.
+Human-faction aviation procurement remains a feature seeking longer campaign validation.

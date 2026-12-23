@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "designs": [
+    {
+      "tier": 1,
+      "hullId": "CO_FighterT1",
+      "role": "SS_Interceptor",
+      "driveId": "CO_FighterVentureDrivex1",
+      "powerPlantId": "CO_FighterFuelCellI",
+      "radiatorId": "NanotubeFilament",
+      "propellantTanks": 4,
+      "propellantTankMassTons": 5,
+      "utilities": [
+        "CO_FighterLithiumIonBattery"
+      ],
+      "hullWeapons": [
+        "CO_FighterKraitMissileRack"
+      ],
+      "noseWeapons": [
+        "CO_FighterHeraTorpedoRack"
+      ],
+      "armorId": "SteelArmor",
+      "armorPoints": {
+        "nose": 0,
+        "lateral": 0,
+        "tail": 0
+      },
+      "note": "Minimal data-validation recipe, not an automatically installed faction blueprint or recommended combat design. Requires all listed parts' research."
+    },
+    {
+      "tier": 2,
+      "hullId": "CO_FighterT2",
+      "role": "SS_Interceptor",
+      "driveId": "CO_FighterSuperKronosDrivex1",
+      "powerPlantId": "CO_FighterCompactFission",
+      "radiatorId": "NanotubeFilament",
+      "propellantTanks": 8,
+      "propellantTankMassTons": 5,
+      "utilities": [
+        "CO_FighterLithiumIonBattery",
+        "CO_FighterECM2"
+      ],
+      "hullWeapons": [
+        "CO_FighterCopperheadMissileRack"
+      ],
+      "noseWeapons": [
+        "CO_FighterHeraTorpedoRack"
+      ],
+      "armorId": "SteelArmor",
+      "armorPoints": {
+        "nose": 0,
+        "lateral": 0,
+        "tail": 0
+      },
+      "note": "Minimal data-validation recipe, not an automatically installed faction blueprint or recommended combat design. Requires all listed parts' research."
+    },
+    {
+      "tier": 3,
+      "hullId": "CO_FighterT3",
+      "role": "SS_Interceptor",
+      "driveId": "CO_FighterMinimagDrivex1",
+      "powerPlantId": "CO_FighterCompactFission",
+      "radiatorId": "NanotubeFilament",
+      "propellantTanks": 8,
+      "propellantTankMassTons": 5,
+      "utilities": [
+        "CO_FighterLithiumIonBattery",
+        "CO_FighterECM3"
+      ],
+      "hullWeapons": [
+        "CO_FighterCopperheadMissileRack"
+      ],
+      "noseWeapons": [
+        "CO_FighterNemesisNuclearTorpedoRack"
+      ],
+      "armorId": "SteelArmor",
+      "armorPoints": {
+        "nose": 0,
+        "lateral": 0,
+        "tail": 0
+      },
+      "note": "Minimal data-validation recipe, not an automatically installed faction blueprint or recommended combat design. Requires all listed parts' research."
+    },
+    {
+      "tier": 4,
+      "hullId": "CO_FighterT4",
+      "role": "SS_Interceptor",
+      "driveId": "CO_FighterAdvancedMinimagDrivex1",
+      "powerPlantId": "CO_FighterCompactFission",
+      "radiatorId": "NanotubeFilament",
+      "propellantTanks": 8,
+      "propellantTankMassTons": 5,
+      "utilities": [
+        "CO_FighterLithiumIonBattery",
+        "CO_FighterECM3"
+      ],
+      "hullWeapons": [
+        "CO_FighterCopperheadMissileRack"
+      ],
+      "noseWeapons": [
+        "CO_FighterNemesisNuclearTorpedoRack"
+      ],
+      "armorId": "SteelArmor",
+      "armorPoints": {
+        "nose": 0,
+        "lateral": 0,
+        "tail": 0
+      },
+      "note": "Minimal data-validation recipe, not an automatically installed faction blueprint or recommended combat design. Requires all listed parts' research."
+    }
+  ]
+}

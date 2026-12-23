@@ -1,0 +1,46 @@
+[h1]Carrier Operations — 航母与舰载机[/h1]
+[b]0.12.3 公开测试版 / Public Beta · Terra Invicta 1.0.65 · 简体中文 / English[/b]
+
+让航母负责远征，让突击机负责抵近攻击。
+
+为《地球不屈》加入可设计、可建造、可调拨的航空作战体系：用航母把短航程突击机运往前线，也可以从轨道空港和地面机场起飞，防卫殖民地或主动出击。
+
+代码主要由Codex完成。
+
+[h2]主要内容[/h2]
+[list]
+[*]三种航母与三种航空战舰，搭配四代可设计突击机及专用推进器、反应堆、武器和设备。
+[*]每个机库容纳四架飞机，分队拥有固定呼号；飞机与机库不额外占用任务控制。
+[*]战前选择数量，战斗中从已入场的航母放飞。每场一个攻击波，自动结算也计入所选飞机。
+[*]专用 AI 执行抵近发射、侧向脱离与机首朝敌；随时可以手动接管。
+[*]母舰有限油弹储备、全舰队整备、机场逐架建造，以及航母与机场之间的调拨和付费改装。
+[*]三级轨道空港与三级地面机场。机场幸存飞机经过七个正常运行日恢复，损失需付费补造。
+[*]高级空港可清理轨道碎片，与纳米工厂及广播设施联动。首个主动清理地球交互轨道的派系可获得“星空清理者”。
+[/list]
+
+[h2]安装与开始[/h2]
+[b]需要先安装 [url=https://www.nexusmods.com/site/mods/21]Unity Mod Manager[/url]，仅订阅并不足以加载 DLL。[/b] 本版按 UMM 0.33.0.0 构建；Windows 选择 Terra Invicta 和 DoorstopProxy。订阅后，在主菜单模组界面安装/启用，勾选“使用模组”并重启。Ctrl+F10 可检查 UMM 状态。
+
+研究对应工程 → 在造船界面保存飞机标准图纸 → 建造装有机库的航空舰，或在“航空港飞机”中下单。使用专用飞行 AI 时，需要打开飞机的 AI 托管。
+
+不需要 ExoFighter Expansion。从 0.12.2 升级无需重开战役。不要与旧开发版同时启用。新增船体和航空库存写入存档，不支持中途直接卸载。其他大型模组及多人兼容性尚未验证。
+
+[h2]公测反馈[/h2]
+人类 AI 派系自主采购、补充和维护航空部队的逻辑已加入，尚待更多完整战役验证。数值和战斗力评价会继续调整。反馈请附游戏/模组版本、其他模组、复现步骤、存档及 Player.log。
+
+[h1]English[/h1]
+Let the carrier handle the journey. Let the strike craft close the distance.
+
+Design four generations of strike craft and operate them from three carriers, three battlecarriers, orbital airbases and surface airfields. Aircraft use dedicated miniature equipment, persistent squadron callsigns and four-aircraft hangars with no additional aircraft/hangar mission control.
+
+This mod's code was mainly done by Codex.
+
+Choose your aircraft before battle and launch one wave from carriers already on the field. Auto-resolution also counts the selected aircraft. Dedicated AI approaches, fires, escapes laterally and faces threats with nose armor when conditions allow; manual control remains available.
+
+Manage limited carrier supplies, fleet-wide servicing, individual aircraft production, transfers and paid refits. Airbase survivors recover after seven operational days; losses require paid replacements. Advanced orbital facilities can clear debris and cooperate with nanofactories and broadcasters.
+
+[b]Requires Unity Mod Manager, built against 0.33.0.0.[/b] On Windows use DoorstopProxy. Subscribe, install/enable in the game's Mods menu, check Use Mods and restart. Ctrl+F10 checks the loader. No ExoFighter Expansion dependency. Research the projects, save an aircraft standard, then build a carrier with hangars or order airbase aircraft. Enable aircraft AI control to use the dedicated flight logic.
+
+You can continue a 0.12.2 campaign after updating. Do not load a development copy alongside this version. Removing the mod from a campaign that uses it is unsupported. Other overhaul and multiplayer combinations are untested. Human-faction aviation purchasing and maintenance AI is included but still needs campaign testing. Please include versions, other mods, reproduction steps, a save and Player.log in bug reports.
+
+船模复用原版资源；部分图标和设施贴图使用 AI 辅助生成。Ship models reuse base-game assets; some icons and facility artwork use AI assistance.

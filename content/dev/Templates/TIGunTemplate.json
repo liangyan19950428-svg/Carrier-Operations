@@ -1,0 +1,82 @@
+[
+  {
+    "dataName": "CO_Fighter30mmAutocannon",
+    "friendlyName": "Aircraft 30 mm Autocannon",
+    "mount": "OneHull",
+    "requiredProjectName": "Project_Warships",
+    "crew": 0,
+    "attackMode": true,
+    "defenseMode": true,
+    "baseWeaponMass_tons": 3,
+    "cooldown_s": 4,
+    "salvo_shots": 10,
+    "intraSalvoCooldown_s": 0.5,
+    "efficiency": 1,
+    "flatChipping": 0,
+    "magazine": 200,
+    "ammoMass_kg": 5.5,
+    "muzzleVelocity_kps": 1.35,
+    "bombardmentValue": 0,
+    "warheadMass_kg": 3.5,
+    "targetingRange_km": 200,
+    "pivotRange_deg": 180,
+    "isPointDefenseTargetable": false,
+    "weightedBuildMaterials": {
+      "volatiles": 0.05,
+      "metals": 0.85,
+      "nobleMetals": 0.1
+    },
+    "ammoMaterials": {
+      "volatiles": 0.5,
+      "metals": 0.5
+    },
+    "iconResource": "shipbuildericons/ICO_30mmAutocannon",
+    "modelResource": "shipweapons/30mm_Autocannon",
+    "effectResource": "spaceCombat/MuzzleFlashFlame",
+    "shotModelResource": "spaceCombat/BulletAutocannon",
+    "fireSoundFXResource": "event:/SFX/Game_SFX/Guns/trig_SFX_AutoCannon",
+    "impactVisualFXResource": "spaceCombat/ImpactOrange",
+    "impactSoundFXResource": "event:/SFX/Game_SFX/Ship_Fire_Impacts/trig_SFX_BlasterMediumVeryLoudHighMid020MonoRR",
+    "damage_MJ": 3.189375
+  },
+  {
+    "dataName": "CO_Fighter40mmNoseAutocannon",
+    "friendlyName": "Aircraft 40 mm Nose Autocannon",
+    "mount": "OneNose",
+    "requiredProjectName": "Project_40mmAutocannon",
+    "crew": 0,
+    "attackMode": true,
+    "defenseMode": true,
+    "baseWeaponMass_tons": 2,
+    "cooldown_s": 4,
+    "salvo_shots": 4,
+    "intraSalvoCooldown_s": 0.5,
+    "efficiency": 1,
+    "flatChipping": 0.005,
+    "magazine": 200,
+    "ammoMass_kg": 10,
+    "muzzleVelocity_kps": 2.6,
+    "bombardmentValue": 0,
+    "warheadMass_kg": 6,
+    "targetingRange_km": 200,
+    "pivotRange_deg": 15,
+    "isPointDefenseTargetable": false,
+    "weightedBuildMaterials": {
+      "volatiles": 0.05,
+      "metals": 0.75,
+      "nobleMetals": 0.2
+    },
+    "ammoMaterials": {
+      "volatiles": 0.5,
+      "metals": 0.495,
+      "nobleMetals": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_30mmAutocannon",
+    "modelResource": "shipweapons/30mm_Autocannon",
+    "effectResource": "spaceCombat/MuzzleFlashFlame",
+    "shotModelResource": "spaceCombat/BulletAutocannon",
+    "fireSoundFXResource": "event:/SFX/Game_SFX/Guns/trig_SFX_AutoCannon",
+    "impactVisualFXResource": "spaceCombat/ImpactOrange",
+    "impactSoundFXResource": "event:/SFX/Game_SFX/Ship_Fire_Impacts/trig_SFX_BlasterMediumVeryLoudHighMid020MonoRR"
+  }
+]

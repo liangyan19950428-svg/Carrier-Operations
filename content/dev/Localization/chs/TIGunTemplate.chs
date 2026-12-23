@@ -1,0 +1,4 @@
+TIGunTemplate.displayName.CO_Fighter30mmAutocannon=舰载30毫米机炮
+TIGunTemplate.description.CO_Fighter30mmAutocannon=舰载机专用机炮，备弹200发，占用1格武器槽。适合近距离交战；射程有限，执行攻击任务时应注意接近敌舰的风险。
+TIGunTemplate.displayName.CO_Fighter40mmNoseAutocannon=舰载40毫米机首炮
+TIGunTemplate.description.CO_Fighter40mmNoseAutocannon=舰载机专用机炮，备弹200发，占用1格武器槽。适合近距离交战；射程有限，执行攻击任务时应注意接近敌舰的风险。

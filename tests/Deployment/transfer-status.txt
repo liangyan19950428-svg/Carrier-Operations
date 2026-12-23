@@ -1,0 +1,21 @@
+范围：只修复战后替代母舰接收幸存飞机时，满额四条库存中的击毁重建占位无法释放的问题。
+
+实现：
+1. 候选母舰保持同场、同派系、存活、真实模板绑定和原生机库功能验证。
+2. 有任意 active serviceJob 的接收母舰整体排除。
+3. 第一轮只用真实空位；所有兼容机库无空位后，第二轮才允许替换 requiresRebuild 占位。
+4. 不能替换活机、已出击占位或 paid serviceJob.aircraftIds 中的目标。
+5. 同一个幸存者对象进入接收库，不改 installed/pending、损伤、工时或油量；
+   同 tier 的接收母舰即使采用不同标准设计，也不会免费更换该幸存者图纸。
+6. 全库存已有 ID 检查及接收后的集合更新确保唯一；每库最多四机。
+7. HangarTransfer.FindSlot 是不依赖 Unity/游戏对象、不改变参数的纯选择函数。
+   所有库存修改仍由原有 CarrierInventory.Transaction 一次验证提交。
+
+回归准备：
+- TransferTests.cs 覆盖四机满仓+击毁占位、真实空位优先、付费目标保护、active job、
+  存活受损机、出击标志、跨等级、全局重复 ID、本地重复 ID、超容量，以及图纸/损伤/
+  燃料保持等场景。
+- compile-transfer-tests.ps1 已 C#5 /warnaserror 编译通过；测试程序未执行。
+- compile-runtime.ps1 已完整 36 个 runtime/core 源文件编译通过；未执行产物。
+- audit_native_paths.py 新增救援源契约静态检查；静态通过不等同于游戏中验收。
+- 未启动游戏、未修改真实存档、未绕过 Windows 应用控制。

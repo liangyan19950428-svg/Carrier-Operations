@@ -1,0 +1,18 @@
+推荐标题 / Workshop title
+Carrier Operations - 航母与舰载机
+
+中文短简介
+让航母负责远征，让突击机负责抵近攻击。加入六种航空舰、四代可设计突击机、轨道空港和地面机场，支持战斗中放飞、航空部队调拨、付费改装与轨道垃圾清理。需要 Unity Mod Manager。0.12.3 公开测试版，面向 Terra Invicta 1.0.65；支持简中与英文。
+
+English short description
+Design and operate strike craft from six aviation hulls, orbital airbases and surface airfields. Launch in combat, manage supplies, transfer and refit aircraft, and clear orbital debris. Requires Unity Mod Manager. Public beta 0.12.3 for Terra Invicta 1.0.65. English and Simplified Chinese.
+
+初次上传建议类型 / Suggested category
+Gameplay
+
+版本 / Version
+0.12.3 public beta
+
+前置 / Required loader
+Unity Mod Manager (built against 0.33.0.0), installed separately.
+https://www.nexusmods.com/site/mods/21

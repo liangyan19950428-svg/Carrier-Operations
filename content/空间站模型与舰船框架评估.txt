@@ -1,0 +1,70 @@
+空间站航空母港：模型、图标与 Ship Modding Framework 评估
+日期：2026-10-21；本机游戏：Terra Invicta 1.0.53b
+
+已完成的美术准备
+
+T1 复用 SpaceDock（太空船坞）。
+T2 复用 Shipyard（造船厂）。
+T3 复用 Spaceworks（太空工厂）。
+对应模型、毁坏效果和后备图标的九项资源均在本机 habmodules 资源包中确认存在。
+完整字段见 config/station-airbase-visuals.json。
+只引用玩家已有的原版资源，不复制原版模型或修改资源包。
+
+新图标：dev/Icons/co_orbital_airbase.png。
+内置 image_gen 生成；蓝青切角底板、浅色轨道设施与飞机剪影。
+1254×1254 RGBA，实际透明度范围0–255；提示词见同目录 station-icon-generation.json。
+空间站原生图标逻辑尺寸512×512、PPU100；未来加载应按
+100 × PNG宽度 / 512 设置PPU，不套用舰船辅助模块的256逻辑尺寸。
+
+当前状态与后续接入
+
+这份文件是美术映射，不是可建造的 TIHabModuleTemplate。
+0.3尚无空间站航空库存、放飞及相应图标适配；未放入功能为空的建筑模板。
+站点等级T1–T3与飞机科技T1–T4是不同维度，载机能力和成本另行设计。
+
+未来生成真正的模板时，复制 stationModelResource 和 stationDestructionResource，
+保留原版图标后备；自绘图只针对 CO_OrbitalAirbaseT1..T3 识别，不能全局替换
+原版 SpaceDock/Shipyard/Spaceworks 图标资源路径。
+建造列表、站点格子和模块预览的原生UI入口已确认；详情和通知还需验收。
+只复用外观，不自动继承 allowsShipConstruction、allowsResupply、Shipyard规则
+或spaceCombatModule等功能字段；关闭造船能力时constructionTimeModifier应为1。
+
+Ship Modding Framework 的用途
+
+作者 Razorback；创意工坊3490316636；公开最新版本1.0.5（2026-09-16）。
+它帮助自制人类舰船预制体接上船身、引擎、武器对象、散热器、损伤和推进特效。
+AddHull负责登记资源名称，建模、AssetBundle、船体JSON和自定义武器槽映射仍需制作。
+没有发现舰载机库存/放飞/AI或空间站模块注册功能。
+MIT代码可供未来自制模型阶段参考或复用，复用时保留原许可证和作者出处。
+本轮未引入其代码或DLL作为我们模组的依赖。
+
+对当前方案的判断
+
+我们使用原版AlienMothership和STOFighter，继续保留已有局部适配即可。
+外星母舰不走该框架的HumanShipController.SetSkin初始化；STO虽属于人类控制器，
+其原版层级也不等于该框架期待的自制预制体结构，不能直接登记后假定兼容。
+我们的小油箱、加速度限制、独立武器挂点和放飞结算仍需保留。
+
+公开源码与本机DLL共同确认了两处需注意的作用范围：
+1. SetVectorThrusters前缀在未登记船体时仍return false，跳过原版姿态喷口初始化。
+2. ActivateRandomThruster未限定船型，返回停用的DummyParticleMD并跳过原版。
+这两处属于视觉特效；没有证据表明它们改变实际加速度或转向物理。
+登记为框架船体还会接管BuildDrives，可能绕过我们原有的引擎模型资源适配路径。
+建议未来采用其代码前先限制这些补丁的作用范围，再进行实机组合测试。
+
+本机核验范围
+
+Workshop及Mods/Enabled目录已有1.0.5，二者DLL相同：
+SHA256 09D6B5666DD4F806CCF68E5AB1A847B61754B81D544D0145B9A2BEE960B78A5C
+11个Harmony目标和SetDrive调用与1.0.53b静态签名匹配，但这不等于游戏运行验证。
+当前可见UMM日志没有该框架加载记录，不能把Enabled目录视为已实际激活的证据。
+没有安装、禁用、替换任何游戏模组，也没有操作玩家存档。
+
+公开依据
+
+https://steamcommunity.com/sharedfiles/filedetails/?id=3490316636
+https://github.com/UNNRazorback/TIShipModdingFramework/releases/tag/1.0.5
+https://github.com/UNNRazorback/TIShipModdingFramework/blob/f9dcd99b8bbc941fbdf950ed747a945911d969de/README.md
+https://github.com/UNNRazorback/TIShipModdingFramework/blob/f9dcd99b8bbc941fbdf950ed747a945911d969de/LICENSE.txt
+https://github.com/UNNRazorback/TIShipModdingFramework/blob/f9dcd99b8bbc941fbdf950ed747a945911d969de/ShipModdingFramework/BuildTheShip.cs
+https://github.com/UNNRazorback/TIShipModdingFramework/blob/f9dcd99b8bbc941fbdf950ed747a945911d969de/ShipModdingFramework/ThrusterEffects.cs

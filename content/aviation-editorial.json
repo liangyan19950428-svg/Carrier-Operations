@@ -1,0 +1,228 @@
+{
+  "CO_Project_FighterT1": {
+    "name": {
+      "chs": "舰载突击机",
+      "en": "Carrier Strike Craft"
+    },
+    "description": {
+      "chs": "空天战机已经证明，轨道战场并非大型战舰的专属领域。然而，能够参加一次轨道战斗，并不意味着能够随舰队远征。对于小型机体而言，跨行星航行所需的推进剂和设备，会不断挤占原本可以用于武器、防护与战斗机动的空间。我们的解决办法不是让每一架战机都成为微型巡洋舰，而是将运输与作战的任务分开。\n\n新的舰载突击机采用适合母舰搭载的结构与接口。航行期间，它们作为载荷随母舰转移；战斗时，再被释放为独立作战单位。这部分运输负担并没有消失，而是由母舰集中承担，使突击机能够围绕有限时间内的接敌与攻击进行设计，不再为整个远征航程承担独立航行的要求。\n\n进阶神经网络负责整合传感器信息、预测航迹变化，并协调推进、姿态控制与火控系统。乘员仍然承担驾驶、战术判断和武器使用的主要职责，神经网络则帮助他们从大量状态信息中识别真正需要处理的问题。这一代机体并非自主作战平台，而是借助更完善的辅助系统，让有人机组能够胜任新的作战方式。\n\n我们同时确立了模块化设计规范。舰载突击机不再只是某种设施配发的固定型号，而是可以根据任务选择推进器、装甲、武器和辅助设备的独立机体。它们无法取代大型战舰的持续作战能力，却使我们第一次能够把一支专门为短程攻击设计的力量，带到原本无法自行抵达的战场。",
+      "en": "Exoatmospheric fighters have already shown that orbital battlefields do not belong exclusively to large warships. Yet the ability to fight a single orbital engagement does not mean a craft can accompany a fleet on an expedition. On a small airframe, the propellant and equipment needed for interplanetary travel steadily displace weapons, protection, and combat maneuvering capacity. Our solution is to separate transportation from combat, rather than turn every fighter into a miniature cruiser.\n\nThe new carrier strike craft uses structures and interfaces designed for carriage aboard a mothership. During transit, it travels as payload; in battle, it deploys as an independent combat unit. The transportation burden has not disappeared. It is concentrated in the carrier, allowing the strike craft to be designed around a limited period of approach and attack instead of independent propulsion for the entire expedition.\n\nAdvanced neural networks combine sensor information, predict changes in trajectories, and coordinate propulsion, attitude control, and fire control. The crew retains primary responsibility for piloting, tactical judgment, and weapon employment, while the networks help identify the information that actually requires attention. This generation is not an autonomous combat platform: improved assistance enables a human crew to conduct a new kind of operation.\n\nWe have also established a modular design standard. Carrier strike craft are no longer fixed models supplied by a particular facility. Their drives, armor, weapons, and support equipment can be selected for the intended mission. They cannot replace the sustained combat capability of large warships, but they let us carry a force designed specifically for short-range attacks to battlefields it could never reach on its own."
+    },
+    "summary": {
+      "chs": "将空天战机与进阶神经网络相结合，开发可由母舰运输、战时释放，并能按任务配置动力、武器与辅助设备的舰载突击机。",
+      "en": "Combine exoatmospheric fighters with advanced neural networks to develop carrier strike craft that travel with a mothership, deploy in battle, and accept mission-specific propulsion, weapons, and support equipment."
+    }
+  },
+  "CO_Project_FighterT2": {
+    "name": {
+      "chs": "先进舰载突击机",
+      "en": "Advanced Carrier Strike Craft"
+    },
+    "description": {
+      "chs": "第一代舰载突击机解决了短程作战平台的运输问题，却仍然继承了早期空天战机的人员配置思路。每增加一套传感器、一组武器或一种任务能力，往往就需要更多操作程序，甚至更多乘员。对于空间有限的机体，新增操纵席与生命保障设备很快便会抵消增加作战系统带来的收益。\n\n人工智能应用技术使我们能够重新划分人与机器的职责。新的机载智能可以持续执行导航修正、姿态稳定、目标跟踪和火力协调，将需要判断的问题提交给乘员，而不再要求他们亲自完成每一步操作。它接受的是任务指令，并负责把指令落实为各子系统之间的连续协作。\n\n经过这一调整，两名乘员已经能够承担此前需要更大机组协作的任务。他们负责理解作战意图、确认关键行动并处理异常情况，人工智能则维持飞行与火控系统的高效运转。\n\n我们重新布置了座舱、操纵席和生命保障设施，将释放出的空间用于辅助设备与机身武器，并相应扩展了电力、散热和数据接口。先进舰载突击机因此能够在保留双人机组的同时，携带比前代更完整的攻击系统。",
+      "en": "The first generation of carrier strike craft solved the transportation problem of a short-range combat platform, but retained the staffing assumptions of early exoatmospheric fighters. Each additional sensor, weapon group, or mission capability often demanded more procedures and sometimes another crew member. In a small airframe, new control stations and life-support equipment soon offset the benefit of adding combat systems.\n\nApplied Artificial Intelligence lets us redefine the division of work between humans and machines. The new onboard intelligence continuously handles navigation corrections, attitude stabilization, target tracking, and fire coordination, presenting decisions to the crew rather than requiring them to perform every step themselves. It accepts mission instructions and translates them into continuous cooperation between the craft's subsystems.\n\nWith this arrangement, two crew members can perform tasks that previously required a larger team. They interpret the mission, confirm critical actions, and handle exceptions, while the AI keeps flight and fire-control systems operating efficiently.\n\nWe have rearranged the cockpit, control stations, and life-support systems, using the recovered space for support equipment and hull weapons. Power, thermal, and data interfaces have been expanded accordingly. The advanced carrier strike craft can therefore carry a more complete combat fit than its predecessor while retaining a two-person crew."
+    },
+    "summary": {
+      "chs": "扩大人工智能在飞行与火控中的职责，将舰载突击机的乘员缩减至两人，并为更多辅助设备和机身武器腾出空间。",
+      "en": "Expand the responsibilities of onboard AI in flight and fire control, reducing the crew to two and freeing room for additional support equipment and hull weapons."
+    }
+  },
+  "CO_Project_FighterT3": {
+    "name": {
+      "chs": "神经协同舰载突击机",
+      "en": "Neurally Integrated Carrier Strike Craft"
+    },
+    "description": {
+      "chs": "当机载智能能够同时跟踪多个目标、修正航迹并管理武器时，限制协同效率的往往已不再是计算能力，而是人与机器交换信息的方式。屏幕与警报必须把复杂的战场压缩为有限的符号，再等待乘员理解并作出回应。增加显示器无法无限扩大注意力，也无法消除这一过程中的延迟。\n\n“心智与机器”技术使我们能够绕过其中一部分限制。经过适配的神经接口将赛博格飞行员与机载智能紧密连接。飞行员接收的是经过筛选和关联的态势信息，而不是未经整理的数据洪流；机载智能获得的则是更直接的操作意图，不必等待每一个判断都被转换成按钮和口头指令。\n\n这种协作并不是要求人脑承担机器的计算，也不是让机器接管人的意识。飞行员负责理解任务、权衡后果并确认行动，机载智能则把这些判断转化为多个子系统之间的协调。过去由两名乘员分担的飞行与任务管理，现在可以由一名赛博格飞行员完成，同时操作更复杂的武器与辅助设备。\n\n单人机组进一步减少了座舱与生命保障所占的空间，飞行员对战场的理解已经更加接近机器呈现的尺度。不过，即使信息能够直接抵达神经系统，作出反应的仍然是一个具有生理极限的人。",
+      "en": "When onboard intelligence can track multiple targets, correct trajectories, and manage weapons simultaneously, coordination is often limited by how humans and machines exchange information rather than by computing capacity. Screens and alarms must compress a complex battlefield into a few symbols, then wait for the crew to understand and respond. Adding displays cannot expand attention indefinitely or eliminate that delay.\n\nMind and Machine allows us to bypass part of this limitation. Adapted neural interfaces closely connect an augmented pilot with the onboard intelligence. The pilot receives filtered and correlated situational information rather than an unprocessed flood of data. The AI receives intent more directly, without waiting for every decision to become a button press or spoken command.\n\nThis cooperation does not ask the human brain to perform machine calculations or permit the machine to take over a person's mind. The pilot interprets the mission, weighs consequences, and confirms actions. The onboard intelligence translates those judgments into coordination among subsystems. Responsibilities once divided between two crew members can now be handled by a single augmented pilot operating more complex weapons and support equipment.\n\nA one-person crew further reduces the space and mass devoted to the cockpit and life support, while the pilot's understanding of the battlefield approaches the scale of the machine's own picture. Even when information reaches the nervous system directly, however, the person responding to it still has physiological limits."
+    },
+    "summary": {
+      "chs": "整合神经接口与机载智能，使赛博格飞行员能够以单人机组管理更复杂的武器、设备与作战任务，提高舰载突击机的系统集成能力。",
+      "en": "Integrate neural interfaces with onboard AI so that one augmented pilot can manage more complex weapons, equipment, and combat tasks within a more closely integrated carrier strike craft."
+    }
+  },
+  "CO_Project_FighterT4": {
+    "name": {
+      "chs": "自主舰载突击机",
+      "en": "Autonomous Carrier Strike Craft"
+    },
+    "description": {
+      "chs": "人机协同使乘员能够理解机器的战场，却无法让神经系统以相同速度作出反应。赛博格飞行员可以接收更多信息，更直接地表达意图，但理解、判断和动作之间仍然需要时间。随着推进技术发展，机体所能利用的加速度也越来越多地受到乘员生理耐受能力，而非发动机本身的限制。\n\n太阳系战争的扩大使这一矛盾无法继续回避，我们因此重新确定了哪些判断必须由人即时作出，哪些可以在出击前授予机器。\n\n新的授权框架仍由人类指挥体系规定任务目的、行动范围和交战规则。在这些边界之内，机载人工智能可以独立完成航迹规划、目标识别、火力分配与脱离决策，不再等待乘员或母舰确认每一个执行步骤。\n\n这一框架使真正的无人化机体成为可能。取消机上乘员后，座舱、乘员生命保障和逃生设施所占的空间与质量可以重新分配给推进剂、武器、防护和辅助设备。机动不再以人的生理耐受能力为上限。机体的结构加速度上限为30G，实际加速度仍由推进器与载荷决定。",
+      "en": "Human-machine cooperation lets a crew understand the battlefield as a machine presents it, but cannot make the nervous system respond at the same speed. An augmented pilot receives more information and conveys intent more directly, yet understanding, judgment, and action still take time. As propulsion advances, usable acceleration is increasingly limited by the crew's tolerance rather than by the drive itself.\n\nThe expansion of the war across the Solar System makes this conflict impossible to avoid. We have therefore reconsidered which decisions must be made immediately by a person and which may be delegated to a machine before launch.\n\nUnder the new authorization framework, human command still defines mission objectives, operating boundaries, and rules of engagement. Within those limits, onboard AI can plan trajectories, identify targets, allocate fire, and decide how to disengage without waiting for the crew or carrier to confirm every step.\n\nThis framework makes a truly uncrewed airframe possible. Removing the onboard crew releases the space and mass formerly used by the cockpit, life support, and escape equipment for propellant, weapons, protection, and support systems. Maneuvering is no longer capped by human physiological tolerance. The airframe's structural acceleration limit is 30 g; actual acceleration still depends on its drive and payload."
+    },
+    "summary": {
+      "chs": "随着太阳系战争扩大，即使是赛博格也无法胜任日益严峻的战争任务，人类迈出了允许AI系统在预定任务和交战规则内独立作战的重要一步。",
+      "en": "As the war expands across the Solar System, even augmented pilots struggle with its growing demands. Humanity has taken the important step of authorizing AI systems to fight independently within assigned missions and rules of engagement."
+    }
+  },
+  "CO_Project_LightCarrier": {
+    "name": {
+      "chs": "轻型航母",
+      "en": "Light Carrier"
+    },
+    "description": {
+      "chs": "舰载突击机要随舰队作战，就需要一艘真正按照搭载任务设计的母舰。把机体固定在现有战舰的空余位置上，只能解决“能否带走”的问题，无法妥善处理航行载荷、通行空间与战时释放。我们需要从舰体布局开始，为舰载机安排自己的位置。\n\n以舰队战舰级造舰工程为基础，我们完成了第一种专用轻型航母。设计取消了舰首武器及其安装结构，将相应的空间与承载余量用于机库、固定接口和舰载机释放通道。母舰不再要求自己同时拥有一门与常规战舰相当的舰首主武器，而是把这部分能力交给所搭载的突击机。\n\n这一取舍使轻型航母在同级混合战舰的规模内，能够携带更多舰载机。它的主要进攻力量由机群构成，作战时也应围绕这些机体的展开组织行动，而不是沿用常规战舰依靠舰首火力正面对抗的方式。载机尚未出动或已经损失时，它尤其需要其他舰船的保护。\n\n轻型航母不是缩小的全能主力舰，而是我们对舰队分工的一次明确调整。它用自身直接开火的能力，换取了把更多独立作战单位送到战场的能力。对于已有其他舰船承担正面交战的编队，这是一项值得付出的代价。",
+      "en": "For carrier strike craft to accompany a fleet, they need a mothership designed around carrying them. Attaching airframes to spare space on an existing warship only answers whether they can be transported; it does not adequately address transit loads, access routes, or deployment in battle. We must provide for the aircraft from the beginning of the hull layout.\n\nUsing fleet combatant construction technology, we have completed our first dedicated light carrier. The design removes the nose weapons and their mounting structures, assigning the released space and load capacity to hangars, securing interfaces, and aircraft deployment passages. The carrier no longer tries to carry a nose weapon comparable to that of a conventional warship, instead entrusting that part of its offensive capability to its strike craft.\n\nThis choice lets the light carrier carry more aircraft within the scale of a comparable hybrid warship. Its principal offensive force is its air group, and its operations should be organized around deploying those craft rather than confronting the enemy with nose firepower. It particularly needs protection from other ships while its aircraft remain aboard or after they have been lost.\n\nThe light carrier represents a deliberate change in fleet specialization, rather than a smaller all-purpose capital ship. It exchanges some of its ability to fire directly for the ability to bring more independent combat units to the battlefield. For a formation whose other ships already handle the main engagement, this can be a worthwhile exchange."
+    },
+    "summary": {
+      "chs": "以舰队战舰级造舰工程为基础，将舰首武器空间改用于机库与搭载设施，建造能够运输并释放更多舰载突击机的轻型航母。",
+      "en": "Use fleet combatant construction technology to replace nose-weapon space with hangars and handling facilities, creating a light carrier able to transport and deploy more carrier strike craft."
+    }
+  },
+  "CO_Project_LightAviationWarship": {
+    "name": {
+      "chs": "轻型航天战舰",
+      "en": "Light Battlecarrier"
+    },
+    "description": {
+      "chs": "专用航母能够携带更多突击机，却把主要进攻能力集中到了舰载机上。对于规模有限的编队，这种分工未必总是合适：每增加一艘专用载机舰，就可能减少一艘能够直接参加正面交战的战舰。有些任务需要的不是更大的机群，而是一艘即使没有舰载机在外作战，也能继续发挥作用的母舰。\n\n轻型航天战舰保留了舰队战舰级舰体的舰首武器布局，并在其余可用空间中整合机库、固定接口与释放设施。舰首武器的结构、电力与运行空间仍然占用舰体资源，因此它能够搭载的突击机少于同级轻型航母。这不是尚待克服的设计缺陷，而是保留直接火力的明确代价。\n\n战斗中，舰首武器与舰载机可以承担不同的任务。母舰能够维持自身火力，突击机则根据指令离舰行动，不必始终与母舰处在相同位置。具体如何分配攻击目标仍取决于所安装的武器和战场态势，混合布局并不会自动消除协调上的困难。\n\n我们因此获得了一种介于专用航母与常规战舰之间的选择。轻型航天战舰不能携带最大的机群，也无法在相同规模下拥有纯战斗舰的全部直接火力，但它能让一支尚不庞大的舰队同时保有两种作战手段。",
+      "en": "A dedicated carrier can transport more strike craft, but concentrates its main offensive capability in them. This division of labor may not always suit a small formation: each dedicated aviation ship can mean one fewer warship able to join the main exchange of fire. Some missions call for a carrier that remains useful even when its aircraft are not fighting away from the ship, rather than for a larger air group.\n\nThe light battlecarrier retains the nose-weapon layout of a fleet combatant hull and integrates hangars, securing interfaces, and deployment facilities into the remaining space. The structure, power, and operating space needed by its nose weapons still consume hull resources, so it carries fewer strike craft than a light carrier of the same level. This is a deliberate cost of retaining direct firepower, not a design defect waiting to be overcome.\n\nIn battle, the nose weapons and aircraft can perform different tasks. The carrier maintains its own fire while its strike craft act independently under orders, without needing to remain in the same position. How targets are divided still depends on the weapons fitted and the tactical situation; a hybrid layout does not automatically solve the problems of coordination.\n\nWe now have an option between the dedicated carrier and the conventional warship. A light battlecarrier cannot carry the largest air group or retain all the direct firepower of a pure warship of equal size, but it allows a modest fleet to retain both methods of fighting."
+    },
+    "summary": {
+      "chs": "以舰队战舰级造舰工程为基础，在保留轻型舰首武器的同时整合机库与释放设施，建造兼具直接火力和舰载机作战能力的轻型航天战舰。",
+      "en": "Combine light nose weapons with hangars and deployment facilities on a fleet combatant hull, creating a light battlecarrier with both direct firepower and aircraft capability."
+    }
+  },
+  "CO_Project_FleetCarrier": {
+    "name": {
+      "chs": "舰队航母",
+      "en": "Fleet Carrier"
+    },
+    "description": {
+      "chs": "轻型航母证明了集中运输舰载机的价值，但随着舰队扩大，有限的搭载空间开始限制我们能够投入的作战力量。简单地把更多机体塞入原有舰体，会挤压结构、接口和释放通道；增加母舰数量，又会重复承担许多相同的设备与指挥负担。我们需要一种从一开始就为较大机群设计的舰体。\n\n主力舰级造舰工程提供了相应的结构与系统基础。新的舰队航母将更充裕的内部容积和承载能力用于机库分区、载机固定与部署设施，并使这些设施围绕整舰布局协调工作。它延续了轻型航母的基本取舍：不安装舰首武器，让更多舰体资源服务于舰载机，而不是与其争夺空间。\n\n这一设计使舰载机不再只是编队的少量补充力量，而能够构成一支按任务组织、分别投入的机群。母舰负责运输与部署，其他舰船承担其不适合独自完成的正面对抗和掩护。机群规模增加并不意味着可以忽视舰队协同，反而使保护这艘集中搭载大量机体的舰船更加重要。\n\n舰队航母的价值在于把有限的载荷用于更多舰载作战单位，而不是把自己武装成另一艘战列舰。它让我们能够在不为每一架突击机增加远征设备的前提下，扩大舰队能够带到远方的短程攻击力量。",
+      "en": "Light carriers proved the value of transporting aircraft together, but as fleets grow, limited hangar space constrains the force we can deploy. Simply packing more airframes into an existing hull crowds the structure, interfaces, and deployment passages. Adding more carriers repeats the cost of equipment and command arrangements. We need a hull designed from the outset for a larger air group.\n\nCapital-ship construction technology provides the necessary structures and systems. The new fleet carrier devotes its greater internal volume and carrying capacity to hangar sections, aircraft restraints, and deployment facilities, coordinating them within the overall ship layout. It retains the light carrier's central choice: omit nose weapons so that more of the hull supports the aircraft instead of competing with them for space.\n\nCarrier aircraft can now form a substantial force organized for particular missions, rather than merely a small supplement to the formation. The carrier handles transportation and deployment; other ships provide the protection and direct engagement that it is poorly suited to handle alone. A larger air group does not remove the need for cooperation. It makes protecting a ship that concentrates so many aircraft all the more important.\n\nThe fleet carrier's value lies in devoting its payload to more carrier combat units rather than arming itself as another battleship. It expands the short-range striking force that a fleet can carry far from home without requiring every strike craft to carry its own expeditionary equipment."
+    },
+    "summary": {
+      "chs": "运用主力舰级造舰工程扩大机库与舰载机部署系统，在不配置舰首武器的前提下，建造能够作为舰队主要载机平台的舰队航母。",
+      "en": "Expand hangars and aircraft deployment systems using capital-ship construction technology, creating a fleet carrier that serves as a major aviation platform without fitting nose weapons."
+    }
+  },
+  "CO_Project_AviationBattleship": {
+    "name": {
+      "chs": "航天战舰",
+      "en": "Battlecarrier"
+    },
+    "description": {
+      "chs": "轻型航天战舰证明，一艘母舰可以在部署突击机的同时保留自身的直接火力。但在有限舰体中，主武器、机库、结构和各类系统之间的争夺始终存在。我们不能仅靠压缩通道和减少维护空间，让这条路线无限扩大。主力舰级造舰工程使我们得以重新安排整个混合平台，而不是继续在轻型舰体上追加设备。\n\n新的航天战舰把舰首武器安装区与舰载机搭载区作为两个完整系统统一设计。主武器有自己的结构和运行空间，机库与释放设施也不再只是围绕它布置的附属部分。两者仍然分享整艘舰船的质量、能源和热管理预算，但我们已经能够在更大的平台上明确分配这些资源。\n\n战斗中，航天战舰既能保持舰首火力，也能释放突击机执行分离任务。即使机群尚未进入攻击位置，母舰仍有直接参加交战的手段；即使需要暂时改变载机任务，也不意味着整艘舰船立即失去进攻能力。这种连续性是混合舰体的重要优势，却不能免除它对合适护航与战术位置的需求。\n\n相同造舰基础下，航天战舰能够搭载的机体仍然少于舰队航母，直接武装也必须为机库让出资源。它没有同时获得两种舰船的全部优点，而是让同一艘主力级舰船能够在机群与舰炮之间分配任务，为不愿完全依赖单一作战手段的编队提供选择。",
+      "en": "The light battlecarrier demonstrated that a carrier can retain its own direct firepower while deploying strike craft. Within a restricted hull, however, main weapons, hangars, structure, and other systems are always competing for space. Narrower passages and reduced maintenance access cannot expand this approach indefinitely. Capital-ship construction technology lets us redesign the entire hybrid platform rather than continue adding equipment to a light hull.\n\nThe new battlecarrier treats the nose-weapon installation and the aircraft section as two complete systems designed together. The main armament has its own structure and operating space, while the hangars and deployment facilities are no longer merely additions fitted around it. They still share the ship's mass, energy, and thermal budgets, but the larger platform allows those resources to be allocated deliberately.\n\nIn battle, the battlecarrier can maintain nose fire while releasing strike craft for separate tasks. It can engage directly before its air group reaches attack position, and a temporary change in the aircraft's mission does not immediately remove the ship's offensive capability. This continuity is an important advantage of the hybrid hull, although it still requires suitable escorts and tactical positioning.\n\nBuilt on the same technological foundation, a battlecarrier carries fewer aircraft than a fleet carrier, while its direct armament must also surrender resources to the hangars. It does not gain every advantage of both ship types. It allows a single capital-sized vessel to divide tasks between aircraft and shipboard guns, offering an alternative to formations unwilling to depend entirely on one method of fighting."
+    },
+    "summary": {
+      "chs": "以主力舰级造舰工程整合次一级别的舰首武器与更大规模的舰载机设施，建造能够同时承担直接交战和突击机部署任务的航天战舰。",
+      "en": "Use capital-ship construction technology to combine nose weapons one size below those of a comparable line warship with expanded aircraft facilities, creating a battlecarrier for both direct combat and strike-craft deployment."
+    }
+  },
+  "CO_Project_Supercarrier": {
+    "name": {
+      "chs": "远征母舰",
+      "en": "Expeditionary Carrier"
+    },
+    "description": {
+      "chs": "太阳系战争正在越过越来越长的航程。短程突击机可以在一个战场上发挥作用，却无法依靠自身推进系统追随舰队不断转移。过去，我们通过增加母舰数量来运输更大的机群；现在，泰坦级造舰工程使我们能够围绕整个远征机群，而不是一小批舰载机，设计新的运输与作战平台。\n\n远征母舰将泰坦级舰体的规模用于分区机库、载机承载结构与部署通道。它继续放弃舰首武器，把这一位置及其相关结构资源交给搭载系统，而不是让一套大型主炮再次与机群争夺空间。其主要进攻能力仍然存在于离舰作战的突击机中，而非母舰本身。\n\n这种集中搭载并不会免除航行成本。每一架突击机的质量都必须由母舰的推进系统推动，机群所需的物资也仍然依赖远征舰队的补给安排。远征母舰的优势不是让小型战斗单位获得免费的航程，而是使它们不必各自携带整套远航设备，并把部署这些单位的任务集中到专门设计的舰体上。\n\n我们现在能够把一支规模更大的短程打击力量作为整体带往远方，并按任务将其展开。相应的风险也同样集中：失去一艘远征母舰，可能意味着失去大量尚未出动的机体以及它们的运输依托。它因此不是可以脱离舰队独自行动的无敌堡垒，而是一项需要整个编队保护、也能够改变整个编队作战方式的核心资产。",
+      "en": "The war across the Solar System is reaching across ever greater distances. Short-range strike craft can be effective on a battlefield, but cannot follow a fleet from one destination to the next using their own drives. Previously, we transported larger air groups by adding more carriers. Titan construction technology now allows us to design a transportation and combat platform around an entire expeditionary air group rather than a small group of aircraft.\n\nThe expeditionary carrier uses the scale of a Titan hull for subdivided hangars, aircraft support structures, and deployment passages. It continues to omit nose weapons, assigning that position and its supporting structure to the aircraft systems instead of making the air group compete with another large main gun. Its principal offensive capability remains in the strike craft fighting away from the ship rather than in the carrier itself.\n\nConcentrated carriage does not eliminate transit costs. Every strike craft must be accelerated by the carrier's propulsion system, and its supplies still depend on the expeditionary fleet's logistics. The advantage is not free travel for small combat units. It is the removal of the need for each of them to carry a full set of long-range equipment, with their transportation and deployment concentrated in a purpose-built hull.\n\nWe can now take a larger short-range striking force to distant battlefields as a single unit and deploy it according to the mission. The risks are equally concentrated: losing one expeditionary carrier may mean losing many aircraft that have not yet launched, along with their means of transportation. It is a central asset that needs the protection of its whole formation and can change how that formation fights, rather than an invincible fortress able to operate alone."
+    },
+    "summary": {
+      "chs": "以泰坦级造舰工程建造大型远征载机平台，取消舰首武器，将舰体资源优先用于运输和部署更大规模的舰载突击机群。",
+      "en": "Use Titan construction technology to build a large expeditionary aviation platform, omitting nose weapons to prioritize the transportation and deployment of a larger carrier strike group."
+    }
+  },
+  "CO_Project_AviationCapitalShip": {
+    "name": {
+      "chs": "航天主力舰",
+      "en": "Capital Battlecarrier"
+    },
+    "description": {
+      "chs": "大型远征机群能够把攻击力量送到母舰之外，但有些舰队仍然需要其核心舰船亲自承担直接交战。把主要进攻力量集中于舰载机，意味着母舰的作用将更多地依赖出击是否顺利；只保留大型主炮，又会失去舰载机能够分离部署的灵活性。泰坦级造舰工程使我们能够在更大尺度上延续混合战舰路线。\n\n航天主力舰保留舰首主武器安装区，并将大型机库与部署设施纳入同一舰体结构。主武器能够从舰船自身位置施加火力，舰载突击机则可以离舰执行其他攻击任务。两种手段共享指挥与态势信息，但并不要求始终指向同一个目标，也不必在相同位置发挥作用。\n\n巨大的舰体并没有消除取舍。舰首武器及其承载、能源和散热需求，仍然占用了本可用于机群的资源，因此航天主力舰的搭载容量低于同级远征母舰。它也不能因为同时拥有舰炮和舰载机，就忽视任务协调、护航与补给。混合能力增加的是可选择的作战方式，而不是自动获得两艘专用舰的全部性能。\n\n这一设计为远征舰队提供了一种能够持续直接交战的载机核心。机群出动时，它仍是一艘具备舰首主武器的重型战舰；机群需要重新组织时，它也不必退出全部进攻任务。远征母舰以舰首火力换取更多舰载机，航天主力舰则保留了由自己承担直接交战的能力。",
+      "en": "A large expeditionary air group can project striking power away from its carrier, but some fleets still need their central ships to take part directly in the main engagement. Concentrating offensive power in aircraft makes the carrier's usefulness more dependent on successful sorties. Retaining only a large main gun gives up the flexibility of deploying aircraft separately. Titan construction technology allows us to continue the hybrid warship approach on a larger scale.\n\nThe capital battlecarrier retains a main nose-weapon mounting area and incorporates large hangars and deployment facilities into the same hull structure. Its main armament applies fire from the ship's own position, while carrier strike craft can leave to conduct other attacks. The two methods share command and situational information without needing to engage the same target or operate from the same position.\n\nA huge hull has not eliminated the trade-offs. The nose weapons and their structural, power, and thermal requirements still consume resources that could otherwise support aircraft. The capital battlecarrier therefore carries fewer strike craft than an equivalent expeditionary carrier. Possessing both guns and aircraft also does not remove the need for coordinated tasks, escorts, and supplies. The hybrid capability expands the available ways to fight; it does not automatically provide the full performance of two specialized ships.\n\nThis design gives an expeditionary fleet an aviation core that can remain directly engaged. While its air group is away, it is still a heavy warship with a main nose armament. When the aircraft need to regroup, the ship does not have to withdraw from every offensive task. The expeditionary carrier exchanges nose firepower for more aircraft; the capital battlecarrier retains the ability to fight directly in its own right."
+    },
+    "summary": {
+      "chs": "以泰坦级造舰工程整合舰首主武器与大型舰载机设施，建造兼具主力舰直接火力和机群部署能力的航天主力舰。",
+      "en": "Integrate a main nose armament and large aircraft facilities using Titan construction technology, creating a capital battlecarrier with both direct firepower and air-group deployment capability."
+    }
+  },
+  "CO_Project_AviationCommand": {
+    "name": {
+      "chs": "航空指挥舰桥",
+      "en": "Carrier Command Bridge"
+    },
+    "description": {
+      "chs": "当舰载突击机离开母舰，编队中的作战单位便不再只是几艘沿共同航向前进的战舰。不同分队需要选择接敌方向、分配攻击目标，并根据敌情调整行动。每架飞机都能观察自己周围的战场，却未必知道友军正在做什么。母舰如果只负责将它们运送到交战区域，就只能放出一群各自作战的小型舰艇，而不能充分发挥一支舰载航空部队的力量。\n\n航空指挥舰桥将旗舰指挥设施、航空作战席位与舰载机数据链整合到同一系统中。这套布局的目标，是让指挥人员能够结合主力舰与机群的态势安排任务，减少重复搜索、火力浪费与分队之间的行动冲突。具体的飞行与武器操作仍由各机完成，指挥人员则负责使这些局部行动服务于共同的作战目标。\n\n实际作战中，这套系统为本舰出动的飞机提供目标获取阶段的电子对抗支援与瞄准支援，电子对抗支援在敌方远距离瞄准时更有效。支援需要母舰在场、存活且有供电，舰桥也必须正常工作；同类支援不叠加。它不能取代机载防御，飞机的基础自动驾驶也不依赖这套舰桥。\n\n航空指挥舰桥同时保留了旗舰舰桥的舰队指挥职能及任务控制减免。舰载机的任务可以与主力舰的机动、火力和防御部署一并考虑。母舰由此不仅能够支援自己的航空部队，也能够承担整个舰队的指挥任务。",
+      "en": "Once carrier strike craft leave their mothership, a formation is no longer just a few warships moving along a common heading. Different flights must choose their approach, divide targets, and adjust to the enemy. Each craft can observe its own surroundings without necessarily knowing what friendly units are doing. A carrier that only transports them to the engagement can release a collection of small independent vessels without realizing the full potential of a carrier air group.\n\nThe Carrier Command Bridge integrates flagship command facilities, aviation control stations, and aircraft data links into one system. Its layout is intended to help commanders plan tasks using the positions of both the main fleet and the air group, reducing repeated searches, wasted fire, and conflicts between flights. Individual craft still perform their own flying and weapon operations, while their commanders ensure that those local actions serve a common objective.\n\nIn combat, the system provides target-acquisition electronic countermeasure support and targeting support to aircraft launched from its own ship. Its countermeasure support is more effective when the enemy is acquiring targets at long range. The carrier must be present, alive, and powered, and the bridge must remain operational; identical support does not stack. It cannot replace onboard defenses, and the aircraft's basic autopilot does not require this bridge.\n\nThe Carrier Command Bridge also retains the Flag Bridge's fleet command role and mission-control reduction. Aircraft missions can be considered together with the main fleet's movement, firepower, and defensive deployment. The carrier can therefore support its own air group while also serving as the command ship for the fleet."
+    },
+    "summary": {
+      "chs": "将旗舰舰桥的指挥系统与舰载机数据链整合，在保留舰队指挥职能的同时，为所属舰载机提供统一的任务协调、战场态势与电子战支援。",
+      "en": "Integrate flagship command systems with carrier aircraft data links, retaining the fleet command role while supporting the air group with coordinated task planning, situational awareness, and electronic warfare."
+    }
+  },
+  "CO_Project_FighterVentureDrive": {
+    "name": {
+      "chs": "小型化冒险者液体火箭",
+      "en": "Miniaturized Venture Liquid Rocket"
+    },
+    "description": {
+      "chs": "舰载机不必独自完成漫长的行星际航行，却必须在离开母舰后，依靠自身动力完成接敌与作战。对于这一任务，我们并不总是需要一种全新的发动机。冒险者液体火箭所采用的液氢—液氧推进路线，已经为我们提供了可供利用的技术基础；需要改变的，是如何将它安装进一架空间紧凑、设备密集的舰载机。\n\n小型化并不是将原有发动机等比例缩小。推进剂供给、冷却回路与推力传递，都需要围绕新的机体布局重新设计。我们将这些系统整合为紧凑的推进组件，重新布置承力连接与管路接口，使发动机能够与舰载机的储箱、控制系统和辅助设备共同安装，而不再要求机体迁就一套为大型航天器设计的动力系统。",
+      "en": "Carrier aircraft do not have to complete long interplanetary voyages on their own, but after leaving the carrier they must approach and fight under their own power. This does not always require an entirely new engine. The Venture liquid rocket's liquid-hydrogen/liquid-oxygen propulsion system already provides a technological foundation. What must change is how it fits into a compact aircraft crowded with equipment.\n\nMiniaturization is not a matter of scaling down the original engine uniformly. Propellant supply, cooling circuits, and thrust transfer must all be redesigned around the new airframe layout. We have integrated these systems into a compact propulsion assembly and rearranged structural attachments and plumbing interfaces. The drive can now be installed alongside the aircraft's tanks, control systems, and support equipment, instead of forcing the airframe to accommodate a propulsion system designed for a large spacecraft."
+    },
+    "summary": {
+      "chs": "将冒险者液体火箭的液氢—液氧推进系统小型化，适配舰载机的承力结构、热管理与推进剂接口，为短程作战提供紧凑的化学推进方案。",
+      "en": "Miniaturize the Venture liquid-hydrogen/liquid-oxygen propulsion system for aircraft structures, thermal management, and propellant interfaces, providing compact chemical propulsion for short-range combat."
+    }
+  },
+  "CO_FighterVentureDrivex1": {
+    "name": {
+      "chs": "小型化冒险者驱动器",
+      "en": "Miniaturized Venture Drive"
+    },
+    "description": {
+      "chs": "将冒险者液体火箭的液氢—液氧推进系统小型化，适配舰载机的承力结构、热管理与推进剂接口，为短程作战提供紧凑的化学推进方案。",
+      "en": "Miniaturize the Venture liquid-hydrogen/liquid-oxygen propulsion system for aircraft structures, thermal management, and propellant interfaces, providing compact chemical propulsion for short-range combat."
+    }
+  },
+  "CO_FighterFuelCellI": {
+    "name": {
+      "chs": "小型燃料电池",
+      "en": "Compact Fuel Cell"
+    }
+  },
+  "CO_Project_OrbitalAirbaseT1": {
+    "name": {
+      "chs": "轨道航空港",
+      "en": "Orbital Airbase"
+    },
+    "description": {
+      "chs": "并非所有战机都需要一艘能够航行的基地。对于需要长期守卫的轨道设施，将机库、生产与指挥能力直接部署在空间站上，可以建立一支常驻的航天部队。首批航空港最多容纳八架飞机，提供一个制造工位，支持舰载突击机和先进舰载突击机。停泊区与作业区分离，已经交付的飞机可以待命或出击，无需等待其余订单全部完成。\n\n每座空间站只能拥有一座航空设施。航空港建成时为空设施，首次配机时选择已保存的标准设计并支付材料制造飞机，后续补造沿用该设计。驻场机群可以支援同轨道战斗，也可以主动攻击同轨道的合法敌对目标。\n\n出击后，航空港经过七个正常运行日会修复幸存飞机并补满油弹，损失的飞机仍需付费补造。断电、升级或交战会暂停相关作业。轨道航空港服务于飞机，不提供普通舰船的造船与补给功能。",
+      "en": "Not every combat aircraft needs a mobile base. A station that must be guarded over the long term can establish a permanent aviation force by placing hangars, production, and command facilities directly in orbit. The first orbital airbase accommodates eight aircraft and has one manufacturing position. It supports Carrier Strike Craft and Advanced Carrier Strike Craft. Separating parking from the production area lets delivered aircraft remain ready or launch without waiting for the rest of an order to finish.\n\nEach station may have only one aviation facility. The airbase begins empty. Choose a saved standard design and pay the materials for its first aircraft; subsequent replacements use that same design. The resident air group can support battles in the same orbit or attack eligible hostile targets in that orbit.\n\nAfter a sortie, seven operational days restore surviving aircraft and replenish their fuel and ammunition. Lost aircraft must still be replaced at a material cost. Power loss, upgrades, or combat pause the relevant work. An orbital airbase serves aircraft; it does not build or resupply ordinary ships."
+    },
+    "summary": {
+      "chs": "建设可容纳八架飞机的轨道航空港，提供一个制造工位，支持先进舰载突击机及此前机型。驻场飞机可参加同轨道战斗，并在出击后经过七个正常运行日恢复。",
+      "en": "Establish an orbital airbase for eight aircraft with one manufacturing position, supporting Advanced Carrier Strike Craft and earlier models. Its aircraft can fight in the same orbit and recover after seven operational days."
+    }
+  },
+  "CO_Project_OrbitalAirbaseT2": {
+    "name": {
+      "chs": "综合轨道航空港",
+      "en": "Integrated Orbital Airbase"
+    },
+    "description": {
+      "chs": "早期轨道航空港能够维持一支小型驻防分队，但随着任务增加，机库容量逐渐成为限制。待命飞机、等待整备的机体与刚完成制造的新机，都需要各自的位置。即使生产工位仍能正常运转，缺少停泊空间也会使整个设施难以安排后续工作。\n\n综合轨道航空港围绕这一问题重新组织内部布局。扩展后的机库最多容纳十六架飞机，支持神经协同舰载突击机及此前机型。两个制造工位可以并行生产，飞机逐架交付，已经完工的机体无需等待整批订单。指挥人员可以从驻场机群中选择本次任务的出击数量；一座航空港沿用首次配机时确定的设计。\n\n每座空间站仍只允许一座航空设施。驻场飞机可以支援或主动参加同轨道战斗，出击后经过七个正常运行日免费修复幸存机体并补满油弹，损失与新增飞机需要付费制造。综合轨道航空港也具备主动清理本轨道碎片的能力，执行清理时另行支付资源并遵守冷却时间。",
+      "en": "Early orbital airbases can maintain a small defensive flight, but growing demands eventually make hangar capacity a limitation. Ready aircraft, airframes awaiting recovery, and newly manufactured craft each need space. Even an operational production position cannot schedule further work effectively if there is nowhere to park the aircraft it completes.\n\nThe Integrated Orbital Airbase reorganizes its layout around this problem. Its expanded hangars accommodate sixteen aircraft and support Neurally Integrated Carrier Strike Craft and earlier models. Two manufacturing positions operate in parallel, delivering aircraft individually so that finished craft do not have to wait for an entire order. Commanders select how many ready aircraft to send on each mission. Each airbase continues using the design selected for its initial aircraft complement.\n\nA station is still limited to one aviation facility. Its aircraft can support or initiate combat in the same orbit. Following a sortie, seven operational days repair surviving airframes and replenish their fuel and ammunition without a separate service payment; lost and additional aircraft must be purchased. The Integrated Orbital Airbase can also actively clear debris from its orbit, paying a separate resource cost and observing a cooldown for each clearance."
+    },
+    "summary": {
+      "chs": "扩建为可容纳十六架飞机、拥有两个并行制造工位的综合轨道航空港，支持神经协同舰载突击机及此前机型，并解锁主动轨道碎片清理。",
+      "en": "Expand into an Integrated Orbital Airbase with capacity for sixteen aircraft and two parallel manufacturing positions. Supports Neurally Integrated Carrier Strike Craft and earlier models, and enables active orbital debris clearance."
+    }
+  },
+  "CO_Project_OrbitalAirbaseT3": {
+    "name": {
+      "chs": "枢纽轨道航空港",
+      "en": "Orbital Aviation Hub"
+    },
+    "description": {
+      "chs": "长期轨道战争对航空基地的要求，并不止于让一批飞机完成首次出击。机群需要补充损失，并在任务与整备之间周转。随着驻场规模扩大，这些活动必须被纳入同一套计划；否则，再大的机库也可能只是停满了无法及时投入作战的机体。\n\n枢纽轨道航空港将三十二架飞机的停泊空间、四个并行制造工位与航空指挥系统纳入统一布局，支持包括自主舰载突击机在内的全部舰载机型。新机逐架交付，指挥人员可以依据实际就绪数量安排出击，而不必等整批订单完成。一座航空港沿用首次配机时确定的设计；更多机位和工位使其能够更快补充损失，并承担更大规模的驻防任务。\n\n每座空间站只能拥有一座航空设施，驻场机群可以支援同轨道战斗或主动攻击同轨道的合法敌对目标。出击后，七个正常运行日即可恢复幸存飞机并补满油弹，损失与新增飞机仍需付费制造。枢纽轨道航空港还能以更低的用水量和更短的冷却时间主动清理轨道碎片，为长期驻留提供更安全的轨道环境。",
+      "en": "A prolonged orbital war demands more from an aviation base than sending its first group of aircraft into combat. The air group must replace losses and cycle between missions and recovery. As its size increases, these activities need to be included in one plan; otherwise, even a large hangar can become a parking area for craft that cannot be returned to action in time.\n\nThe Orbital Aviation Hub integrates parking for thirty-two aircraft, four parallel manufacturing positions, and aviation command facilities. It supports every carrier aircraft type, including Autonomous Carrier Strike Craft. New craft are delivered individually, allowing commanders to plan sorties around the number actually ready without waiting for an entire order. Each airbase retains the design selected for its initial aircraft complement. More parking and production positions allow it to replace losses sooner and sustain a larger defensive force.\n\nEach station may have only one aviation facility. Its air group can support combat or attack eligible hostile targets in the same orbit. After a sortie, seven operational days restore surviving aircraft and replenish fuel and ammunition; lost and additional aircraft still require paid construction. The Orbital Aviation Hub can also actively clear orbital debris using less water and a shorter cooldown, helping to maintain a safer environment for a long-term orbital presence."
+    },
+    "summary": {
+      "chs": "建设可容纳三十二架飞机、拥有四个并行制造工位的枢纽轨道航空港，支持全部舰载机型，并提高主动轨道碎片清理效率。",
+      "en": "Build an Orbital Aviation Hub for thirty-two aircraft with four parallel manufacturing positions. Supports every carrier aircraft type and improves the efficiency of active orbital debris clearance."
+    }
+  }
+}

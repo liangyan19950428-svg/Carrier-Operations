@@ -1,0 +1,117 @@
+Maintenance native API audit (read-only research)
+Baseline: installed Terra Invicta 1.0.53b / Assembly-CSharp.dll.
+This is a factual API summary, not redistributed decompiled source.
+
+RESOURCE COSTS
+Namespace: PavonisInteractive.TerraInvicta
+TIResourcesCost()
+TIResourcesCost(FactionResource resource, float value)
+TIResourcesCost(List<ResourceValue> resources)
+TIResourcesCost(TIResourcesCost costToCopy)
+void AddCost(FactionResource resourceToAdd, float resourceAmount, bool allowNegative = true)
+void SetCompletionTime_Days(float value)
+TIResourcesCost MultiplyCost(float modifier)
+bool CanAfford(TIFactionState faction, float maxFractionCanSpend = 1f,
+    List<FactionResource> resourcesToPreserve = null, float maxDays = float.PositiveInfinity)
+void PayCost(TIFactionState faction, string label = null)
+void RefundCost(TIFactionState faction, string label = null)
+
+AddCost merges a resource already present. Construct costs from an empty instance
+with AddCost so duplicate entries do not cause underchecking. Validate finite,
+nonnegative permitted resource amounts before payment; native APIs do not.
+MultiplyCost creates a new resource cost but does not copy or scale completion time.
+The copy constructor copies both values and completion time.
+CanAfford checks positive entries against current balances. It does not reserve
+funds. maxFractionCanSpend only affects resources explicitly in resourcesToPreserve.
+PayCost returns void and does not call CanAfford. It subtracts each resource and
+then raises one FactionResourcesUpdated event. An exception may occur after some
+or all amounts have been deducted. Insufficient non-Money balances clamp to zero;
+Money is permitted to become negative.
+PayCost of positive Boost also schedules 1-3 cosmetic rocket launch events, using
+completionTime_days. These side effects are not undone by RefundCost.
+RefundCost adds every requested cost, so it is not a safe general rollback after
+partial payment.
+
+EXACT BALANCE / TRANSACTION RESTORATION
+public Dictionary<FactionResource, float> TIFactionState.resources;
+public Dictionary<string, List<TIFactionState.Transaction>> TIFactionState.Transactions;
+public float GetCurrentResourceAmount(FactionResource resourceType);
+public float AddToCurrentResource(float amountToAdd, FactionResource resourceType,
+    bool suppressFactionResourcesUpdatedEvent = false, string label = null);
+public float SubtractFromCurrentResource(float amountToSubtract, FactionResource resourceType,
+    bool suppressFactionResourcesUpdatedEvent = false, string label = null);
+
+GetCurrentResourceAmount directly reads resources and returns zero for absent keys.
+No separate SetCurrentResource API was found.
+Add/Subtract record labeled history, update resources, clamp prohibited negatives,
+and optionally notify. Research and nonaccumulatable resources have special rules;
+maintenance costs should not contain these types.
+
+For guarded native PayCost:
+1. Validate candidate job state and costs first.
+2. Immediately before charge, CanAfford again.
+3. Snapshot existence/value of each affected resource key, plus a full copy of the
+   Transactions list for a dedicated maintenance label and whether that label exists.
+4. Run PayCost on the main simulation/UI thread, then commit candidate job data.
+5. If charging throws, restore affected dictionary values directly, removing keys
+   absent before charging; restore/remove only that transaction label. Do not refund
+   the entire nominal cost and do not call AddToCurrentResource during rollback.
+The history list must be copied, not merely its count: RecordTransaction can prune
+entries older than 12 months. TIFactionState.Transaction is a public struct.
+This restores balances and labeled history. It cannot undo arbitrary listener
+effects or Boost time events, so initial maintenance should use space resources
+and Money only, with Boost substitution disabled.
+
+NATIVE SHIP COST CALCULATION
+TIResourcesCost TISpaceShipTemplate.spaceResourceConstructionCost(
+    bool forceUpdateToCache, TIHabModuleState shipyard,
+    bool includePropellant = true, bool skipConstructionTime = false,
+    bool updateWithoutCaching = false)
+
+Recommended fresh quote: (false, shipyard, true, false, true).
+updateWithoutCaching forces recomputation without overwriting the design cache.
+Without force/updateWithoutCaching, an existing cached value is copied even when
+includePropellant changes. The returned TIResourcesCost is independent.
+Fresh costs include hull, drive, power, radiator, all weapons, utility modules,
+armor, crew consumables, and (when requested) propellant, with native difficulty
+scaling when a shipyard is supplied. completionTime_days derives from hull
+construction time at that shipyard.
+MixedResourceConstructionCost / GetBoostSubstitutedCost substitute missing
+replaceable space materials with Money and Boost; they are optional and are not
+automatically invoked by CanAfford or PayCost.
+
+DAILY QUEUE AND TIME
+public void TIFactionState.ShipConstructionQueueDailyUpdate()
+Native caller: internal Daily0000FactionUpdate(), after daily resource income.
+Daily0000FactionUpdate checks defeat first and returns for defeated factions.
+Systems.PeriodicUpdates.FactionPeriodicUpdate.OnDaily0000Update runs at the daily
+0000 condition, increments campaign day, then calls each faction's daily update.
+Only active shipyards process queue heads. A paid head loses one day per update;
+on reaching zero it completes. An unpaid head recalculates costs and attempts
+payment; it does not additionally lose one day in that same update.
+AttemptInitiateShipConstruction sets start date and completion days, pays once,
+sets costPaid, records expenditure and notifies UI. It has no payment rollback.
+
+public static TIDateTime TITimeState.Now()
+public static DateTime TITimeState.SystemNow()
+public static int TITimeState.CampaignDuration_days()
+TITimeState.Now() returns a copy; it returns null if no time state is loaded.
+TIDateTime is a global class, not namespaced.
+public DateTime TIDateTime.ExportTime()
+public void TIDateTime.AddHours(double number = 1.0)
+public void TIDateTime.AddDays(float number = 1f)
+public double TIDateTime.DifferenceInHours(TIDateTime toSubtract)
+public double TIDateTime.DifferenceInDays(TIDateTime toSubtract)
+TIDateTime subtraction returns TimeSpan.
+Use campaign time, never wall clock, and persist a processed timestamp/date to
+avoid duplicate progress on repeated callbacks and reloads.
+
+ACTION ENTRY POINT
+Namespace PavonisInteractive.TerraInvicta.Actions:
+PlayerAction is a public nonabstract base with virtual void Execute().
+SimulationAction is a separate abstract base with abstract void Execute().
+Entities.Player.StartAction(PlayerAction) directly invokes action.Execute().
+TIFactionState.playerControl.StartAction accepts PlayerAction, not SimulationAction.
+GameControl.StartSimulationAction(SimulationAction) also immediately invokes Execute.
+Native FleetsScreenController uses activePlayer.playerControl.StartAction(...) for
+save design and construction actions. Recheck mutable eligibility inside Execute.

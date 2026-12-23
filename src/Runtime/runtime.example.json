@@ -1,0 +1,16 @@
+{
+  "OnboardAcquisitionBonus": 0.2,
+  "CommandAcquisitionBonus": 0.1,
+  "CommandTargetingBonus": 0.05,
+  "StackStationAndCarrierSupport": false,
+  "AircraftTankMassTons": 5.0,
+  "UncrewedCombatLimitG": 30.0,
+  "SortieAmmunitionWorkFraction": 0.1,
+  "SortiePropellantWorkFraction": 0.02,
+  "AircraftCombatLimit": 64,
+  "EnableAviationStrategyAI": true,
+  "EnableAviationPerformanceLogging": false,
+  "AviationAIEvaluationDays": 7,
+  "AviationAIMaxSpendFraction": 0.15,
+  "AviationAIMaintenanceReserveDays": 30
+}

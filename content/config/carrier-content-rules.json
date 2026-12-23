@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "contentReleaseEnabled": false,
+  "requiresRuntime": true,
+  "fighters": [
+    {
+      "hullId": "CO_FighterT1",
+      "tier": 1,
+      "projectId": "CO_Project_FighterT1",
+      "directShipyardBuild": false,
+      "hangarId": "CO_HangarT1",
+      "serviceId": "CO_HangarServiceT1",
+      "equipmentPolicy": "fighter-equipment-policy.json",
+      "armorThicknessBudget": {
+        "noseMeters": 0.504,
+        "lateralMeters": 0.48,
+        "tailMeters": 0.168
+      },
+      "accelerationPolicy": "current-faction-crew-cap",
+      "provisionalUncrewedCapG": null
+    },
+    {
+      "hullId": "CO_FighterT2",
+      "tier": 2,
+      "projectId": "CO_Project_FighterT2",
+      "directShipyardBuild": false,
+      "hangarId": "CO_HangarT2",
+      "serviceId": "CO_HangarServiceT2",
+      "equipmentPolicy": "fighter-equipment-policy.json",
+      "armorThicknessBudget": {
+        "noseMeters": 0.5399999999999999,
+        "lateralMeters": 0.48,
+        "tailMeters": 0.18
+      },
+      "accelerationPolicy": "current-faction-crew-cap",
+      "provisionalUncrewedCapG": null
+    },
+    {
+      "hullId": "CO_FighterT3",
+      "tier": 3,
+      "projectId": "CO_Project_FighterT3",
+      "directShipyardBuild": false,
+      "hangarId": "CO_HangarT3",
+      "serviceId": "CO_HangarServiceT3",
+      "equipmentPolicy": "fighter-equipment-policy.json",
+      "armorThicknessBudget": {
+        "referenceArmor": "AdamantaneArmor",
+        "referenceLayers": {
+          "nose": 20,
+          "lateral": 8,
+          "tail": 4
+        },
+        "note": "Convert reference layers to thickness; all other materials retain their own layer thickness."
+      },
+      "accelerationPolicy": "current-faction-crew-cap",
+      "provisionalUncrewedCapG": null
+    },
+    {
+      "hullId": "CO_FighterT4",
+      "tier": 4,
+      "projectId": "CO_Project_FighterT4",
+      "directShipyardBuild": false,
+      "hangarId": "CO_HangarT4",
+      "serviceId": "CO_HangarServiceT4",
+      "equipmentPolicy": "fighter-equipment-policy.json",
+      "armorThicknessBudget": {
+        "referenceArmor": "AdamantaneArmor",
+        "referenceLayers": {
+          "nose": 20,
+          "lateral": 8,
+          "tail": 4
+        },
+        "note": "Convert reference layers to thickness; all other materials retain their own layer thickness."
+      },
+      "accelerationPolicy": "uncrewed-cap-provisional",
+      "provisionalUncrewedCapG": 30
+    }
+  ],
+  "carrierHulls": [
+    {
+      "hullId": "CO_LightCarrier",
+      "projectId": "CO_Project_LightCarrier",
+      "nativeProjectId": "Project_FleetCombatants",
+      "previousProjectId": "CO_Project_FighterT1",
+      "canFitHangars": true,
+      "noseSlots": 0,
+      "hullSlots": 2,
+      "utilitySlots": 6
+    },
+    {
+      "hullId": "CO_LightAviationWarship",
+      "projectId": "CO_Project_LightAviationWarship",
+      "nativeProjectId": "Project_FleetCombatants",
+      "previousProjectId": "CO_Project_FighterT1",
+      "canFitHangars": true,
+      "noseSlots": 2,
+      "hullSlots": 2,
+      "utilitySlots": 5
+    },
+    {
+      "hullId": "CO_FleetCarrier",
+      "projectId": "CO_Project_FleetCarrier",
+      "nativeProjectId": "Project_ShipsoftheLine",
+      "previousProjectId": "CO_Project_LightCarrier",
+      "canFitHangars": true,
+      "noseSlots": 0,
+      "hullSlots": 4,
+      "utilitySlots": 8
+    },
+    {
+      "hullId": "CO_AviationBattleship",
+      "projectId": "CO_Project_AviationBattleship",
+      "nativeProjectId": "Project_ShipsoftheLine",
+      "previousProjectId": "CO_Project_LightAviationWarship",
+      "canFitHangars": true,
+      "noseSlots": 2,
+      "hullSlots": 4,
+      "utilitySlots": 7
+    },
+    {
+      "hullId": "CO_Supercarrier",
+      "projectId": "CO_Project_Supercarrier",
+      "nativeProjectId": "Project_Titans",
+      "previousProjectId": "CO_Project_FleetCarrier",
+      "canFitHangars": true,
+      "noseSlots": 0,
+      "hullSlots": 6,
+      "utilitySlots": 10
+    },
+    {
+      "hullId": "CO_AviationCapitalShip",
+      "projectId": "CO_Project_AviationCapitalShip",
+      "nativeProjectId": "Project_Titans",
+      "previousProjectId": "CO_Project_AviationBattleship",
+      "canFitHangars": true,
+      "noseSlots": 3,
+      "hullSlots": 2,
+      "utilitySlots": 8
+    }
+  ],
+  "hangarPairs": [
+    {
+      "tier": 1,
+      "hangarId": "CO_HangarT1",
+      "serviceId": "CO_HangarServiceT1",
+      "capacity": 4,
+      "occupiedUtilitySlots": 1,
+      "missionControlPerPair": 0,
+      "emptyInfrastructureMassTons": 200,
+      "addWetAircraftMassOnce": true,
+      "serviceModulePlayerSelectable": false,
+      "crossTierCompatibility": false,
+      "legacyServiceModule": true,
+      "requiresCarrierHull": true,
+      "requiresRuntime": true
+    },
+    {
+      "tier": 2,
+      "hangarId": "CO_HangarT2",
+      "serviceId": "CO_HangarServiceT2",
+      "capacity": 4,
+      "occupiedUtilitySlots": 1,
+      "missionControlPerPair": 0,
+      "emptyInfrastructureMassTons": 200,
+      "addWetAircraftMassOnce": true,
+      "serviceModulePlayerSelectable": false,
+      "crossTierCompatibility": false,
+      "legacyServiceModule": true,
+      "requiresCarrierHull": true,
+      "requiresRuntime": true
+    },
+    {
+      "tier": 3,
+      "hangarId": "CO_HangarT3",
+      "serviceId": "CO_HangarServiceT3",
+      "capacity": 4,
+      "occupiedUtilitySlots": 1,
+      "missionControlPerPair": 0,
+      "emptyInfrastructureMassTons": 200,
+      "addWetAircraftMassOnce": true,
+      "serviceModulePlayerSelectable": false,
+      "crossTierCompatibility": false,
+      "legacyServiceModule": true,
+      "requiresCarrierHull": true,
+      "requiresRuntime": true
+    },
+    {
+      "tier": 4,
+      "hangarId": "CO_HangarT4",
+      "serviceId": "CO_HangarServiceT4",
+      "capacity": 4,
+      "occupiedUtilitySlots": 1,
+      "missionControlPerPair": 0,
+      "emptyInfrastructureMassTons": 200,
+      "addWetAircraftMassOnce": true,
+      "serviceModulePlayerSelectable": false,
+      "crossTierCompatibility": false,
+      "legacyServiceModule": true,
+      "requiresCarrierHull": true,
+      "requiresRuntime": true
+    }
+  ],
+  "aircraftPropellantTankMassTons": 5,
+  "commandBridge": {
+    "id": "CO_AviationCommandBridge",
+    "fleetMCMultiplier": 0.8,
+    "acquisitionECMBonus": 0.1,
+    "targetingBonus": 0.05,
+    "supportScope": "own-carrier-aircraft",
+    "stackSameSupport": false,
+    "mustBeAlive": true,
+    "mustBeInSameBattle": true,
+    "mustHavePower": true,
+    "mustBeFunctional": true
+  },
+  "aircraftECM": {
+    "equippedModuleAcquisitionBonus": 0.2,
+    "requiresEquippedFunctionalECM": true,
+    "requiresAlienAdaptationAgainstAliens": true,
+    "impactCancellationBonus": 0,
+    "inheritedByLaunchedMissiles": false,
+    "perShotReroll": false
+  },
+  "postBattle": {
+    "lostCarrier": "transfer-to-same-faction-participating-compatible-carrier-with-free-capacity-else-lost",
+    "allHumanFactionsEligible": true,
+    "launchWavesPerBattle": 1,
+    "recoveryDuringBattle": false,
+    "retainedDesignVersionUntilPaidRefit": true
+  },
+  "pendingRuntimeRules": [
+    "One utility slot is a four-aircraft hangar; restrict to aviation hulls and retain zero-cost legacy service references without duplicate capacity or MC.",
+    "Do not let strategic temporary aircraft create extra fleet MC discounts.",
+    "Do not grant vanilla STO best-researched equipment fallback to player-designed aircraft.",
+    "Settle losses, damage, fuel and ammunition; no free restoration through ordinary module repair or combat damage control.",
+    "Derive repair/replacement work from aircraft construction work, not the ordinary two-day utility repair formula.",
+    "Tail armor budget is specific to CO_FighterT1..T4; do not change original STO fighters."
+  ]
+}

@@ -1,0 +1,1017 @@
+[
+  {
+    "dataName": "CO_FighterApexSolidRocketx1",
+    "friendlyName": "Aircraft Apex Solid Rocket",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterApexSolidRocket",
+    "thrust_N": 741000.0,
+    "EV_kps": 2.6,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 3.3,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "water": 0,
+      "volatiles": 0,
+      "metals": 1,
+      "exotics": 0
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0,
+      "volatiles": 1,
+      "metals": 0,
+      "nobleMetals": 0,
+      "fissiles": 0,
+      "antimatter": 0,
+      "exotics": 0
+    },
+    "iconResource": "shipbuildericons/ICO_ApexSolidRocket"
+  },
+  {
+    "dataName": "CO_FighterMeteorLiquidRocketx1",
+    "friendlyName": "Aircraft Meteor Liquid Rocket",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterMeteorLiquidRocket",
+    "thrust_N": 774050.0,
+    "EV_kps": 2.98,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 0.85,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.6,
+      "volatiles": 0.4
+    },
+    "iconResource": "shipbuildericons/ICO_MeteorLiquidRocket"
+  },
+  {
+    "dataName": "CO_FighterNeutronLiquidRocketx1",
+    "friendlyName": "Aircraft Neutron Liquid Rocket",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterNeutronLiquidRocket",
+    "thrust_N": 1018800.0,
+    "EV_kps": 3.1,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 0.65,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "volatiles": 1
+    },
+    "iconResource": "shipbuildericons/ICO_NeutronLiquidRocket"
+  },
+  {
+    "dataName": "CO_FighterVentureDrivex1",
+    "friendlyName": "Miniaturized Venture Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterVentureDrive",
+    "thrust_N": 3247860.0,
+    "EV_kps": 4.44,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 4.9,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_VentureLiquidRocket"
+  },
+  {
+    "dataName": "CO_FighterDianaSuperheavyRocketx1",
+    "friendlyName": "Aircraft Diana Superheavy Rocket",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterDianaSuperheavyRocket",
+    "thrust_N": 1008000.0,
+    "EV_kps": 3.73,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 0.7,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.6,
+      "volatiles": 0.4
+    },
+    "iconResource": "shipbuildericons/ICO_DianaSuperheavyRocket"
+  },
+  {
+    "dataName": "CO_FighterNovaLiquidRocketx1",
+    "friendlyName": "Aircraft Nova Liquid Rocket",
+    "thrusters": 1,
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterNovaLiquidRocket",
+    "thrust_N": 392500.0,
+    "EV_kps": 5.3,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 0.75,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_NovaLiquidRocket",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterSuperKronosDrivex1",
+    "friendlyName": "Aircraft Super Kronos Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Chemical",
+    "requiredProjectName": "CO_Project_FighterSuperKronosDrive",
+    "thrust_N": 2500000.0,
+    "EV_kps": 21.6,
+    "specificPower_kgMW": 0,
+    "efficiency": 1,
+    "flatMass_tons": 5.0,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 1,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "volatiles": 0.998,
+      "fissiles": 0.002
+    },
+    "iconResource": "shipbuildericons/ICO_SuperKronosLiquidRocket"
+  },
+  {
+    "dataName": "CO_FighterKiwiDrivex1",
+    "friendlyName": "Aircraft Kiwi Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterKiwiDrive",
+    "thrust_N": 1650.0,
+    "EV_kps": 8.77,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 10,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_KiwiDrive"
+  },
+  {
+    "dataName": "CO_FighterNervaDrivex1",
+    "friendlyName": "Aircraft Nerva Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterNervaDrive",
+    "thrust_N": 2450.0,
+    "EV_kps": 8.09,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 9,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_NervaDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterSnareDrivex1",
+    "friendlyName": "Aircraft Snare Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterSnareDrive",
+    "thrust_N": 3650.0,
+    "EV_kps": 8.83,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 10,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_SnareDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterRoverDrivex1",
+    "friendlyName": "Aircraft Rover Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterRoverDrive",
+    "thrust_N": 12250.0,
+    "EV_kps": 8.18,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 10,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_RoverDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterCermetNervax1",
+    "friendlyName": "Aircraft Cermet Nerva",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterCermetNerva",
+    "thrust_N": 6720.0,
+    "EV_kps": 9.81,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 12,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_CermetNerva",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterAdvancedNervaDrivex1",
+    "friendlyName": "Aircraft Advanced Nerva Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterAdvancedNervaDrive",
+    "thrust_N": 16703.05,
+    "EV_kps": 8.09,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 9,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedNervaDrive"
+  },
+  {
+    "dataName": "CO_FighterDumbox1",
+    "friendlyName": "Aircraft Dumbo",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterDumbo",
+    "thrust_N": 20000.0,
+    "EV_kps": 8.3,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.725,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 9,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_Dumbo",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterAdvancedCermetNervax1",
+    "friendlyName": "Aircraft Advanced Cermet Nerva",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterAdvancedCermetNerva",
+    "thrust_N": 22263.35,
+    "EV_kps": 9.12,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.75,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 12,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedCermetNerva",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterHeavyDumbox1",
+    "friendlyName": "Aircraft Heavy Dumbo",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterHeavyDumbo",
+    "thrust_N": 175000.0,
+    "EV_kps": 8.09,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.725,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 9,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyDumbo",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterPebbleDrivex1",
+    "friendlyName": "Aircraft Pebble Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterPebbleDrive",
+    "thrust_N": 8635.0,
+    "EV_kps": 9.81,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.94,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 15,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_PebbleDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterAdvancedPebbleDrivex1",
+    "friendlyName": "Aircraft Particle Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterAdvancedPebbleDrive",
+    "thrust_N": 16680.85,
+    "EV_kps": 9.81,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.94,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 16,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedPebbleDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterTeardropDrivex1",
+    "friendlyName": "Aircraft Teardrop Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterTeardropDrive",
+    "thrust_N": 16650.0,
+    "EV_kps": 19.62,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.75,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Liquid_Core_Fission",
+    "thrustCap": 15,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.995,
+      "fissiles": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_TeardropDrive"
+  },
+  {
+    "dataName": "CO_FighterFissionSpinnerDrivex1",
+    "friendlyName": "Aircraft Fission Spinner Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterFissionSpinnerDrive",
+    "thrust_N": 27000.0,
+    "EV_kps": 17.7,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.85,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Liquid_Core_Fission",
+    "thrustCap": 14,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.995,
+      "fissiles": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_FissionSpinnerDrive"
+  },
+  {
+    "dataName": "CO_FighterPegasusDrivex1",
+    "friendlyName": "Aircraft Pegasus Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterPegasusDrive",
+    "thrust_N": 350000.0,
+    "EV_kps": 16,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.85,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Liquid_Core_Fission",
+    "thrustCap": 14,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.995,
+      "fissiles": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_PegasusDrive"
+  },
+  {
+    "dataName": "CO_FighterVortexDrivex1",
+    "friendlyName": "Aircraft Vortex Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterVortexDrive",
+    "thrust_N": 25200.0,
+    "EV_kps": 19.62,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Gas_Core_Fission",
+    "thrustCap": 15,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.995,
+      "fissiles": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_VortexDrive"
+  },
+  {
+    "dataName": "CO_FighterAdvancedVortexDrivex1",
+    "friendlyName": "Aircraft Super Vortex Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterAdvancedVortexDrive",
+    "thrust_N": 25200.0,
+    "EV_kps": 24.48,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.7,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Gas_Core_Fission",
+    "thrustCap": 15,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.995,
+      "fissiles": 0.005
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedVortexDrive"
+  },
+  {
+    "dataName": "CO_FighterFissionFragDrivex1",
+    "friendlyName": "Aircraft Fission Frag Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterFissionFragDrive",
+    "thrust_N": 232.55,
+    "EV_kps": 313.9,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.46,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Solid_Core_Fission",
+    "thrustCap": 2,
+    "cooling": "Open",
+    "powerGen": "Never",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "fissiles": 1
+    },
+    "iconResource": "shipbuildericons/ICO_FissionFragDrive"
+  },
+  {
+    "dataName": "CO_FighterDustyPlasmaDrivex1",
+    "friendlyName": "Aircraft Dusty Plasma Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterDustyPlasmaDrive",
+    "thrust_N": 275.2,
+    "EV_kps": 3750,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.46,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Gas_Core_Fission",
+    "thrustCap": 160,
+    "cooling": "Open",
+    "powerGen": "DriveActive",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "fissiles": 1
+    },
+    "iconResource": "shipbuildericons/ICO_DustyPlasmaDrive"
+  },
+  {
+    "dataName": "CO_FighterBurnerDrivex1",
+    "friendlyName": "Aircraft Burner Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Thermal",
+    "requiredProjectName": "CO_Project_FighterBurnerDrive",
+    "thrust_N": 5400.0,
+    "EV_kps": 69,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.85,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Gas_Core_Fission",
+    "thrustCap": 24,
+    "cooling": "Open",
+    "powerGen": "DriveActive",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.98,
+      "nobleMetals": 0.01,
+      "fissiles": 0.01
+    },
+    "iconResource": "shipbuildericons/ICO_BurnerDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterNeutronFluxLanternx1",
+    "friendlyName": "Aircraft Poseidon Lantern",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "NuclearSaltWater",
+    "requiredProjectName": "CO_Project_FighterNeutronFluxLantern",
+    "thrust_N": 645000.0,
+    "EV_kps": 66,
+    "specificPower_kgMW": 0.77,
+    "efficiency": 0.8,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 2,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Water",
+    "perTankPropellantMaterials": {
+      "water": 0.65,
+      "volatiles": 0.15,
+      "fissiles": 0.2
+    },
+    "iconResource": "shipbuildericons/ICO_NeutronFluxLantern"
+  },
+  {
+    "dataName": "CO_FighterNeutronFluxTorchx1",
+    "friendlyName": "Aircraft Poseidon Torch",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "NuclearSaltWater",
+    "requiredProjectName": "CO_Project_FighterNeutronFluxTorch",
+    "thrust_N": 650000.0,
+    "EV_kps": 1700,
+    "specificPower_kgMW": 0.145,
+    "efficiency": 0.8,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 2,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Water",
+    "perTankPropellantMaterials": {
+      "water": 0.25,
+      "volatiles": 0.15,
+      "fissiles": 0.6
+    },
+    "iconResource": "shipbuildericons/ICO_NeutronFluxTorch"
+  },
+  {
+    "dataName": "CO_FighterZ-pinchMicrofissionDrivex1",
+    "friendlyName": "Aircraft Z-pinch Microfission Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterZ-pinchMicrofissionDrive",
+    "thrust_N": 1200.0,
+    "EV_kps": 156.96,
+    "specificPower_kgMW": 68,
+    "efficiency": 0.98,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 40,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.9,
+      "fissiles": 0.1
+    },
+    "iconResource": "shipbuildericons/ICO_Z-pinchMicrofissionDrive",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterNeutroniumMicrofissionDrivex1",
+    "friendlyName": "Aircraft Neutronium Microfission Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterNeutroniumMicrofissionDrive",
+    "thrust_N": 9000.0,
+    "EV_kps": 156.96,
+    "specificPower_kgMW": 12,
+    "efficiency": 0.99,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 80,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.99,
+      "fissiles": 0.01
+    },
+    "iconResource": "shipbuildericons/ICO_NeutroniumMicrofissionDrive"
+  },
+  {
+    "dataName": "CO_FighterAntimatterMicrofissionDrivex1",
+    "friendlyName": "Aircraft Antimatter Microfission Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterAntimatterMicrofissionDrive",
+    "thrust_N": 13750.0,
+    "EV_kps": 132.44,
+    "specificPower_kgMW": 2,
+    "efficiency": 0.98,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 60,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.99,
+      "fissiles": 0.01,
+      "antimatter": 3e-16
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterMicrofissionDrive"
+  },
+  {
+    "dataName": "CO_FighterMinimagDrivex1",
+    "friendlyName": "Aircraft Minimag Orion Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterMinimagDrive",
+    "thrust_N": 321000.0,
+    "EV_kps": 93.16,
+    "specificPower_kgMW": 0.05,
+    "efficiency": 1,
+    "flatMass_tons": 3.0,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 40,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "metals": 0.625,
+      "nobleMetals": 0.35,
+      "fissiles": 0.025
+    },
+    "iconResource": "shipbuildericons/ICO_MinimagOrion"
+  },
+  {
+    "dataName": "CO_FighterAdvancedMinimagDrivex1",
+    "friendlyName": "Aircraft Advanced Minimag Orion Drive",
+    "thrusters": 1,
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterAdvancedMinimagDrive",
+    "thrust_N": 935000.0,
+    "EV_kps": 157,
+    "specificPower_kgMW": 0.005,
+    "efficiency": 1,
+    "flatMass_tons": 3.0,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 40,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "metals": 0.625,
+      "nobleMetals": 0.35,
+      "fissiles": 0.025
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedMinimagOrion",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterOrionDrivex1",
+    "friendlyName": "Aircraft Orion Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterOrionDrive",
+    "thrust_N": 800000.0,
+    "EV_kps": 42.1,
+    "specificPower_kgMW": 1.09,
+    "efficiency": 1,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 5,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "metals": 0.65,
+      "nobleMetals": 0.3,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_OrionDrive"
+  },
+  {
+    "dataName": "CO_FighterAdvancedOrionDrivex1",
+    "friendlyName": "Aircraft H-Orion Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_FighterAdvancedOrionDrive",
+    "thrust_N": 1200000.0,
+    "EV_kps": 120,
+    "specificPower_kgMW": 0.14,
+    "efficiency": 1,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 5,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "metals": 0.65,
+      "nobleMetals": 0.3,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_AdvancedOrionDrive"
+  },
+  {
+    "dataName": "CO_FighterAntimatterPulsedPlasmaCoreLanternx1",
+    "friendlyName": "Aircraft Antimatter Pulsed Plasma Core Lantern",
+    "thrusters": 1,
+    "driveClassification": "Antimatter",
+    "requiredProjectName": "CO_Project_FighterAntimatterPulsedPlasmaCoreLantern",
+    "thrust_N": 55000.0,
+    "EV_kps": 360,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.998,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Antimatter_Plasma_Core",
+    "thrustCap": 60,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.999982,
+      "antimatter": 1.8e-05
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterPulsedPlasmaCoreLantern",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterAntimatterPlasmaCoreTorchx1",
+    "friendlyName": "Aircraft Antimatter Plasma Core Torch",
+    "thrusters": 1,
+    "driveClassification": "Antimatter",
+    "requiredProjectName": "CO_Project_FighterAntimatterPlasmaCoreTorch",
+    "thrust_N": 127000.0,
+    "EV_kps": 820,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.998,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Antimatter_Plasma_Core",
+    "thrustCap": 60,
+    "cooling": "Open",
+    "powerGen": "DriveIdle",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "Hydrogen",
+    "perTankPropellantMaterials": {
+      "water": 0.999959,
+      "antimatter": 4.1e-05
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterPlasmaCoreTorch",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterPionTorchx1",
+    "friendlyName": "Aircraft Pion Torch",
+    "thrusters": 1,
+    "driveClassification": "Antimatter",
+    "requiredProjectName": "CO_Project_FighterPionTorch",
+    "thrust_N": 500000.0,
+    "EV_kps": 14720,
+    "specificPower_kgMW": 0,
+    "efficiency": 0.998,
+    "flatMass_tons": 0.5,
+    "requiredPowerPlant": "Antimatter_Beam_Core",
+    "thrustCap": 60,
+    "cooling": "Open",
+    "powerGen": "DriveActive",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "water": 0.5,
+      "antimatter": 0.5
+    },
+    "iconResource": "shipbuildericons/ICO_PionTorch",
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained."
+  },
+  {
+    "dataName": "CO_FighterExodusPulseDrivex1",
+    "friendlyName": "Aircraft Return-Margin Pulse Drive",
+    "thrusters": 1,
+    "notes": "Aircraft open-cycle adaptation; native fuel, efficiency, reactor class and boost retained.",
+    "driveClassification": "Fission_Pulse",
+    "requiredProjectName": "CO_Project_LongRoadHome",
+    "thrust_N": 321000.0,
+    "EV_kps": 102.476,
+    "specificPower_kgMW": 0.05,
+    "efficiency": 1,
+    "flatMass_tons": 3.0,
+    "requiredPowerPlant": "Any_General",
+    "thrustCap": 40,
+    "cooling": "Open",
+    "powerGen": "Always",
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "propellant": "ReactionProducts",
+    "perTankPropellantMaterials": {
+      "metals": 0.625,
+      "nobleMetals": 0.35,
+      "fissiles": 0.025
+    },
+    "iconResource": "shipbuildericons/ICO_MinimagOrion"
+  }
+]

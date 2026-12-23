@@ -1,0 +1,429 @@
+[
+  {
+    "dataName": "CO_FighterFuelCellI",
+    "friendlyName": "Compact Fuel Cell",
+    "maxOutput_GW": 0.05,
+    "specificPower_tGW": 2800,
+    "powerPlantClass": "Fuel_Cell",
+    "efficiency": 0.7,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.35,
+      "volatiles": 0.3,
+      "metals": 0.3,
+      "nobleMetals": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_FuelCellI",
+    "requiredProjectName": "CO_Project_FighterT1"
+  },
+  {
+    "dataName": "CO_FighterFuelCellII",
+    "friendlyName": "Aircraft Fuel Cell II",
+    "maxOutput_GW": 0.05,
+    "specificPower_tGW": 450,
+    "powerPlantClass": "Fuel_Cell",
+    "requiredProjectName": "Project_FuelCellII",
+    "efficiency": 0.7,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.35,
+      "volatiles": 0.3,
+      "metals": 0.3,
+      "nobleMetals": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_FuelCellII"
+  },
+  {
+    "dataName": "CO_FighterFuelCellIII",
+    "friendlyName": "Aircraft Fuel Cell III",
+    "maxOutput_GW": 0.05,
+    "specificPower_tGW": 120,
+    "powerPlantClass": "Fuel_Cell",
+    "requiredProjectName": "Project_FuelCellIII",
+    "efficiency": 0.72,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.35,
+      "volatiles": 0.3,
+      "metals": 0.3,
+      "nobleMetals": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_FuelCellIII"
+  },
+  {
+    "dataName": "CO_FighterCompactFission",
+    "friendlyName": "Aircraft Compact Solid-Core Reactor",
+    "maxOutput_GW": 0.075,
+    "specificPower_tGW": 6,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterCompactFission",
+    "efficiency": 0.775,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorVI"
+  },
+  {
+    "dataName": "CO_FighterSolidCoreFissionReactorVII",
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor II",
+    "maxOutput_GW": 0.25,
+    "specificPower_tGW": 5,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterSolidCoreFissionReactorVII",
+    "efficiency": 0.8,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorVII"
+  },
+  {
+    "dataName": "CO_FighterSolidCoreFissionReactorVIII",
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor III",
+    "maxOutput_GW": 0.6,
+    "specificPower_tGW": 4,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterSolidCoreFissionReactorVIII",
+    "efficiency": 0.825,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorVIII"
+  },
+  {
+    "dataName": "CO_FighterSolidCoreFissionReactorIX",
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor IV",
+    "maxOutput_GW": 1.0,
+    "specificPower_tGW": 3,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterSolidCoreFissionReactorIX",
+    "efficiency": 0.85,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorIX"
+  },
+  {
+    "dataName": "CO_FighterSolidCoreFissionReactorX",
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor V",
+    "maxOutput_GW": 1.0,
+    "specificPower_tGW": 2,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterSolidCoreFissionReactorX",
+    "efficiency": 0.875,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorX"
+  },
+  {
+    "dataName": "CO_FighterMoltenSaltFissionReactorI",
+    "friendlyName": "Aircraft Molten Salt Fission Reactor I",
+    "maxOutput_GW": 2.0,
+    "specificPower_tGW": 2,
+    "powerPlantClass": "Molten_Salt_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterMoltenSaltFissionReactorI",
+    "efficiency": 0.92,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.2,
+      "metals": 0.5,
+      "nobleMetals": 0.15,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenSaltFissionReactorI"
+  },
+  {
+    "dataName": "CO_FighterMoltenSaltFissionReactorII",
+    "friendlyName": "Aircraft Molten Salt Fission Reactor II",
+    "maxOutput_GW": 21.0,
+    "specificPower_tGW": 1.8,
+    "powerPlantClass": "Molten_Salt_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterMoltenSaltFissionReactorII",
+    "efficiency": 0.93,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.2,
+      "metals": 0.5,
+      "nobleMetals": 0.15,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenSaltFissionReactorII"
+  },
+  {
+    "dataName": "CO_FighterMoltenCoreFissionReactorI",
+    "friendlyName": "Aircraft Molten Core Fission Reactor I",
+    "maxOutput_GW": 0.4,
+    "specificPower_tGW": 4,
+    "powerPlantClass": "Liquid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterMoltenCoreFissionReactorI",
+    "efficiency": 0.85,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.55,
+      "nobleMetals": 0.2,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenCoreFissionReactorI"
+  },
+  {
+    "dataName": "CO_FighterMoltenCoreFissionReactorII",
+    "friendlyName": "Aircraft Molten Core Fission Reactor II",
+    "maxOutput_GW": 1.75,
+    "specificPower_tGW": 3.5,
+    "powerPlantClass": "Liquid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterMoltenCoreFissionReactorII",
+    "efficiency": 0.88,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.55,
+      "nobleMetals": 0.2,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenCoreFissionReactorII"
+  },
+  {
+    "dataName": "CO_FighterMoltenCoreFissionReactorIII",
+    "friendlyName": "Aircraft Molten Core Fission Reactor III",
+    "maxOutput_GW": 21.0,
+    "specificPower_tGW": 3,
+    "powerPlantClass": "Liquid_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterMoltenCoreFissionReactorIII",
+    "efficiency": 0.9,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.55,
+      "nobleMetals": 0.2,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenCoreFissionReactorIII"
+  },
+  {
+    "dataName": "CO_FighterVaporCoreFissionReactorI",
+    "friendlyName": "Aircraft Vapor Core Fission Reactor I",
+    "maxOutput_GW": 0.325,
+    "specificPower_tGW": 4,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterVaporCoreFissionReactorI",
+    "efficiency": 0.9,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.5,
+      "nobleMetals": 0.25,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_VaporCoreFissionReactorI"
+  },
+  {
+    "dataName": "CO_FighterVaporCoreFissionReactorII",
+    "friendlyName": "Aircraft Vapor Core Fission Reactor II",
+    "maxOutput_GW": 1.0,
+    "specificPower_tGW": 3,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterVaporCoreFissionReactorII",
+    "efficiency": 0.92,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.5,
+      "nobleMetals": 0.25,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_VaporCoreFissionReactorII"
+  },
+  {
+    "dataName": "CO_FighterVaporCoreFissionReactorIII",
+    "friendlyName": "Aircraft Vapor Core Fission Reactor III",
+    "maxOutput_GW": 3.0,
+    "specificPower_tGW": 2.5,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterVaporCoreFissionReactorIII",
+    "efficiency": 0.92,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.5,
+      "nobleMetals": 0.25,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_VaporCoreFissionReactorIII"
+  },
+  {
+    "dataName": "CO_FighterGasCoreFissionReactorI",
+    "friendlyName": "Aircraft Gas Core Fission Reactor I",
+    "maxOutput_GW": 0.4,
+    "specificPower_tGW": 8,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterGasCoreFissionReactorI",
+    "efficiency": 0.9,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.45,
+      "nobleMetals": 0.3,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_GasCoreFissionReactorI"
+  },
+  {
+    "dataName": "CO_FighterGasCoreFissionReactorII",
+    "friendlyName": "Aircraft Gas Core Fission Reactor II",
+    "maxOutput_GW": 1.65,
+    "specificPower_tGW": 5,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterGasCoreFissionReactorII",
+    "efficiency": 0.91,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.45,
+      "nobleMetals": 0.3,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_GasCoreFissionReactorII"
+  },
+  {
+    "dataName": "CO_FighterGasCoreFissionReactorIII",
+    "friendlyName": "Aircraft Gas Core Fission Reactor III",
+    "maxOutput_GW": 7.5,
+    "specificPower_tGW": 3,
+    "powerPlantClass": "Gas_Core_Fission",
+    "requiredProjectName": "CO_Project_FighterGasCoreFissionReactorIII",
+    "efficiency": 0.95,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.45,
+      "nobleMetals": 0.3,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_GasCoreFissionReactorIII"
+  },
+  {
+    "dataName": "CO_FighterAntimatterPlasmaCoreReactorI",
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor I",
+    "maxOutput_GW": 60.0,
+    "specificPower_tGW": 0.4,
+    "powerPlantClass": "Antimatter_Plasma_Core",
+    "requiredProjectName": "CO_Project_FighterAntimatterPlasmaCoreReactorI",
+    "efficiency": 0.9975,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.5999,
+      "nobleMetals": 0.2,
+      "antimatter": 0.0001
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterPlasmaCoreReactorI"
+  },
+  {
+    "dataName": "CO_FighterAntimatterPlasmaCoreReactorII",
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor II",
+    "maxOutput_GW": 557.5,
+    "specificPower_tGW": 0.04,
+    "powerPlantClass": "Antimatter_Plasma_Core",
+    "requiredProjectName": "CO_Project_FighterAntimatterPlasmaCoreReactorII",
+    "efficiency": 0.9975,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.59999,
+      "nobleMetals": 0.2,
+      "antimatter": 1e-05
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterPlasmaCoreReactorII"
+  },
+  {
+    "dataName": "CO_FighterAntimatterPlasmaCoreReactorIII",
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor III",
+    "maxOutput_GW": 3300.0,
+    "specificPower_tGW": 0.004,
+    "powerPlantClass": "Antimatter_Plasma_Core",
+    "requiredProjectName": "CO_Project_FighterAntimatterPlasmaCoreReactorIII",
+    "efficiency": 0.998,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.599989,
+      "nobleMetals": 0.2,
+      "antimatter": 1e-06,
+      "exotics": 1e-05
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterPlasmaCoreReactorIII"
+  },
+  {
+    "dataName": "CO_FighterAntimatterBeamCoreReactor",
+    "friendlyName": "Aircraft Antimatter Beam Core Reactor",
+    "maxOutput_GW": 150000.0,
+    "specificPower_tGW": 2e-05,
+    "powerPlantClass": "Antimatter_Beam_Core",
+    "requiredProjectName": "CO_Project_FighterAntimatterBeamCoreReactor",
+    "efficiency": 0.999,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.4,
+      "nobleMetals": 0.3,
+      "antimatter": 0.05,
+      "exotics": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_AntimatterBeamCoreReactor"
+  },
+  {
+    "dataName": "CO_FighterExodusAuxiliaryReactor",
+    "friendlyName": "Aircraft Return-Margin Auxiliary Reactor",
+    "maxOutput_GW": 0.6,
+    "specificPower_tGW": 3.4,
+    "powerPlantClass": "Solid_Core_Fission",
+    "requiredProjectName": "CO_Project_LongRoadHome",
+    "efficiency": 0.825,
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 0.1,
+      "volatiles": 0.1,
+      "metals": 0.65,
+      "nobleMetals": 0.1,
+      "fissiles": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_SolidCoreFissionReactorVIII"
+  }
+]

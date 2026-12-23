@@ -1,0 +1,26 @@
+Carrier Operations - 航母与舰载机
+0.12.3 public beta | Terra Invicta 1.0.65 | Steam App ID 1176470
+
+更新已有创意工坊条目
+
+本次更新对应 Carrier Operations - 航母与舰载机。原上传目录中的 PublishedFileId 为 3832204754。
+1. 在游戏的模组界面选择更新现有模组，核对条目名称和 ID。保留并备份该条目的 WorkshopItemInfo.xml。
+2. 打开游戏为该条目指定的文件夹，把 UploadContent 内的全部内容复制到根目录。ModInfo.json 和 CarrierOperations.dll 应直接位于该目录。保留已有的 XML 文件。不要上传整个 ZIP 或 PublisherNotes。
+3. 可使用 PublisherNotes/description.bilingual.txt 更新简介。UploadContent/CHANGELOG.txt 顶部为本次中英文更新说明。
+4. 提交前核对 DLL 和 ModInfo.json 为 0.12.3。此包没有自动上传，也未修改游戏或上传目录。
+5. 现有玩家需更新本地模组，重启游戏并在 UMM 核对 0.12.3。不要同时启用开发版和创意工坊版。安装依赖及玩法见 UploadContent 下的中英文 README。
+
+Updating the existing Workshop item
+
+Choose Update Existing Mod for Carrier Operations - 航母与舰载机 (item 3832204754). Back up and retain its WorkshopItemInfo.xml.
+Copy the contents of UploadContent into the item's folder. Keep ModInfo.json and CarrierOperations.dll at its root. Leave PublisherNotes and the delivery ZIP outside the upload folder.
+The bilingual description is in PublisherNotes. The first section of UploadContent/CHANGELOG.txt contains the patch notes.
+This kit does not publish or install the update. Verify the item and version before submitting. After updating the local installation, restart the game and check for a single copy of 0.12.3 in Unity Mod Manager.
+
+References / 参考资料
+Installation: https://wiki.hoodedhorse.com/Terra_Invicta/Mods
+Game-linked modding documentation: https://wiki.hoodedhorse.com/Terra_Invicta/Modding
+Upload/update workflow: https://github.com/TROYTRON/ti-mods/blob/main/tutorials/Uploading%20and%20Updating%20Workshop%20Mod.md
+Preview and upload API: https://partner.steamgames.com/doc/api/ISteamUGC#SubmitItemUpdateResult_t
+Steam title/description limits: https://partner.steamgames.com/doc/api/ISteamRemoteStorage#Constants
+BBCode: https://steamcommunity.com/comment/Guide/formattinghelp

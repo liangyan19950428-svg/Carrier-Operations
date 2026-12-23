@@ -1,0 +1,8 @@
+{
+  "file": "co_fighter_nose_autocannon.png",
+  "generationMode": "built-in-image_gen",
+  "generatedOn": "2026-10-28",
+  "referencePolicy": "Local vanilla autocannon and 10-inch nose cannon inspected as style references; extracted source sprites are not distributed.",
+  "prompt": "Create ONE production-ready square PNG UI equipment icon for a Terra Invicta mod: an aircraft 40 mm NOSE-mounted autocannon. Reference image 1 is the gun symbol and original flat schematic style; reference image 2 is the NOSE weapon silhouette and gold/amber category tile, which the new asset must follow. Re-create the compact blue-gray multiple-barrel autocannon from image 1 with thin white/pale cyan outlines, pointing horizontally RIGHT. Place it centered on the gold/yellow/orange NOSE weapon badge from image 2: an asymmetrical wedge/shield whose left vertical edge is taller, bevels at upper-left/lower-left, and top and bottom edges taper toward the shorter straight vertical RIGHT edge. Do NOT use the eight-sided red hull weapon badge. This must look like a vanilla small UI icon, crisp flat schematic vector-like strokes, minimal gradient on gold badge, no detailed 3D rendering, no shadows outside badge. No text, no digits, no watermark, no extra mini shields. Use a square 1024x1024 canvas with the badge nearly filling it and 4% transparent safe margin. All pixels outside the badge are genuinely transparent. Keep the autocannon's gun breech at left and short barrel cluster extending to right; visual weight centered and readable at 64x64.",
+  "scope": "CO_Fighter40mmNoseAutocannon only; vanilla icon path remains a valid fallback. Designer, equipment lists, ship details and combat weapon HUD use this PNG. Jammed weapon placeholder is preserved."
+}

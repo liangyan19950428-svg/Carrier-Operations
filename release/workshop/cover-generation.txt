@@ -1,0 +1,29 @@
+Approved Workshop cover: science-fiction carrier, integrated armored hull
+Approved on: 2026-11-02 (Asia/Shanghai)
+Generated with built-in image_gen.imagegen.
+
+INITIAL GENERATION
+Generated with the built-in image_gen tool, 2026-10-31.
+cover-scifi-master.png: original generated promotional artwork.
+cover-scifi.png: 512x512 PNG export for Steam, without cropping or artwork changes.
+This is promotional concept art, not a gameplay screenshot.
+
+Use case: ads-marketing.
+Asset: a finished SQUARE premium science-fiction Steam Workshop promotional cover for the Terra Invicta mod "Carrier Operations". Brand new cinematic key art, not a UI icon.
+Scene: in deep space over the curved blue limb of an Earth-like planet, a massive expeditionary space carrier launches a coordinated wave of small strike craft. Make this the heroic defining visual story: the carrier transports the force, the tiny craft accelerate away from illuminated hangars toward a distant conflict.
+Subject/design: original grounded hard-science-fiction spacecraft architecture. The carrier is a huge dark gunmetal vessel with an imposing OPEN CIRCULAR / horseshoe armored central framework, long structural spines, layered plated trusses, machinery and several recessed amber-lit hangar mouths. An unusual, recognizable orbital industrial silhouette, not a sea aircraft carrier, not a Star Destroyer triangle. Show a dramatic three-quarter perspective with the carrier filling the central field diagonally. Eight to twelve much smaller pale grey delta-shaped spacecraft fan away from the hangars into the foreground; the nearest two have crisp paneling, blue-white engine plumes and clearly read as spacecraft, not modern atmospheric jets. Strong relative scale: each aircraft is a small fraction of the carrier's length. A few tiny escorts and two distant pinprick orange detonations may establish depth, but keep the scene focused on launch rather than chaos.
+Composition: SQUARE poster, ideally 1536x1536. Upper 24 percent is uncluttered dark navy negative space containing title typography. Carrier dominates middle 55 percent; fighter formation and subtle blue planetary horizon lead through the lower 30 percent. Strong triangular visual hierarchy, deep scale, controlled atmospheric depth in vacuum, clean silhouettes that remain understandable at 200-pixel thumbnail size. Keep all typography safely inset from edges.
+Style: cinematic realistic science-fiction illustration, sophisticated industrial materials, matte carbon-dark armor, etched seams, small navigational lights, physically convincing directional starlight, icy cyan rim illumination and warm amber hangar light. Dramatic but tasteful contrast. Crisp focal carrier and foreground aircraft, background quieter. Subtle stars, no busy colorful nebula. High production-value concept illustration for a strategy game expansion.
+Exact text, and ONLY this text: large upper title on two lines "CARRIER" / "OPERATIONS"; immediately below in clearly readable refined Chinese lettering "航母与舰载机"; very small bottom text "PUBLIC BETA". English title silver-white bold geometric sans serif, Chinese white, restrained cyan detail. Text should be professionally integrated in poster, not pasted as a UI panel.
+Avoid: flat icon badge, large hangar symbol, plastic toy look, anime, people, terrestrial runways, sea water, aircraft carrier flight deck, flags, familiar copyrighted franchise ship silhouettes, fake gameplay HUD, claims or feature labels, extra text, watermark, company logos. Opaque background.
+
+
+FINAL STRUCTURAL REVISION
+Built-in image generation tool: image_gen.imagegen
+Operation: edit existing cover-scifi-master.png; replace raised horseshoe structure with integrated armored hull.
+Output: cover-scifi-v2-master.png
+Steam-sized export: cover-scifi-v2.png (mechanical resize only)
+
+Edit this existing square promotional cover for the space game mod CARRIER OPERATIONS. Preserve the overall composition, lighting, typography, Earth, foreground fighter craft, and main carrier hangars.
+SURGICAL STRUCTURAL REVISION: The giant raised rear horseshoe-shaped / semicircular rim of the carrier, visible across the upper rear half of the ship approximately x=24%-89%, y=25%-46% of the entire picture, looks awkward. Completely remove that tall curved looping appendage, its thin supporting struts, and the big empty opening under it. Replace it with a solid, relatively low-profile integrated armored dorsal hull and compact shoulders, aligned longitudinally with the main ship body. The rear upper silhouette must be cohesive and purposeful: stepped industrial armor panels, modest recessed machinery and a few small antennas, all visibly structurally connected to the main carrier. No giant arcs, no hoops, no hollow ring, no disconnected arms. The carrier should be a powerful sleek long capital ship with believable compact hard-science-fiction construction.
+Preserve the foreground long row of amber illuminated launch bays, launching small aircraft, the two large foreground delta-wing fighters and bright blue-white engine plumes. Keep the cinematic scale and perspective. Preserve the existing exact text and its placement: "CARRIER", "OPERATIONS", "航母与舰载机", and "PUBLIC BETA". Maintain dark starfield, Earth curvature, metallic grey hull, cool blue light and warm amber hangar lights. No annotation marks, no red circle, no new text. Square finished publication-quality cover.

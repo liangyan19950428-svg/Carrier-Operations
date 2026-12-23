@@ -1,0 +1,9 @@
+{
+  "generationMode": "built-in-image_gen",
+  "useCase": "logo-brand",
+  "asset": "co_orbital_airbase.png",
+  "status": "shared-aviation-badge-for-list-and-preview; management-layouts-use-six-separate-facility-sprites",
+  "prompt": "Use case: logo-brand. Asset type: one finished square raster icon for a Terra Invicta orbital fighter-base station module, visually coordinated with restrained blue-teal technical module badges. Draw a new original emblem. A nearly square BLUE-TEAL badge with clipped TOP-RIGHT and BOTTOM-LEFT corners, thin dark teal rim, subtle cyan-teal to deep muted teal vertical gradient, other corners square, 5 percent outer padding. Center a bold PALE ICE-CYAN silhouette of an ORBITAL AVIATION BASE: a short broad horizontal station docking spine with two large symmetric rectangular hangar pods, and ONE clearly recognizable small delta-wing spaceplane pointing upward in front of the center. The station and the plane must be distinguishable at 48-pixel display size. The emblem must look different from a single doorway hangar icon: emphasize the horizontal modular orbital station silhouette. Use very few thick geometric shapes, strong negative space and flat colors, no fine machinery. No text, lettering, numbers, stars, surrounding scene, logos, watermark, photorealism, drop shadows or glow outside badge. One standalone icon, not a UI screenshot or an icon sheet. Actual transparent alpha outside the clipped badge, not a painted checkerboard. Square 1024x1024.",
+  "referencePolicy": "New artwork matching existing project badge style; no vanilla game image is distributed.",
+  "createdLocalDate": "2026-10-21"
+}

@@ -1,0 +1,60 @@
+[h1]Let the carrier handle the journey. Let the strike craft close the distance.[/h1]
+
+Carrier Operations adds a designable aviation force to Terra Invicta. Carriers transport short-range strike craft and launch an attack wave during combat. Orbital airbases and surface airfields use the same aircraft to defend colonies and launch raids.
+
+[b]Version 0.12.3 public beta. Target game version: 1.0.65. English and Simplified Chinese follow your selected game language.[/b]
+
+Fixed a crash when fleets evaluate surface landing sites, including during AI planning. Updated the ship designer integration for saved aircraft designs and baselines.
+
+[h2]Installation[/h2]
+This is a DLL/code mod and requires [url=https://www.nexusmods.com/site/mods/21]Unity Mod Manager[/url] installed into the game (built against UMM 0.33.0.0). On Windows, choose Terra Invicta and DoorstopProxy. Subscribe, install/enable the mod in the main-menu Mods screen, check Use Mods, and restart the game. Ctrl+F10 shows UMM's loading status.
+
+No ExoFighter Expansion or other ship expansion is required. You can continue a 0.12.2 campaign after updating. Compatibility with other ship, designer, exofighter or combat overhauls needs separate testing. Do not enable a development copy alongside this Workshop version. New hulls and aviation inventory become part of your save; removing the mod mid-campaign is not supported. Multiplayer is untested.
+
+[h2]Build an air group[/h2]
+[list]
+[*]Three dedicated carriers: Light Carrier, Fleet Carrier and Expeditionary Carrier.
+[*]Three corresponding battlecarriers, trading aircraft capacity for direct nose-mounted firepower.
+[*]Four designable airframes: Carrier Strike Craft, Advanced Carrier Strike Craft, Neurally Integrated Carrier Strike Craft and Autonomous Carrier Strike Craft.
+[*]Aircraft-specific miniature drives, reactors, weapons and support equipment. Balance mass, fuel, armor and maneuverability in the familiar ship designer.
+[*]Each hangar occupies one utility slot and holds four aircraft. Hangars fit this mod's aviation hulls; aircraft and hangars add no mission control.
+[/list]
+
+A carrier's cost and mass include its initial aircraft. Squadrons keep callsigns such as Eagle-1 through Eagle-4. Replacing losses does not renumber the other aircraft.
+
+[h2]One attack wave, a persistent air group[/h2]
+Choose your aircraft commitment before battle, then launch from carriers that have entered tactical combat. Each battle allows one attack wave. Auto-resolution also includes your preselected aircraft.
+
+The Carrier Strike role provides dedicated AI: approach, fire, escape laterally, and face the threat with nose armor while coasting when conditions permit. Manual control remains available. Give your own orders to take over, or enable AI control again to resume automated flight.
+
+After battle, carriers spend limited supplies to refuel and rearm survivors. Supplies cannot repair damage. Aircraft Servicing in the fleet orders shows reserves anywhere; at an owned shipyard, pay once to repair aircraft, replace losses and restock the fleet. Multiple workstations can work in parallel.
+
+[h2]Defend colonies and strike from orbit[/h2]
+Each hab can have one upgradeable aviation facility.
+[list]
+[*]Three orbital airbase grades hold 8, 16 or 32 aircraft and support battles in their own orbit.
+[*]Three surface airfield grades hold 16, 32 or 64 aircraft and cover their body's interface orbits.
+[*]Choose a launch facility and aircraft quantity for raids against valid hostile targets within coverage.
+[*]Order named blueprints and receive aircraft individually as they finish, without waiting for the whole batch.
+[*]Seven operational days restore surviving aircraft and replenish ammunition and fuel. Servicing is included in facility upkeep; losses still require paid replacements.
+[/list]
+
+Transfer aircraft between owned carriers and airbases when docking or orbital conditions permit. The receiver adds seven operational days for reception. Refit an existing aircraft to a saved design of the same airframe, including a different reactor or drive class. Saving a new blueprint does not refit deployed aircraft for free.
+
+[h2]Clean up orbital debris[/h2]
+Integrated Orbital Airbases and Orbital Aviation Hubs can spend water to remove local debris clouds. An operational nanofactory at the same station recovers metals, occasionally noble metals. Broadcasting facilities in Earth orbit can also provide a small global publicity benefit.
+
+The first faction to proactively clear debris in an Earth interface orbit earns the Starlight Custodians award.
+
+[h2]Getting started[/h2]
+[olist]
+[*]Research the relevant aircraft, hangar, aviation hull or airbase projects.
+[*]Select an aircraft hull in the ship designer, equip it and save a standard design.
+[*]Build an aviation ship with compatible hangars, or order aircraft through Airbase Aircraft on the hab screen.
+[*]Choose aircraft before battle. Carrier aircraft also need to be launched after their carrier enters tactical combat. Enable the aircraft's AI control to use the dedicated flight logic.
+[/olist]
+
+[h2]Public beta[/h2]
+Human AI factions have purchasing, replacement and maintenance logic for aviation forces. This part has not yet received full campaign validation; reports on long-term behavior and balance are welcome. Combat-strength estimates and aviation economics will continue to be refined.
+
+For bug reports, include game and mod versions, other enabled mods, reproduction steps, and the relevant save and Player.log. Ship models reuse assets from the base game. Aviation facility layout artwork and some function icons were created with AI assistance.

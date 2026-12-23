@@ -1,0 +1,15 @@
+{
+  "generationMode": "built-in-image_gen",
+  "useCase": "logo-brand",
+  "referencePolicy": "Vanilla icons inspected locally for style only; not copied into generated assets or distribution.",
+  "assets": [
+    {
+      "file": "co_hangar.png",
+      "prompt": "Use case: logo-brand. Asset type: finished raster utility-module icon for a Terra Invicta spacecraft designer mod. Create ONE square icon, 1024x1024, transparent outside its badge. Match the game's restrained flat technical icon language: an almost-square blue-teal badge with clipped TOP-RIGHT and BOTTOM-LEFT corners, thin dark teal rim, subtle vertical gradient from medium cyan-teal at top to deep muted teal at bottom, other two corners square. Badge fills 94% of canvas, even transparent outer padding. Center a bold, exceptionally readable PALE ICE-CYAN silhouette of a spacecraft carrier hangar: a simple squared arch doorway with a dark navy opening and ONE small top-down delta-wing spaceplane pointed upward in front of it. Make the aircraft and hangar distinguishable at 48 pixels. Use a few thick geometric shapes, flat uniform colors, no tiny mechanical details, no perspective illustration, no stars or surrounding scene. No lettering, no numbers, no logos, no watermark, no drop shadow outside badge, no glow. This is a newly drawn original emblem; not a screenshot or a UI mockup. The icon must visually pair with teal engineering/electronic warfare module badges. Actual transparent alpha outside the clipped badge, not a checkerboard."
+    },
+    {
+      "file": "co_aviation_command.png",
+      "prompt": "Use case: logo-brand. Asset type: finished raster utility-module icon for a Terra Invicta spacecraft designer mod. Create ONE square icon, 1024x1024, transparent outside its badge. Match the game's restrained flat technical icon language: an almost-square blue-teal badge with clipped TOP-RIGHT and BOTTOM-LEFT corners, thin dark teal rim, subtle vertical gradient from medium cyan-teal at top to deep muted teal at bottom, other two corners square. Badge fills 94% of canvas, even transparent outer padding. Center a bold PALE ICE-CYAN aviation command emblem: a simple small top-down delta-wing spaceplane pointed upward at lower center, above it a single short antenna node with TWO broad concentric radar arcs radiating upward. Use a dark navy simplified semicircular support shape behind the aircraft if needed for contrast, keep composition extremely clean. Make aircraft plus command/data-link signal instantly readable at 48 pixels. Only a few thick geometric forms, flat uniform colors, no tiny circuitry, no perspective illustration, no stars or surrounding scene. No text, no letters, no numbers, no logos, no watermark, no external drop shadows, no glow. This is a newly drawn original emblem, not a screenshot or UI mockup. Actual transparent alpha outside the clipped badge, not a checkerboard."
+    }
+  ]
+}

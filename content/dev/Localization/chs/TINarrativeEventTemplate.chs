@@ -1,0 +1,7 @@
+TINarrativeEventTemplate.CO_StarlightCustodians.summary=我们率先主动清除了地球交互轨道的碎片，赢得了全球关注。获得500影响力、500基础科研点，并在全球开展一次强度10的宣传活动。
+TINarrativeEventTemplate.CO_StarlightCustodians.query=报废的卫星、遗弃的火箭级和战争留下的残骸，正在挤占人类通往太空的道路。每一次碰撞都可能制造更多碎片，让下一次发射变得更加危险。<br><br>今天，我们的航空作业队主动离开空间站，清理了尚未威胁本站的远处残骸。危险碎片被移出航道，作业中获取的轨道测量与处理数据也已送往研究部门。<br><br>地面上的人们看不见这些细小的变化，但航天机构、科研团队和新闻媒体已经注意到了我们的工作。“星空清理者”的称呼开始出现在报道中。许多人第一次通过这项成果认识了我们的组织，也开始愿意倾听我们的主张。
+TINarrativeEventTemplate.CO_StarlightCustodians.option0=让通往星空的道路保持畅通。
+TINarrativeEventTemplate.CO_StarlightCustodians.optionResult0=这次主动清理为航天安全树立了榜样。新的研究资料和公众支持将帮助我们继续前进。
+TINarrativeEventTemplate.displayName.CO_StarlightCustodians=星空清理者
+TINarrativeEventTemplate.CO_StarlightCustodians.optionDetail0=<skip/>
+TINarrativeEventTemplate.event_DebrisDuty.option3=利用本站的制造设施或高级空港收集并回收碎片。

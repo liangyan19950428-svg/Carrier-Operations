@@ -1,0 +1,7 @@
+TINarrativeEventTemplate.CO_StarlightCustodians.summary=We are the first faction to proactively clear debris from an Earth interface orbit, earning worldwide attention, 500 Influence, 500 base Research and a strength-10 global publicity effort.
+TINarrativeEventTemplate.CO_StarlightCustodians.query=Dead satellites, discarded rocket stages and the wreckage of war are crowding humanity's road to space. Every collision can create new debris and endanger future launches.<br><br>Today our aviation crews left their station to remove distant wreckage before it threatened the facility. Dangerous debris has been cleared from orbital traffic lanes, and new tracking and recovery data sent to our researchers.<br><br>The difference is invisible from the ground, but space agencies, researchers and newsrooms have noticed. Reports are calling us the Starlight Custodians. People who first encountered our organization through this work are now willing to hear what we have to say.
+TINarrativeEventTemplate.CO_StarlightCustodians.option0=Keep the road to the stars open.
+TINarrativeEventTemplate.CO_StarlightCustodians.optionResult0=Our proactive cleanup sets an example for safer spaceflight. New research data and public support will help us carry this work forward.
+TINarrativeEventTemplate.displayName.CO_StarlightCustodians=Starlight Custodians
+TINarrativeEventTemplate.CO_StarlightCustodians.optionDetail0=<skip/>
+TINarrativeEventTemplate.event_DebrisDuty.option3=Collect and recycle debris using our manufacturing facilities or advanced airbase.

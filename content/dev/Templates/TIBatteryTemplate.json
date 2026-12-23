@@ -1,0 +1,78 @@
+[
+  {
+    "dataName": "CO_FighterLithiumIonBattery",
+    "friendlyName": "Aircraft Lithium-Ion Battery",
+    "grouping": 99,
+    "energyCapacity_GJ": 2,
+    "rechargeRate_GJs": 0.001,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.8,
+      "nobleMetals": 0,
+      "fissiles": 0,
+      "exotics": 0
+    },
+    "crew": 0,
+    "mass_tons": 2.0,
+    "hp": 3,
+    "iconResource": "shipbuildericons/ICO_LithiumIonBattery",
+    "requiredProjectName": "CO_Project_FighterT1"
+  },
+  {
+    "dataName": "CO_FighterGrapheneBattery",
+    "friendlyName": "Aircraft Graphene Battery",
+    "grouping": 99,
+    "energyCapacity_GJ": 4,
+    "rechargeRate_GJs": 0.0025,
+    "weightedBuildMaterials": {
+      "volatiles": 0.75,
+      "metals": 0.2,
+      "nobleMetals": 0.05,
+      "fissiles": 0,
+      "exotics": 0
+    },
+    "requiredProjectName": "Project_GrapheneBattery",
+    "crew": 0,
+    "mass_tons": 2.0,
+    "hp": 3,
+    "iconResource": "shipbuildericons/ICO_GrapheneBattery"
+  },
+  {
+    "dataName": "CO_FighterQuantumBattery",
+    "friendlyName": "Aircraft Quantum Battery",
+    "grouping": 99,
+    "energyCapacity_GJ": 6.153846154,
+    "rechargeRate_GJs": 0.003846154,
+    "weightedBuildMaterials": {
+      "volatiles": 0.5,
+      "metals": 0.3,
+      "nobleMetals": 0.2,
+      "fissiles": 0,
+      "exotics": 0
+    },
+    "requiredProjectName": "Project_QuantumBattery",
+    "crew": 0,
+    "mass_tons": 2.0,
+    "hp": 3,
+    "iconResource": "shipbuildericons/ICO_QuantumBattery"
+  },
+  {
+    "dataName": "CO_FighterSuperconductingCoilBattery",
+    "friendlyName": "Aircraft Superconducting Coil Battery",
+    "grouping": 99,
+    "energyCapacity_GJ": 16.0,
+    "rechargeRate_GJs": 0.0075,
+    "weightedBuildMaterials": {
+      "volatiles": 0.5,
+      "metals": 0.3,
+      "nobleMetals": 0.2,
+      "fissiles": 0,
+      "exotics": 0
+    },
+    "requiredProjectName": "Project_SuperconductingCoilBattery",
+    "crew": 0,
+    "mass_tons": 2.0,
+    "hp": 4,
+    "iconResource": "shipbuildericons/ICO_SuperconductingCoilBattery"
+  }
+]

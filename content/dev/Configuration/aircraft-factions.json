@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "primaryProjects": {
+    "DestroyCouncil": "CO_Project_HymnToCourage",
+    "ResistCouncil": "CO_Project_LastLineOfDefense",
+    "CooperateCouncil": "CO_Project_PrecisionDeterrence",
+    "EscapeCouncil": "CO_Project_LongRoadHome",
+    "ExploitCouncil": "CO_Project_AviationEconomiesOfScale",
+    "AppeaseCouncil": "CO_Project_ShieldOfRestraint",
+    "SubmitCouncil": "CO_Project_GiftsOfTheSky"
+  },
+  "projects": [
+    {
+      "id": "CO_Project_HymnToCourage",
+      "faction": "DestroyCouncil",
+      "prereqs": [
+        "CO_Project_FighterT1",
+        "Project_OrionDrive"
+      ],
+      "researchCost": 1000
+    },
+    {
+      "id": "CO_Project_LastLineOfDefense",
+      "faction": "ResistCouncil",
+      "prereqs": [
+        "CO_Project_FighterT3",
+        "Project_AntimatterTorpedoLauncher"
+      ],
+      "researchCost": 2000
+    },
+    {
+      "id": "CO_Project_PrecisionDeterrence",
+      "faction": "CooperateCouncil",
+      "prereqs": [
+        "CO_Project_FighterT2",
+        "Project_OlympusNuclearTorpedoBay"
+      ],
+      "researchCost": 1500
+    },
+    {
+      "id": "CO_Project_LongRoadHome",
+      "faction": "EscapeCouncil",
+      "prereqs": [
+        "CO_Project_FighterT3",
+        "CO_Project_FighterMinimagDrive",
+        "CO_Project_FighterSolidCoreFissionReactorVIII"
+      ],
+      "researchCost": 2000
+    },
+    {
+      "id": "CO_Project_AviationEconomiesOfScale",
+      "faction": "ExploitCouncil",
+      "prereqs": [
+        "CO_Project_FighterT2",
+        "IndustrializationofSpace"
+      ],
+      "researchCost": 1500
+    },
+    {
+      "id": "CO_Project_ShieldOfRestraint",
+      "faction": "AppeaseCouncil",
+      "prereqs": [
+        "CO_Project_FighterT2",
+        "Project_ECM2"
+      ],
+      "researchCost": 1500
+    },
+    {
+      "id": "CO_Project_GiftsOfTheSky",
+      "faction": "SubmitCouncil",
+      "prereqs": [
+        "CO_Project_FighterT2",
+        "Project_HydraDiplomacy",
+        "Project_TheirWarships"
+      ],
+      "researchCost": 3000
+    },
+    {
+      "id": "CO_Project_FighterOrionDrive",
+      "faction": "DestroyCouncil",
+      "prereqs": [
+        "Project_OrionDrive",
+        "CO_Project_FighterT1",
+        "CO_Project_HymnToCourage"
+      ],
+      "researchCost": 1000
+    },
+    {
+      "id": "CO_Project_FighterAdvancedOrionDrive",
+      "faction": "DestroyCouncil",
+      "prereqs": [
+        "Project_AdvancedOrionDrive",
+        "CO_Project_FighterT1",
+        "CO_Project_HymnToCourage"
+      ],
+      "researchCost": 2500
+    },
+    {
+      "id": "CO_Project_FighterAcheronNuclearTorpedo",
+      "faction": "CooperateCouncil",
+      "prereqs": [
+        "CO_Project_PrecisionDeterrence",
+        "Project_AcheronNuclearTorpedoBay"
+      ],
+      "researchCost": 500
+    },
+    {
+      "id": "CO_Project_FighterTartarusNuclearTorpedo",
+      "faction": "CooperateCouncil",
+      "prereqs": [
+        "CO_Project_PrecisionDeterrence",
+        "Project_TartarusNuclearTorpedoBay"
+      ],
+      "researchCost": 500
+    },
+    {
+      "id": "CO_Project_FighterStyxNuclearTorpedo",
+      "faction": "CooperateCouncil",
+      "prereqs": [
+        "CO_Project_PrecisionDeterrence",
+        "Project_StyxNuclearTorpedoBay"
+      ],
+      "researchCost": 500
+    },
+    {
+      "id": "CO_Project_FighterBrilliantSkyMissile",
+      "faction": "SubmitCouncil",
+      "prereqs": [
+        "CO_Project_GiftsOfTheSky",
+        "CO_Project_FighterT4",
+        "AdvancedMissileWarfareDoctrine"
+      ],
+      "researchCost": 3000
+    }
+  ],
+  "parts": [
+    {
+      "id": "CO_FighterOrionDrivex1",
+      "faction": "DestroyCouncil",
+      "projectId": "CO_Project_FighterOrionDrive",
+      "existingIdPreserved": true
+    },
+    {
+      "id": "CO_FighterAdvancedOrionDrivex1",
+      "faction": "DestroyCouncil",
+      "projectId": "CO_Project_FighterAdvancedOrionDrive",
+      "existingIdPreserved": true
+    },
+    {
+      "id": "CO_FighterAntimatterTorpedoRack",
+      "faction": "ResistCouncil",
+      "projectId": "CO_Project_LastLineOfDefense",
+      "sourceId": "AntimatterTorpedoLauncher"
+    },
+    {
+      "id": "CO_FighterOlympusNuclearTorpedoRack",
+      "faction": "CooperateCouncil",
+      "projectId": "CO_Project_PrecisionDeterrence",
+      "sourceId": "OlympusNuclearTorpedoBay"
+    },
+    {
+      "id": "CO_FighterAcheronNuclearTorpedoRack",
+      "faction": "CooperateCouncil",
+      "projectId": "CO_Project_FighterAcheronNuclearTorpedo",
+      "sourceId": "AcheronNuclearTorpedoBay"
+    },
+    {
+      "id": "CO_FighterTartarusNuclearTorpedoRack",
+      "faction": "CooperateCouncil",
+      "projectId": "CO_Project_FighterTartarusNuclearTorpedo",
+      "sourceId": "TartarusNuclearTorpedoBay"
+    },
+    {
+      "id": "CO_FighterStyxNuclearTorpedoRack",
+      "faction": "CooperateCouncil",
+      "projectId": "CO_Project_FighterStyxNuclearTorpedo",
+      "sourceId": "StyxNuclearTorpedoBay"
+    },
+    {
+      "id": "CO_FighterGlitteringJewelMissileRack",
+      "faction": "SubmitCouncil",
+      "projectId": "CO_Project_GiftsOfTheSky",
+      "sourceId": "GlitteringJewelMissileBay"
+    },
+    {
+      "id": "CO_FighterLuminousSwarmMissileRack",
+      "faction": "SubmitCouncil",
+      "projectId": "CO_Project_GiftsOfTheSky",
+      "sourceId": "LuminousSwarmMissileBay"
+    },
+    {
+      "id": "CO_FighterBrilliantSkyMissileRack",
+      "faction": "SubmitCouncil",
+      "projectId": "CO_Project_FighterBrilliantSkyMissile",
+      "sourceId": "BrilliantSkyMissileBay"
+    },
+    {
+      "id": "CO_FighterExodusPulseDrivex1",
+      "faction": "EscapeCouncil",
+      "projectId": "CO_Project_LongRoadHome"
+    },
+    {
+      "id": "CO_FighterExodusAuxiliaryReactor",
+      "faction": "EscapeCouncil",
+      "projectId": "CO_Project_LongRoadHome"
+    },
+    {
+      "id": "CO_FighterECMProtectorate",
+      "faction": "AppeaseCouncil",
+      "projectId": "CO_Project_ShieldOfRestraint"
+    }
+  ],
+  "provisionalBalance": true,
+  "initiativeResourcesMultiplier": 0.9,
+  "initiativeScope": "New aircraft construction quotes and repair/replacement based on them; no ordinary ships, carrier hulls, replenishment, hours, or retroactive refunds.",
+  "exodusRequiredPair": {
+    "driveId": "CO_FighterExodusPulseDrivex1",
+    "plantId": "CO_FighterExodusAuxiliaryReactor"
+  }
+}

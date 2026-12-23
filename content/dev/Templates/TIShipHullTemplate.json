@@ -1,0 +1,1317 @@
+[
+  {
+    "dataName": "CO_FighterT1",
+    "friendlyName": "Carrier Strike Craft",
+    "noseHardpoints": 1,
+    "hullHardpoints": 1,
+    "internalModules": 2,
+    "consTier": 1,
+    "maxOfficers": 0,
+    "length_m": 22,
+    "toylength_cm": 4.4,
+    "width_m": 5,
+    "volume": 216,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 3,
+    "mass_tons": 24,
+    "crew": 5,
+    "alien": false,
+    "noShipyardBuild": true,
+    "simpleHull": true,
+    "monthlyIncome_Money": 0,
+    "missionControl": 0,
+    "baseConstructionTime_days": 18,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/STOFighter"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_JET"
+    ],
+    "path1": [
+      "earth_JET/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_JET"
+    ],
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 3
+      }
+    ],
+    "requiredProjectName": "CO_Project_FighterT1",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    }
+  },
+  {
+    "dataName": "CO_FighterT2",
+    "friendlyName": "Advanced Carrier Strike Craft",
+    "noseHardpoints": 1,
+    "hullHardpoints": 2,
+    "internalModules": 3,
+    "consTier": 1,
+    "maxOfficers": 0,
+    "length_m": 20,
+    "toylength_cm": 4.0,
+    "width_m": 4.5,
+    "volume": 159,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 4,
+    "mass_tons": 22,
+    "crew": 2,
+    "alien": false,
+    "noShipyardBuild": true,
+    "simpleHull": true,
+    "monthlyIncome_Money": 0,
+    "missionControl": 0,
+    "baseConstructionTime_days": 24,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/STOFighter"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_JET"
+    ],
+    "path1": [
+      "earth_JET/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_JET"
+    ],
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "requiredProjectName": "CO_Project_FighterT2",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    }
+  },
+  {
+    "dataName": "CO_FighterT3",
+    "friendlyName": "Neurally Integrated Carrier Strike Craft",
+    "noseHardpoints": 1,
+    "hullHardpoints": 3,
+    "internalModules": 4,
+    "consTier": 1,
+    "maxOfficers": 0,
+    "length_m": 20,
+    "toylength_cm": 4.0,
+    "width_m": 4.5,
+    "volume": 159,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 5,
+    "mass_tons": 20,
+    "crew": 1,
+    "alien": false,
+    "noShipyardBuild": true,
+    "simpleHull": true,
+    "monthlyIncome_Money": 0,
+    "missionControl": 0,
+    "baseConstructionTime_days": 30,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/STOFighter"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_JET"
+    ],
+    "path1": [
+      "earth_JET/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_JET"
+    ],
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "requiredProjectName": "CO_Project_FighterT3",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    }
+  },
+  {
+    "dataName": "CO_FighterT4",
+    "friendlyName": "Autonomous Carrier Strike Craft",
+    "noseHardpoints": 1,
+    "hullHardpoints": 3,
+    "internalModules": 4,
+    "consTier": 1,
+    "maxOfficers": 0,
+    "length_m": 18,
+    "toylength_cm": 3.6,
+    "width_m": 4,
+    "volume": 113,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 5,
+    "mass_tons": 16,
+    "crew": 0,
+    "alien": false,
+    "noShipyardBuild": true,
+    "simpleHull": true,
+    "monthlyIncome_Money": 0,
+    "missionControl": 0,
+    "baseConstructionTime_days": 36,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/STOFighter"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_JET"
+    ],
+    "path1": [
+      "earth_JET/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_JET"
+    ],
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "requiredProjectName": "CO_Project_FighterT4",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    }
+  },
+  {
+    "dataName": "CO_LightCarrier",
+    "friendlyName": "Light Carrier",
+    "noseHardpoints": 0,
+    "hullHardpoints": 2,
+    "internalModules": 6,
+    "consTier": 3,
+    "maxOfficers": 5,
+    "length_m": 220,
+    "toylength_cm": 8.983,
+    "width_m": 30,
+    "volume": 149029,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 28,
+    "mass_tons": 1500,
+    "crew": 50,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -15,
+    "missionControl": 3,
+    "baseConstructionTime_days": 200,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/Battleship"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_BS"
+    ],
+    "path1": [
+      "earth_BS/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_BS"
+    ],
+    "requiredProjectName": "CO_Project_LightCarrier",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "dataName": "CO_LightAviationWarship",
+    "friendlyName": "Light Battlecarrier",
+    "noseHardpoints": 2,
+    "hullHardpoints": 2,
+    "internalModules": 5,
+    "consTier": 3,
+    "maxOfficers": 5,
+    "length_m": 210,
+    "toylength_cm": 8.575,
+    "width_m": 30,
+    "volume": 142255,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 36,
+    "mass_tons": 1800,
+    "crew": 65,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -15,
+    "missionControl": 3,
+    "baseConstructionTime_days": 200,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/Battleship_1"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_BS_ALT"
+    ],
+    "path1": [
+      "earth_BS_ALT/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_BS_ALT"
+    ],
+    "requiredProjectName": "CO_Project_LightAviationWarship",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "dataName": "CO_FleetCarrier",
+    "friendlyName": "Fleet Carrier",
+    "noseHardpoints": 0,
+    "hullHardpoints": 4,
+    "internalModules": 8,
+    "consTier": 3,
+    "maxOfficers": 5,
+    "length_m": 300,
+    "toylength_cm": 12.25,
+    "width_m": 40,
+    "volume": 361283,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 44,
+    "mass_tons": 2600,
+    "crew": 65,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -25,
+    "missionControl": 4,
+    "baseConstructionTime_days": 240,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/Dreadnought"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_DR"
+    ],
+    "path1": [
+      "earth_DR/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_DR"
+    ],
+    "requiredProjectName": "CO_Project_FleetCarrier",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "dataName": "CO_AviationBattleship",
+    "friendlyName": "Battlecarrier",
+    "noseHardpoints": 2,
+    "hullHardpoints": 4,
+    "internalModules": 7,
+    "consTier": 3,
+    "maxOfficers": 5,
+    "length_m": 280,
+    "toylength_cm": 11.433,
+    "width_m": 35,
+    "volume": 258167,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 48,
+    "mass_tons": 2900,
+    "crew": 85,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -25,
+    "missionControl": 4,
+    "baseConstructionTime_days": 240,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/Dreadnought_1"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_DR_ALT"
+    ],
+    "path1": [
+      "earth_DR_ALT/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_DR_ALT"
+    ],
+    "requiredProjectName": "CO_Project_AviationBattleship",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "dataName": "CO_Supercarrier",
+    "friendlyName": "Expeditionary Carrier",
+    "noseHardpoints": 0,
+    "hullHardpoints": 6,
+    "internalModules": 10,
+    "consTier": 3,
+    "maxOfficers": 6,
+    "length_m": 400,
+    "toylength_cm": 16.333,
+    "width_m": 45,
+    "volume": 609665,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 64,
+    "mass_tons": 4000,
+    "crew": 80,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -30,
+    "missionControl": 5,
+    "baseConstructionTime_days": 270,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/AlienMothership"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_hydra_MS"
+    ],
+    "path1": [
+      "hydra_MS/"
+    ],
+    "path2": [
+      "OBJ_battle_hydra_MS"
+    ],
+    "requiredProjectName": "CO_Project_Supercarrier",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 5,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "dataName": "CO_AviationCapitalShip",
+    "friendlyName": "Capital Battlecarrier",
+    "noseHardpoints": 3,
+    "hullHardpoints": 2,
+    "internalModules": 8,
+    "consTier": 3,
+    "maxOfficers": 6,
+    "length_m": 340,
+    "toylength_cm": 13.883,
+    "width_m": 40,
+    "volume": 409454,
+    "thrusterMultiplier": 1,
+    "structuralIntegrity": 64,
+    "mass_tons": 3800,
+    "crew": 110,
+    "alien": false,
+    "noShipyardBuild": false,
+    "simpleHull": false,
+    "monthlyIncome_Money": -30,
+    "missionControl": 5,
+    "baseConstructionTime_days": 270,
+    "shipyardyOffset": [
+      0,
+      0,
+      0
+    ],
+    "modelResource": [
+      "ships/Titan_1"
+    ],
+    "combatUIpath": [
+      "ui_spacecombat/OBJ_battle_earth_TI_ALT"
+    ],
+    "path1": [
+      "earth_TI_ALT/"
+    ],
+    "path2": [
+      "OBJ_battle_earth_TI_ALT"
+    ],
+    "requiredProjectName": "CO_Project_AviationCapitalShip",
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "shipModuleSlots": [
+      {
+        "moduleSlotType": "Drive",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "PowerPlant",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "Radiator",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "TailArmor",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "LateralArmor",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "NoseArmor",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Propellant",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "HullHardPoint",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "NoseHardPoint",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "moduleSlotType": "Utility",
+        "x": 3,
+        "y": 4
+      }
+    ]
+  }
+]

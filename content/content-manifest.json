@@ -1,0 +1,3771 @@
+{
+  "schemaVersion": 1,
+  "modId": "CarrierOperations",
+  "status": "development-content-not-player-ready",
+  "defaultLoadEnabled": false,
+  "templateDirectory": "dev/Templates",
+  "localizationDirectory": "dev/Localization",
+  "warning": "Do not copy dev/Templates into a playable package before all runtime release gates pass.",
+  "source": {
+    "kind": "installed-vanilla-templates",
+    "baseline": "Terra Invicta 1.0.53b local audit",
+    "sha256": {
+      "TIShipHullTemplate.json": "36952bddffcbebe1c3ab2c2141b7d7df53f985c0eed326c5a43a9b52bd86826b",
+      "TIProjectTemplate.json": "65c4af0411555b0babe86001f1cf5d0e83999b831d6d72e7319702c2c03542d7",
+      "TIUtilityModuleTemplate.json": "442fd74306e123c81cece512a3f0f0d726331e5560555bb25496baadb84a7e64",
+      "TIDriveTemplate.json": "a6aa2119829c75055481357f63d49f4fccc295fabeca0e098057e266b6257371",
+      "TIPowerPlantTemplate.json": "dd08ccdbd0f173ceaea589b1326c3105dd30fe2f94cd5779f7f333f3b20816a8",
+      "TIBatteryTemplate.json": "49059c9eaed539e2289622a7bdabacb23abcc0ccbb15801a7ffa04f7940faced",
+      "TIHeatSinkTemplate.json": "fc679e81bd987e5a867801cb12fa4e0766e36fae36b70cd100ecb68c2f61f7ad",
+      "TIMissileTemplate.json": "823adb7550f07d3e504889626459f3c68e87d45191aa67419d365c16c455351f",
+      "TIGunTemplate.json": "1d7093358ec282391003cb11e6566cc09258881f4ea2c10179fde9afd6723662",
+      "TIHabModuleTemplate.json": "c88e0a156ebe77f565848f1c3e196395ad9f071c312370470c35b44691d8053b",
+      "TINarrativeEventTemplate.json": "5ab709729b26bf9811a0f74cd3e4307da50ae93c222b21de212de8b7e888f9d3"
+    }
+  },
+  "resourcePolicy": {
+    "bundleOriginalGameAssets": false,
+    "bundleOtherModsAssets": false,
+    "bundleGameAssemblies": false,
+    "modelResources": [
+      "ships/STOFighter",
+      "ships/Battleship",
+      "ships/Battleship_1",
+      "ships/Dreadnought",
+      "ships/Dreadnought_1",
+      "ships/AlienMothership",
+      "ships/Titan_1",
+      "habmodules/station_T1_SpaceDock_Module",
+      "habmodules/station_T2_Shipyard_Module",
+      "habmodules/station_T3_Spaceworks_Module"
+    ],
+    "note": "Resource keys reference assets already installed by the game; no model files are redistributed.",
+    "destructionResources": [
+      "habmodules/stationdestruction_T1_generic",
+      "habmodules/stationdestruction_T2_large",
+      "habmodules/stationdestruction_T3_large"
+    ]
+  },
+  "researchCostEvidence": "work/design-round2/tech/tech_costs.json",
+  "carrierBalanceEvidence": "work/carrier-rebalance-20261021/rebalance_synthesis.json",
+  "carrierProjectCostNote": "Hull projects use provisional 2500/5000/10000 RP adaptation costs; these are a balancing decision, not a reverse-engineered native cost formula.",
+  "configuration": [
+    "config/carrier-content-rules.json",
+    "config/fighter-equipment-policy.json",
+    "dev/Configuration/aircraft-equipment.json",
+    "dev/Configuration/aircraft-design-examples.json",
+    "config/compact-equipment-evidence.json",
+    "config/aircraft-powertrain-evidence.json",
+    "config/aircraft-support-evidence.json"
+  ],
+  "releaseGates": [
+    "save-roundtrip",
+    "designer-and-equipment-whitelist",
+    "single-slot-hangar-and-legacy-compatibility",
+    "launch-and-settle-combat",
+    "model-mount-and-collider-checks",
+    "construction-and-refit-costs",
+    "aircraft-AI-and-manual-handoff",
+    "all-human-faction-validation",
+    "balance-testing"
+  ],
+  "entries": [
+    {
+      "id": "CO_Project_FighterT1",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Design-round2 recommendation; balance test required, not derived uniquely from prerequisite costs."
+      }
+    },
+    {
+      "id": "CO_FighterT1",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Player-designed carrier aircraft; never ordinary shipyard production",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "fighter-designer",
+        "equipment-whitelist",
+        "temporary-combat-ships",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "fighter-armor-limits",
+        "disable-STO-equipment-fallback",
+        "aircraft-AI",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "mass_tons": "24/22/20/16 t from the realistic-scale 2026-10-21 rebalance; battle balance pending.",
+        "structuralIntegrity": "3/4/5/5 development values; not balance-tested.",
+        "baseConstructionTime_days": "18/24/30/36 approved base days; airport tier work-time multipliers 1/0.6/0.36 apply separately per manufacturing position.",
+        "volume": "Scaled from vanilla STO hull dimensions; needs model and mass verification.",
+        "toylength_cm": "Scaled from vanilla STO hull; model/collider verification required."
+      }
+    },
+    {
+      "id": "CO_Project_FighterT2",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Design-round2 recommendation; balance test required, not derived uniquely from prerequisite costs."
+      }
+    },
+    {
+      "id": "CO_FighterT2",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Player-designed carrier aircraft; never ordinary shipyard production",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "fighter-designer",
+        "equipment-whitelist",
+        "temporary-combat-ships",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "fighter-armor-limits",
+        "disable-STO-equipment-fallback",
+        "aircraft-AI",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "mass_tons": "24/22/20/16 t from the realistic-scale 2026-10-21 rebalance; battle balance pending.",
+        "structuralIntegrity": "3/4/5/5 development values; not balance-tested.",
+        "baseConstructionTime_days": "18/24/30/36 approved base days; airport tier work-time multipliers 1/0.6/0.36 apply separately per manufacturing position.",
+        "volume": "Scaled from vanilla STO hull dimensions; needs model and mass verification.",
+        "toylength_cm": "Scaled from vanilla STO hull; model/collider verification required."
+      }
+    },
+    {
+      "id": "CO_Project_FighterT3",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Design-round2 recommendation; balance test required, not derived uniquely from prerequisite costs."
+      }
+    },
+    {
+      "id": "CO_FighterT3",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Player-designed carrier aircraft; never ordinary shipyard production",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "fighter-designer",
+        "equipment-whitelist",
+        "temporary-combat-ships",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "fighter-armor-limits",
+        "disable-STO-equipment-fallback",
+        "aircraft-AI",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "mass_tons": "24/22/20/16 t from the realistic-scale 2026-10-21 rebalance; battle balance pending.",
+        "structuralIntegrity": "3/4/5/5 development values; not balance-tested.",
+        "baseConstructionTime_days": "18/24/30/36 approved base days; airport tier work-time multipliers 1/0.6/0.36 apply separately per manufacturing position.",
+        "volume": "Scaled from vanilla STO hull dimensions; needs model and mass verification.",
+        "toylength_cm": "Scaled from vanilla STO hull; model/collider verification required."
+      }
+    },
+    {
+      "id": "CO_Project_FighterT4",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Design-round2 recommendation; balance test required, not derived uniquely from prerequisite costs."
+      }
+    },
+    {
+      "id": "CO_FighterT4",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Player-designed carrier aircraft; never ordinary shipyard production",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "fighter-designer",
+        "equipment-whitelist",
+        "temporary-combat-ships",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "fighter-armor-limits",
+        "disable-STO-equipment-fallback",
+        "aircraft-AI",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "mass_tons": "24/22/20/16 t from the realistic-scale 2026-10-21 rebalance; battle balance pending.",
+        "structuralIntegrity": "3/4/5/5 development values; not balance-tested.",
+        "baseConstructionTime_days": "18/24/30/36 approved base days; airport tier work-time multipliers 1/0.6/0.36 apply separately per manufacturing position.",
+        "volume": "Scaled from vanilla STO hull dimensions; needs model and mass verification.",
+        "toylength_cm": "Scaled from vanilla STO hull; model/collider verification required."
+      }
+    },
+    {
+      "id": "CO_Project_LightCarrier",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_LightCarrier",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla Battleship appearance 0",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_LightAviationWarship",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_LightAviationWarship",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla Battleship appearance 1",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_FleetCarrier",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_FleetCarrier",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla Dreadnought appearance 0",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_AviationBattleship",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_AviationBattleship",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla Dreadnought appearance 1",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_Supercarrier",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_Supercarrier",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla AlienMothership appearance 0",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_AviationCapitalShip",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "2026-10-21 first-pass hull adaptation cost: 2,500 / 5,000 / 10,000 RP by tier; requires original shipbuilding plus the preceding aviation branch, pending campaign balance."
+      }
+    },
+    {
+      "id": "CO_AviationCapitalShip",
+      "templateType": "TIShipHullTemplate",
+      "purpose": "Human aviation hull reusing vanilla Titan appearance 1",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-hull-eligibility",
+        "single-slot-hangar",
+        "hangar-inventory",
+        "safe-mount-mapping",
+        "aircraft-launch-and-settlement",
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "dimensions": "Realistic-scale design budget of 2026-10-21; model and collider scaling must follow dimensions.",
+        "mass_tons": "Bare structure only; installed hangars, wet aircraft, crew support and armor are additional.",
+        "baseConstructionTime_days": "200 / 240 / 270 days, matching Battleship / Dreadnought / Titan; initial aircraft do not add duration.",
+        "volume": "Scaled from original AlienMothership dimensions; verify geometry.",
+        "toylength_cm": "Proportional placeholder; cinematic display is not the physical design standard."
+      }
+    },
+    {
+      "id": "CO_Project_AviationCommand",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Provisional 2,500 RP; not yet balance-tested."
+      }
+    },
+    {
+      "id": "CO_AviationCommandBridge",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Vanilla fleet MC bridge plus runtime support for its carrier's aircraft",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "owned-aircraft-support",
+        "support-does-not-stack",
+        "command-source-validity"
+      ],
+      "provisionalFields": {}
+    },
+    {
+      "id": "CO_FighterECM1",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "acquisition-only-extra-ECM",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_FighterECM2",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "acquisition-only-extra-ECM",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_FighterECM3",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "acquisition-only-extra-ECM",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_FighterTargeting1",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "1 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_FighterTargeting2",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "1 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_FighterTargeting3",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Dedicated aircraft utility retaining the original project and base effect",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "disable-STO-equipment-fallback"
+      ],
+      "provisionalFields": {
+        "mass_tons": "1 t compact development module; needs wet-mass and cost balance.",
+        "crew": "Zero additional operators: managed by the aircraft's existing pilot or autonomous system."
+      }
+    },
+    {
+      "id": "CO_HangarT1",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "One-slot, four-aircraft hangar restricted to aviation hulls",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarServiceT1",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Zero-cost legacy placeholder retained for saved references; unavailable in new designs",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarT2",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "One-slot, four-aircraft hangar restricted to aviation hulls",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarServiceT2",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Zero-cost legacy placeholder retained for saved references; unavailable in new designs",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarT3",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "One-slot, four-aircraft hangar restricted to aviation hulls",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarServiceT3",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Zero-cost legacy placeholder retained for saved references; unavailable in new designs",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarT4",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "One-slot, four-aircraft hangar restricted to aviation hulls",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_HangarServiceT4",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Zero-cost legacy placeholder retained for saved references; unavailable in new designs",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "single-slot-hangar",
+        "legacy-service-compatibility",
+        "hangar-inventory",
+        "wet-aircraft-mass",
+        "hangar-MC",
+        "replenishment-work-and-resources",
+        "no-combat-replenishment"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Complete 200 t empty infrastructure in the main module; legacy service bay is zero to prevent duplicate old-save mass. Four wet aircraft are added once at runtime.",
+        "crew": "12 infrastructure crew on the main module; legacy service crew zero. Aircraft crew costs are additional.",
+        "powerRequirement_MW": "Complete 2 MW infrastructure draw on the main module."
+      }
+    },
+    {
+      "id": "CO_FighterFuelCellI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_FighterFuelCellII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_FighterFuelCellIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterCompactFission",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterCompactFission",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSolidCoreFissionReactorVII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterSolidCoreFissionReactorVII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSolidCoreFissionReactorVIII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterSolidCoreFissionReactorVIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSolidCoreFissionReactorIX",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterSolidCoreFissionReactorIX",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSolidCoreFissionReactorX",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterSolidCoreFissionReactorX",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMoltenSaltFissionReactorI",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenSaltFissionReactorI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMoltenSaltFissionReactorII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenSaltFissionReactorII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMoltenCoreFissionReactorI",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenCoreFissionReactorI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMoltenCoreFissionReactorII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenCoreFissionReactorII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMoltenCoreFissionReactorIII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenCoreFissionReactorIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterVaporCoreFissionReactorI",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterVaporCoreFissionReactorI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterVaporCoreFissionReactorII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterVaporCoreFissionReactorII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterVaporCoreFissionReactorIII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterVaporCoreFissionReactorIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterGasCoreFissionReactorI",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterGasCoreFissionReactorI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterGasCoreFissionReactorII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterGasCoreFissionReactorII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterGasCoreFissionReactorIII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterGasCoreFissionReactorIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterPlasmaCoreReactorI",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterPlasmaCoreReactorI",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterPlasmaCoreReactorII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterPlasmaCoreReactorII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterPlasmaCoreReactorIII",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterPlasmaCoreReactorIII",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterBeamCoreReactor",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Aircraft adaptation: 10% of native project RP, rounded to 50, bounded 100–3000; legacy VI remains 200."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterBeamCoreReactor",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Aircraft-sized native-compatible power source",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "maxOutput_GW": "Fuel cells capped at 0.05 GW; reactors retain 5% of native maximum output.",
+        "crew": "Existing aircraft crew or autonomous controller operates the plant."
+      }
+    },
+    {
+      "id": "CO_Project_FighterApexSolidRocket",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterApexSolidRocketx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMeteorLiquidRocket",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterMeteorLiquidRocketx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNeutronLiquidRocket",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNeutronLiquidRocketx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterVentureDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterVentureDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.35 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterDianaSuperheavyRocket",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterDianaSuperheavyRocketx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNovaLiquidRocket",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNovaLiquidRocketx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSuperKronosDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterSuperKronosDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "1.0 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterKiwiDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterKiwiDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNervaDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNervaDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterSnareDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterSnareDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterRoverDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterRoverDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterCermetNerva",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterCermetNervax1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedNervaDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedNervaDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterDumbo",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterDumbox1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedCermetNerva",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedCermetNervax1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterHeavyDumbo",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyDumbox1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterPebbleDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterPebbleDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedPebbleDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedPebbleDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterTeardropDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterTeardropDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterFissionSpinnerDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterFissionSpinnerDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterPegasusDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterPegasusDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterVortexDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterVortexDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedVortexDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedVortexDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterFissionFragDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterFissionFragDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterDustyPlasmaDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterDustyPlasmaDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterBurnerDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterBurnerDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNeutronFluxLantern",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNeutronFluxLanternx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNeutronFluxTorch",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNeutronFluxTorchx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterZ-pinchMicrofissionDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterZ-pinchMicrofissionDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterNeutroniumMicrofissionDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterNeutroniumMicrofissionDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterMicrofissionDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterMicrofissionDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterMinimagDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterMinimagDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.5 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedMinimagDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedMinimagDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.5 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterOrionDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterOrionDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAdvancedOrionDrive",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAdvancedOrionDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterPulsedPlasmaCoreLantern",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterPulsedPlasmaCoreLanternx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAntimatterPlasmaCoreTorch",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterPlasmaCoreTorchx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_Project_FighterPionTorch",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Native engineering and aircraft prerequisites required; non-legacy RP is 10% of native, rounded and bounded 100–3000."
+      }
+    },
+    {
+      "id": "CO_FighterPionTorchx1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Dedicated open-cycle aircraft propulsion",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "aircraft-propellant-tank",
+        "tier-acceleration-rules"
+      ],
+      "provisionalFields": {
+        "thrust_N": "0.05 times native nominal thrust; legacy four drive scales retained.",
+        "flatMass_tons": "5% native fixed mass with 0.5 t packaging minimum; legacy four values retained.",
+        "cooling": "Explicit Open preserves native prototype cooling after mass-flow scaling."
+      }
+    },
+    {
+      "id": "CO_FighterLithiumIonBattery",
+      "templateType": "TIBatteryTemplate",
+      "purpose": "Aircraft battery unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Released 2 t battery performance preserved for existing designs."
+      }
+    },
+    {
+      "id": "CO_FighterGrapheneBattery",
+      "templateType": "TIBatteryTemplate",
+      "purpose": "Aircraft battery unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "Released 2 t battery performance preserved for existing designs."
+      }
+    },
+    {
+      "id": "CO_FighterQuantumBattery",
+      "templateType": "TIBatteryTemplate",
+      "purpose": "Aircraft battery unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2 t package; native energy capacity and recharge rate per tonne retained."
+      }
+    },
+    {
+      "id": "CO_FighterSuperconductingCoilBattery",
+      "templateType": "TIBatteryTemplate",
+      "purpose": "Aircraft battery unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2 t package; native energy capacity and recharge rate per tonne retained."
+      }
+    },
+    {
+      "id": "CO_FighterWaterHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterPotassiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterSodiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterLithiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterMoltenSaltHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterExoticHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyWaterHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyPotassiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavySodiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyLithiumHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyMoltenSaltHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterHeavyExoticHeatSink",
+      "templateType": "TIHeatSinkTemplate",
+      "purpose": "Aircraft heat reserve unlocked by its existing technology",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships"
+      ],
+      "provisionalFields": {
+        "mass_tons": "2% of native mass; heavy variants retain their mass/capacity tradeoff.",
+        "heatCapacity_GJ": "2% of native capacity; native heat capacity per tonne preserved."
+      }
+    },
+    {
+      "id": "CO_FighterKraitMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterAnacondaMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterCobraMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterRacerMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterRattlerMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterRiverjackMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterHarlequinMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterKeelbackMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterCopperheadMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterViperMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterLanceheadMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterPythonNuclearMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterSidewinderNuclearMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human hull missile rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "aircraft-fire-window"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterHeraTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterHermesTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterHerculesTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterArtemisTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterVulcanTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterApolloTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterAthenaTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterAresTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterPoseidonTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterZeusTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterCerebrusNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterHadesNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_FighterNemesisNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Common human nose torpedo rack",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping",
+        "nose-aligned-initial-torpedo-launch"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "3 t missile / conventional torpedo rack; 4 t spherical nuclear torpedo rack. Fixed structure only; ammunition mass and physics unchanged.",
+        "magazine": "Two torpedoes or four missiles; no magazine module.",
+        "cooldown_s": "7 s torpedoes / 1 s missiles, following original STO pod cadence."
+      }
+    },
+    {
+      "id": "CO_Fighter30mmAutocannon",
+      "templateType": "TIGunTemplate",
+      "purpose": "Aircraft short-range gun",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "magazine": "200 rounds; reduced endurance while retaining original projectile behavior."
+      }
+    },
+    {
+      "id": "CO_Fighter40mmNoseAutocannon",
+      "templateType": "TIGunTemplate",
+      "purpose": "Aircraft short-range gun",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "aircraft-equipment-excluded-from-normal-ships",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "magazine": "200 rounds; reduced endurance while retaining original projectile behavior."
+      }
+    },
+    {
+      "id": "CO_Project_HymnToCourage",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_LastLineOfDefense",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_PrecisionDeterrence",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_LongRoadHome",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_AviationEconomiesOfScale",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_ShieldOfRestraint",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_Project_GiftsOfTheSky",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_FighterAntimatterTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_FighterOlympusNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_Project_FighterAcheronNuclearTorpedo",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_FighterAcheronNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_Project_FighterTartarusNuclearTorpedo",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_FighterTartarusNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_Project_FighterStyxNuclearTorpedo",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_FighterStyxNuclearTorpedoRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_FighterGlitteringJewelMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_FighterLuminousSwarmMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_Project_FighterBrilliantSkyMissile",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking Carrier Operations content",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Faction aviation adaptation; provisional RP, requires live balance testing."
+      }
+    },
+    {
+      "id": "CO_FighterBrilliantSkyMissileRack",
+      "templateType": "TIMissileTemplate",
+      "purpose": "Faction-exclusive aircraft weapon adaptation",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "safe-mount-mapping"
+      ],
+      "provisionalFields": {
+        "baseWeaponMass_tons": "Provisional 4 t torpedo / 3 t missile rack; original ammunition mass and physics retained."
+      }
+    },
+    {
+      "id": "CO_FighterExodusPulseDrivex1",
+      "templateType": "TIDriveTemplate",
+      "purpose": "Exodus aircraft pulse drive",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research"
+      ],
+      "provisionalFields": {
+        "EV_kps": "Provisional +10% over compact Minimag Orion."
+      }
+    },
+    {
+      "id": "CO_FighterExodusAuxiliaryReactor",
+      "templateType": "TIPowerPlantTemplate",
+      "purpose": "Exodus compact paired reactor",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research"
+      ],
+      "provisionalFields": {
+        "specificPower_tGW": "Provisional 15% lower specific mass than compact solid-core VIII; output and efficiency unchanged."
+      }
+    },
+    {
+      "id": "CO_FighterECMProtectorate",
+      "templateType": "TIUtilityModuleTemplate",
+      "purpose": "Protectorate aircraft electronic defense",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "equipment-whitelist",
+        "faction-aviation-research",
+        "acquisition-only-extra-ECM"
+      ],
+      "provisionalFields": {
+        "specialModuleValue": "Provisional +0.10 over aircraft ECM2; highest module only."
+      }
+    },
+    {
+      "id": "CO_OrbitalAirbaseT1",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_OrbitalAirbaseT2",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_OrbitalAirbaseT3",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_SurfaceAirbaseT1",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_SurfaceAirbaseT2",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_SurfaceAirbaseT3",
+      "templateType": "TIHabModuleTemplate",
+      "purpose": "Single upgradeable airport with paid construction, seven-day survivor service and orbital sorties",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "station-aircraft-management",
+        "station-inventory-and-paid-construction",
+        "station-aircraft-service",
+        "station-combat-launch-and-settlement",
+        "station-module-icons"
+      ],
+      "provisionalFields": {
+        "baseMass_tons": "Orbital 160/600/2400 t; surface 240/900/3600 t, excludes aircraft.",
+        "crew": "Orbital 40/100/240; surface 60/150/360 personnel.",
+        "power": "Orbital 20/60/160 MW; surface uses local gravity tiers.",
+        "buildTime_Days": "Orbital 60/120/240; surface 90/180/300 days.",
+        "supportMaterials_month": "Fixed upkeep includes seven-day survivor repair and rearm; balance testing pending."
+      }
+    },
+    {
+      "id": "CO_Project_OrbitalAirbaseT1",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_Project_OrbitalAirbaseT2",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_Project_OrbitalAirbaseT3",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_Project_SurfaceAirbaseT1",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_Project_SurfaceAirbaseT2",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_Project_SurfaceAirbaseT3",
+      "templateType": "TIProjectTemplate",
+      "purpose": "Faction project unlocking the corresponding airport",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "carrier-content-release-gate"
+      ],
+      "provisionalFields": {
+        "researchCost": "Orbital 500/1500/3000; surface 1000/2500/5000 RP; provisional."
+      }
+    },
+    {
+      "id": "CO_StarlightCustodians",
+      "templateType": "TINarrativeEventTemplate",
+      "purpose": "Notification of the globally first active airport Earth interface-orbit cleanup; runtime grants rewards exactly once.",
+      "loadPolicy": "development-only",
+      "enabledInDefaultPackage": false,
+      "runtimeRequirements": [
+        "airport-active-cleanup"
+      ],
+      "provisionalFields": {}
+    }
+  ],
+  "templateCount": 234,
+  "visualBindings": [
+    "config/station-airbase-visuals.json"
+  ]
+}

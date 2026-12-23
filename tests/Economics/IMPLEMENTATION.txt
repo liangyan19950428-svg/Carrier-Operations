@@ -1,0 +1,57 @@
+范围与公式
+- 原版船体/模块成本之外，每组双格机库包含冻结标准设计的四架飞机资源成本。
+  母舰报价 = 原生报价 + Σ(4 × 冻结飞机资源)。原生缓存始终只保留原生部分，
+  模组克隆返回报价后增加飞机资源，不向缓存回写；重复读取不会累加。
+- 附加工时 = Σ(4 × 冻结飞机工时 / 24 × 该飞机船体的船厂速度倍率)。
+  无船厂预览倍率为 1；没有假定并行四机生产。
+  飞机工时已经冻结保存时的派系/难度修正，资源不再二次套用 AI 折扣。
+  原生混合资源/地球购买路径继续转换完整报价；地球报价重置工时后再补回飞机工时。
+- 蓝图干质量 = 裸舰干质量 + 满额载机湿质量；每机的油、弹都属于母舰携带载荷。
+  实船干质量 = 裸舰干质量 + 实际存在且尚未出击飞机的已安装设计湿质量
+               - 这些飞机的设计燃料质量 × (1 - 实存燃料比例)。
+  返航已耗油但未整备的飞机不会继续按满油计重；付费整备完工再补满实存燃料。
+  requiresRebuild 或 deployedBattleId 非空的飞机不计载荷；维修中的实物仍计重。
+  pending 图纸尚未付费完工时继续按 installed 计重。
+- RefreshShip 从正确实船干质量和实存推进剂重建 currentMass_kg，然后刷新 MC/推进。
+  四个实船 mass getter 修正载荷差；UpdatePropulsionValues 四个直接模板读取也替换，
+  避免巡航加速度、转向加速度、最大 Δv 仍采用已放飞飞机的满载模板质量。
+- 机库 MC 从安装目录 Configuration/carrier-content-rules.config 的各级 missionControlPerPair 读取。
+  当前规则每个完整同级机库/整备模块对固定 2 MC；不会按四架飞机各收 1 MC。
+  同级互补的两个固定配对格才算一组；孤立/错级/重复占位不作为完整组计费，
+  保存和建造另由严格布局验证拦截。
+  成本属于实物机库设施，空仓、损坏、飞机击毁、放飞和返航均不减免这笔固定成本。
+  蓝图维护栏、现役实船、舰队原始 MC 和施工未来 MC 使用同一个完整机库计数。
+  未来 MC 严格复用原版 (!onlyPaidShips || costPaid) &&
+  (!isRefit || originalSpaceShipState == null) 条件；只补机库部分，原版船体成本不重复加。
+  舰桥折扣仍由原版舰队汇总对总额计算（多舰时按最小倍率并向上取整）。
+  军官 ShipMissionControl 效果保持只对原版船体部分生效，机库固定附加在它之后。
+  设计/未来 MC 是未折扣基础值；实际编队成本可被原生舰桥规则降低。
+  登记的临时飞机 MC=0；本规则不依赖飞机 hull.missionControl。
+- 自动战斗的 dummy 仅持有只读质量快照，不写库存。单独用于设计评估的 dummy
+  表示蓝图满载量；BecomeCopyOf 实船后改为该实船实际载荷。
+
+已付费完工入口
+- 新造队列和扣费启动都调用 CanBuild；缺失冻结机型/机库绑定时拒绝。
+- TIFactionState.CompleteShipConstruction 仅在 !refitCancel、!isRefit、
+  costPaid 且 daysToCompletion<=0 时建立精确 queue item permit。
+- TIHabState.CompleteShipConstruction 此时新船还没有 fleet，ship.faction 为 null。
+  因而这里只捕获真实新船对象，不提前建立库存。
+- 紧随的 TISpaceFleetState.CreateAtRunTime 返回后，核对同一 permit、同一船对象、
+  同一模板、同一派系和实际 fleet membership，才创建一次已付费四机库存并刷新。
+  该点早于原版完工函数后续可能在敌对港口立刻触发战斗。
+- Finalizer 无论成功异常均释放 permit。一般 InitShip、载入、国家 STO、
+  CreateDummyShip、自动战斗副本都不会触发库存补发。
+- 涉及任一端机库的原版 refit 暂拒绝；取消既有 refit 可返回原船，不会补飞机。
+  此门控不阻止本模组独立的付费舰载机维修/补机/换装服务。
+
+验证及边界
+- audit_native_economics.py 只读检查本机反编译源与实际 IL 中的入口顺序、
+  四处推进质量读取、混合资源路径和本实现门控。报告只记录契约与 SHA256。
+- tests/Deployment/compile-runtime.ps1 做完整 C#5 /warnaserror 编译，不执行产物。
+- 未进行 Unity/Harmony 运行测试、实际付费造舰、保存载入或战斗模拟。
+  不把静态断言和编译通过表述为游戏内验收通过。
+- 原版完工工厂自身发生中途异常时，需要游戏内故障注入检查原版队列/半生成实体；
+  本模块不会吞掉异常，不把未完成状态假报成功，也不自动再次赠送库存。
+- 原版有些造船 UI 单独显示 hull.constructionTime_Days；实际队列使用完整 resourcesCost，
+  独立船体工时提示未全面改写，最终需要游戏内检查显示是否一致。
+- 原版反编译代码留在本地 work 证据目录，不纳入发布源码/Workshop 包。

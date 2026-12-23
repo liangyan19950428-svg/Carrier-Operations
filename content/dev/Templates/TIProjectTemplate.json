@@ -1,0 +1,1837 @@
+[
+  {
+    "friendlyName": "Carrier Strike Craft",
+    "dataName": "CO_Project_FighterT1",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1000,
+    "prereqs": [
+      "OrbitalFighters",
+      "AdvancedNeuralNetworks",
+      "Project_NanotubeFilamentRadiator"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Advanced Carrier Strike Craft",
+    "dataName": "CO_Project_FighterT2",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2500,
+    "prereqs": [
+      "AppliedArtificialIntelligence",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Neurally Integrated Carrier Strike Craft",
+    "dataName": "CO_Project_FighterT3",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 5000,
+    "prereqs": [
+      "MindandMachine",
+      "CO_Project_FighterT2"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Autonomous Carrier Strike Craft",
+    "dataName": "CO_Project_FighterT4",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 10000,
+    "prereqs": [
+      "Accelerando",
+      "CO_Project_FighterT3"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Light Carrier",
+    "dataName": "CO_Project_LightCarrier",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_FleetCombatants",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Light Battlecarrier",
+    "dataName": "CO_Project_LightAviationWarship",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_FleetCombatants",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Fleet Carrier",
+    "dataName": "CO_Project_FleetCarrier",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 5000,
+    "prereqs": [
+      "Project_ShipsoftheLine",
+      "CO_Project_LightCarrier"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Battlecarrier",
+    "dataName": "CO_Project_AviationBattleship",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 5000,
+    "prereqs": [
+      "Project_ShipsoftheLine",
+      "CO_Project_LightAviationWarship"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Expeditionary Carrier",
+    "dataName": "CO_Project_Supercarrier",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 10000,
+    "prereqs": [
+      "Project_Titans",
+      "CO_Project_FleetCarrier"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Capital Battlecarrier",
+    "dataName": "CO_Project_AviationCapitalShip",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 10000,
+    "prereqs": [
+      "Project_Titans",
+      "CO_Project_AviationBattleship"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Carrier Command Bridge",
+    "dataName": "CO_Project_AviationCommand",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_FlagBridge",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Compact Fission Power",
+    "dataName": "CO_Project_FighterCompactFission",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 200,
+    "prereqs": [
+      "Project_SolidCoreFissionReactorVI",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterSolidCoreFissionReactorVII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_SolidCoreFissionReactorVII",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor III Miniaturization",
+    "dataName": "CO_Project_FighterSolidCoreFissionReactorVIII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_SolidCoreFissionReactorVIII",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor IV Miniaturization",
+    "dataName": "CO_Project_FighterSolidCoreFissionReactorIX",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_SolidCoreFissionReactorIX",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Compact Solid Core Fission Reactor V Miniaturization",
+    "dataName": "CO_Project_FighterSolidCoreFissionReactorX",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_SolidCoreFissionReactorX",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Molten Salt Fission Reactor I Miniaturization",
+    "dataName": "CO_Project_FighterMoltenSaltFissionReactorI",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_MoltenSaltFissionReactorI",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Molten Salt Fission Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterMoltenSaltFissionReactorII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_MoltenSaltFissionReactorII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Molten Core Fission Reactor I Miniaturization",
+    "dataName": "CO_Project_FighterMoltenCoreFissionReactorI",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_MoltenCoreFissionReactorI",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Molten Core Fission Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterMoltenCoreFissionReactorII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_MoltenCoreFissionReactorII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Molten Core Fission Reactor III Miniaturization",
+    "dataName": "CO_Project_FighterMoltenCoreFissionReactorIII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 200,
+    "prereqs": [
+      "Project_MoltenCoreFissionReactorIII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Vapor Core Fission Reactor I Miniaturization",
+    "dataName": "CO_Project_FighterVaporCoreFissionReactorI",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_VaporCoreFissionReactorI",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Vapor Core Fission Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterVaporCoreFissionReactorII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_VaporCoreFissionReactorII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Vapor Core Fission Reactor III Miniaturization",
+    "dataName": "CO_Project_FighterVaporCoreFissionReactorIII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_VaporCoreFissionReactorIII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Gas Core Fission Reactor I Miniaturization",
+    "dataName": "CO_Project_FighterGasCoreFissionReactorI",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_GasCoreFissionReactorI",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Gas Core Fission Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterGasCoreFissionReactorII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_GasCoreFissionReactorII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Gas Core Fission Reactor III Miniaturization",
+    "dataName": "CO_Project_FighterGasCoreFissionReactorIII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_GasCoreFissionReactorIII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor I Miniaturization",
+    "dataName": "CO_Project_FighterAntimatterPlasmaCoreReactorI",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_AntimatterPlasmaCoreReactorI",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor II Miniaturization",
+    "dataName": "CO_Project_FighterAntimatterPlasmaCoreReactorII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_AntimatterPlasmaCoreReactorII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Antimatter Plasma Core Reactor III Miniaturization",
+    "dataName": "CO_Project_FighterAntimatterPlasmaCoreReactorIII",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_AntimatterPlasmaCoreReactorIII",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Aircraft Antimatter Beam Core Reactor Miniaturization",
+    "dataName": "CO_Project_FighterAntimatterBeamCoreReactor",
+    "techCategory": "Energy",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "PowerPlant",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_AntimatterBeamCoreReactor",
+      "CO_Project_FighterT1",
+      "AdvancedFissionSystems",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Apex Solid Rocket",
+    "dataName": "CO_Project_FighterApexSolidRocket",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_Solid-FuelSpaceRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Meteor Liquid Rocket",
+    "dataName": "CO_Project_FighterMeteorLiquidRocket",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_Liquid-FuelRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Neutron Liquid Rocket",
+    "dataName": "CO_Project_FighterNeutronLiquidRocket",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_Liquid-FuelRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Miniaturized Venture Liquid Rocket",
+    "dataName": "CO_Project_FighterVentureDrive",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 200,
+    "prereqs": [
+      "Project_CryogenicLiquid-FuelRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Diana Superheavy Rocket",
+    "dataName": "CO_Project_FighterDianaSuperheavyRocket",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_SuperheavyRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Nova Liquid Rocket",
+    "dataName": "CO_Project_FighterNovaLiquidRocket",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_ImprovedInterplanetaryRockets",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Super Kronos Drive",
+    "dataName": "CO_Project_FighterSuperKronosDrive",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 400,
+    "prereqs": [
+      "Project_AdvancedInterplanetaryRockets",
+      "CO_Project_FighterT2"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Kiwi Drive",
+    "dataName": "CO_Project_FighterKiwiDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_KiwiDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Nerva Drive",
+    "dataName": "CO_Project_FighterNervaDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_NervaDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Snare Drive",
+    "dataName": "CO_Project_FighterSnareDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_SnareDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Rover Drive",
+    "dataName": "CO_Project_FighterRoverDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_RoverDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Cermet Nerva",
+    "dataName": "CO_Project_FighterCermetNerva",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_CermetNerva",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Advanced Nerva Drive",
+    "dataName": "CO_Project_FighterAdvancedNervaDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_AdvancedNervaDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Dumbo",
+    "dataName": "CO_Project_FighterDumbo",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_Dumbo",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Advanced Cermet Nerva",
+    "dataName": "CO_Project_FighterAdvancedCermetNerva",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_AdvancedCermetNerva",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Heavy Dumbo",
+    "dataName": "CO_Project_FighterHeavyDumbo",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 250,
+    "prereqs": [
+      "Project_HeavyDumbo",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorIX"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Pebble Drive",
+    "dataName": "CO_Project_FighterPebbleDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_PebbleDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterCompactFission"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Particle Drive",
+    "dataName": "CO_Project_FighterAdvancedPebbleDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_AdvancedPebbleDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Teardrop Drive",
+    "dataName": "CO_Project_FighterTeardropDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 200,
+    "prereqs": [
+      "Project_TeardropDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterMoltenCoreFissionReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Fission Spinner Drive",
+    "dataName": "CO_Project_FighterFissionSpinnerDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 500,
+    "prereqs": [
+      "Project_FissionSpinnerDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterMoltenCoreFissionReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Pegasus Drive",
+    "dataName": "CO_Project_FighterPegasusDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 1200,
+    "prereqs": [
+      "Project_PegasusDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterMoltenCoreFissionReactorIII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Vortex Drive",
+    "dataName": "CO_Project_FighterVortexDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_VortexDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterGasCoreFissionReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Super Vortex Drive",
+    "dataName": "CO_Project_FighterAdvancedVortexDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 150,
+    "prereqs": [
+      "Project_AdvancedVortexDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterVaporCoreFissionReactorII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Fission Frag Drive",
+    "dataName": "CO_Project_FighterFissionFragDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_FissionFragDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterSolidCoreFissionReactorVII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Dusty Plasma Drive",
+    "dataName": "CO_Project_FighterDustyPlasmaDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 500,
+    "prereqs": [
+      "Project_DustyPlasmaDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterGasCoreFissionReactorII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Burner Drive",
+    "dataName": "CO_Project_FighterBurnerDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 500,
+    "prereqs": [
+      "Project_BurnerDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterVaporCoreFissionReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Poseidon Lantern",
+    "dataName": "CO_Project_FighterNeutronFluxLantern",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_NeutronFluxLantern",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Poseidon Torch",
+    "dataName": "CO_Project_FighterNeutronFluxTorch",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_NeutronFluxTorch",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Z-pinch Microfission Drive",
+    "dataName": "CO_Project_FighterZ-pinchMicrofissionDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 100,
+    "prereqs": [
+      "Project_Z-pinchMicrofissionDrive",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Neutronium Microfission Drive",
+    "dataName": "CO_Project_FighterNeutroniumMicrofissionDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 200,
+    "prereqs": [
+      "Project_NeutroniumMicrofissionDrive",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Antimatter Microfission Drive",
+    "dataName": "CO_Project_FighterAntimatterMicrofissionDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 500,
+    "prereqs": [
+      "Project_AntimatterMicrofissionDrive",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Minimag Orion Drive",
+    "dataName": "CO_Project_FighterMinimagDrive",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 750,
+    "prereqs": [
+      "Project_MinimagOrion",
+      "CO_Project_FighterT3"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Advanced Minimag Orion Drive",
+    "dataName": "CO_Project_FighterAdvancedMinimagDrive",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1000,
+    "prereqs": [
+      "Project_AdvancedMinimagOrion",
+      "CO_Project_FighterT4"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Orion Drive",
+    "dataName": "CO_Project_FighterOrionDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 1000,
+    "prereqs": [
+      "Project_OrionDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_HymnToCourage"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "DestroyCouncil"
+    ],
+    "factionAlways": "DestroyCouncil"
+  },
+  {
+    "friendlyName": "Compact H-Orion Drive",
+    "dataName": "CO_Project_FighterAdvancedOrionDrive",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_AdvancedOrionDrive",
+      "CO_Project_FighterT1",
+      "CO_Project_HymnToCourage"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "DestroyCouncil"
+    ],
+    "factionAlways": "DestroyCouncil"
+  },
+  {
+    "friendlyName": "Compact Antimatter Pulsed Plasma Core Lantern",
+    "dataName": "CO_Project_FighterAntimatterPulsedPlasmaCoreLantern",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 2500,
+    "prereqs": [
+      "Project_AntimatterPulsedPlasmaCoreLantern",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterAntimatterPlasmaCoreReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Antimatter Plasma Core Torch",
+    "dataName": "CO_Project_FighterAntimatterPlasmaCoreTorch",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_AntimatterPlasmaCoreTorch",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterAntimatterPlasmaCoreReactorI"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Compact Pion Torch",
+    "dataName": "CO_Project_FighterPionTorch",
+    "techCategory": "SpaceScience",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Propulsion",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_AntimatterBeamCoreTorch",
+      "CO_Project_FighterT1",
+      "CO_Project_FighterAntimatterBeamCoreReactor"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Hymn to Courage",
+    "dataName": "CO_Project_HymnToCourage",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1000,
+    "prereqs": [
+      "CO_Project_FighterT1",
+      "Project_OrionDrive"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "DestroyCouncil"
+    ],
+    "factionAlways": "DestroyCouncil"
+  },
+  {
+    "friendlyName": "Last Line of Defense",
+    "dataName": "CO_Project_LastLineOfDefense",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2000,
+    "prereqs": [
+      "CO_Project_FighterT3",
+      "Project_AntimatterTorpedoLauncher"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "ResistCouncil"
+    ],
+    "factionAlways": "ResistCouncil"
+  },
+  {
+    "friendlyName": "Precision Deterrence",
+    "dataName": "CO_Project_PrecisionDeterrence",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1500,
+    "prereqs": [
+      "CO_Project_FighterT2",
+      "Project_OlympusNuclearTorpedoBay"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "CooperateCouncil"
+    ],
+    "factionAlways": "CooperateCouncil"
+  },
+  {
+    "friendlyName": "Margin for the Journey Home",
+    "dataName": "CO_Project_LongRoadHome",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 2000,
+    "prereqs": [
+      "CO_Project_FighterT3",
+      "CO_Project_FighterMinimagDrive",
+      "CO_Project_FighterSolidCoreFissionReactorVIII"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "EscapeCouncil"
+    ],
+    "factionAlways": "EscapeCouncil"
+  },
+  {
+    "friendlyName": "Aviation Economies of Scale",
+    "dataName": "CO_Project_AviationEconomiesOfScale",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1500,
+    "prereqs": [
+      "CO_Project_FighterT2",
+      "IndustrializationofSpace"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "ExploitCouncil"
+    ],
+    "factionAlways": "ExploitCouncil"
+  },
+  {
+    "friendlyName": "Shield of Restraint",
+    "dataName": "CO_Project_ShieldOfRestraint",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 1500,
+    "prereqs": [
+      "CO_Project_FighterT2",
+      "Project_ECM2"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "AppeaseCouncil"
+    ],
+    "factionAlways": "AppeaseCouncil"
+  },
+  {
+    "friendlyName": "Gifts of the Sky",
+    "dataName": "CO_Project_GiftsOfTheSky",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 3000,
+    "prereqs": [
+      "CO_Project_FighterT2",
+      "Project_HydraDiplomacy",
+      "Project_TheirWarships"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "SubmitCouncil"
+    ],
+    "factionAlways": "SubmitCouncil"
+  },
+  {
+    "friendlyName": "Aircraft Acheron Nuclear Torpedo Bay Adaptation",
+    "dataName": "CO_Project_FighterAcheronNuclearTorpedo",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 500,
+    "prereqs": [
+      "CO_Project_PrecisionDeterrence",
+      "Project_AcheronNuclearTorpedoBay"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "CooperateCouncil"
+    ],
+    "factionAlways": "CooperateCouncil"
+  },
+  {
+    "friendlyName": "Aircraft Tartarus Nuclear Torpedo Bay Adaptation",
+    "dataName": "CO_Project_FighterTartarusNuclearTorpedo",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 500,
+    "prereqs": [
+      "CO_Project_PrecisionDeterrence",
+      "Project_TartarusNuclearTorpedoBay"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "CooperateCouncil"
+    ],
+    "factionAlways": "CooperateCouncil"
+  },
+  {
+    "friendlyName": "Aircraft Styx Nuclear Torpedo Bay Adaptation",
+    "dataName": "CO_Project_FighterStyxNuclearTorpedo",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 500,
+    "prereqs": [
+      "CO_Project_PrecisionDeterrence",
+      "Project_StyxNuclearTorpedoBay"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "CooperateCouncil"
+    ],
+    "factionAlways": "CooperateCouncil"
+  },
+  {
+    "friendlyName": "Aircraft Brilliant Sky Adaptation",
+    "dataName": "CO_Project_FighterBrilliantSkyMissile",
+    "techCategory": "MilitaryScience",
+    "AI_techRole": "SpaceWar",
+    "AI_criticalTech": true,
+    "AI_projectRole": "Fleet",
+    "researchCost": 3000,
+    "prereqs": [
+      "CO_Project_GiftsOfTheSky",
+      "CO_Project_FighterT4",
+      "AdvancedMissileWarfareDoctrine"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": [],
+    "factionPrereq": [
+      "SubmitCouncil"
+    ],
+    "factionAlways": "SubmitCouncil"
+  },
+  {
+    "friendlyName": "Orbital Airbase",
+    "dataName": "CO_Project_OrbitalAirbaseT1",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 500,
+    "prereqs": [
+      "Project_SpaceDock",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Integrated Orbital Airbase",
+    "dataName": "CO_Project_OrbitalAirbaseT2",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 1500,
+    "prereqs": [
+      "Project_Shipyard",
+      "CO_Project_FighterT3",
+      "CO_Project_OrbitalAirbaseT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Orbital Aviation Hub",
+    "dataName": "CO_Project_OrbitalAirbaseT3",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 3000,
+    "prereqs": [
+      "Project_Spaceworks",
+      "CO_Project_FighterT4",
+      "CO_Project_OrbitalAirbaseT2"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Electromagnetic Surface Airbase",
+    "dataName": "CO_Project_SurfaceAirbaseT1",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 1000,
+    "prereqs": [
+      "MassDrivers",
+      "Project_OutpostCore",
+      "CO_Project_FighterT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Heavy Railgun Airbase",
+    "dataName": "CO_Project_SurfaceAirbaseT2",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 2500,
+    "prereqs": [
+      "Railguns",
+      "Project_SettlementCore",
+      "CO_Project_SurfaceAirbaseT1"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  },
+  {
+    "friendlyName": "Integrated Coilgun Airbase",
+    "dataName": "CO_Project_SurfaceAirbaseT3",
+    "techCategory": "Materials",
+    "AI_techRole": "SpaceDevelopment",
+    "AI_criticalTech": false,
+    "AI_projectRole": "HabInfrastructure",
+    "researchCost": 5000,
+    "prereqs": [
+      "Coilguns",
+      "Project_ColonyCore",
+      "CO_Project_SurfaceAirbaseT2"
+    ],
+    "oneTimeGlobally": false,
+    "repeatable": false,
+    "factionAvailableChance": 100,
+    "initialUnlockChance": 100,
+    "deltaUnlockChance": 0,
+    "maxUnlockChance": 100,
+    "resourcesGranted": []
+  }
+]

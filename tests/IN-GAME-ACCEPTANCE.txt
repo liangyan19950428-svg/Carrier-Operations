@@ -1,0 +1,281 @@
+0.10.0 live acceptance (2026-10-28; not yet run)
+
+Use the separate fresh 0.10.0 test save. Follow outputs/0.10.0机场出击清理与全新测试说明.txt.
+No legacy 0.9 airport-stock migration is supplied. Preserve original campaign saves.
+Focus: airport-only pursuit and combat/autoresolve, cancelled launch, seven operational-day
+service, normal upgrade/cancel retention, local power/mining/launch discounts, cleanup
+cooldowns and globally first active Earth-interface cleanup reward.
+Static and independent tests do not establish live Unity gameplay success.
+
+0.6.1 live acceptance (2026-10-23; not yet run)
+
+Player evidence from 0.5.0:16 fighters were created and visible while paused;
+after advancing time some acquired NaN velocity/position, disappeared and broke
+the follow camera. Native collision avoidance divides by impactTime-currentTime
+without rejecting present/past closest approach. Fixed350m exits overlapped the
+cinematic/realism avoidance envelopes. Finite supplies and next-battle full ammo
+were confirmed by the player; current ExitSave inventory has16 aircraft and3/50
+cycles, with no non-finite inventory values. Do not reset these saved values.
+
+A. Fleet detail/list show actual supply cycles while docked and in transit.
+   Hover aircraft service for per-carrier values; open it away from a shipyard
+   and verify supply inspection works without charging or changing inventory.
+B. Start from a precombat save, select the planned wave, enter/confirm formation,
+   leave aircraft AI off, and launch while paused. Both model scales,16/64 craft,
+   multiple mothers and nearby ordinary ships must use non-overlapping exits.
+C. Advance >=2 minutes, double-click each fighter and inspect speed/range/model.
+   No NaN, disappearing models or stuck camera. Test late launch after the mother
+   has moved/turned. A failed precommit path must not leave a phantom roster item.
+D. Try native collision avoidance after a manual close approach. Normal future
+   collisions retain steering; degenerate proposals are rejected without changing
+   current position/velocity. Physical collision damage is not disabled.
+E. Aircraft damage controls align with the jet art; tooltips and repair actions
+   still refer to the same components. Switch back to an ordinary ship and STO.
+F. Then enable the new dedicated AI and run the0.6.0 checks below. Postbattle
+   reserve use, next-battle ammo, paid restock and save reload remain correct.
+
+0.6.0 dedicated aircraft AI live acceptance (2026-10-22; not yet run)
+
+The0.6.0 snapshot was not installed;0.6.1 combines it with the above fixes.
+Strict compilation and static/independent numerical audits are not live evidence.
+
+1. Mod loads with the 0.6.0 log banner. Launch with fleet AI on and off; aircraft
+   inherit that state. Individual AI toggles affect only selected aircraft.
+2. Follow mother until predicted next point is within1000km; close using physical
+   thrust and capped relative speed. No offensive shots before actual600km range.
+   Native range/arc/cooldown/ECM still apply. Dedicated PD may work throughout.
+3. After ammunition discharge or12s, turn laterally without AllStop. Dangerous
+   approaches may turn early. While turning, valid shots within600km may continue.
+4. Coast only if observed threats remain >=420km over180s and range is increasing;
+   point nose armor toward the threat. Pursuit can resume evasive thrust.
+   No teleport, free turn, fuel injection or automatic disappearance at400km.
+5. Test actual1/3/5/20g designs and low fuel/slow rotation. Unsafe profiles can
+   abort rather than hit the same600km firing point at every acceleration tier.
+6. Pause/unpause and change speed: state timers use simulation time. Waypoints
+   are10s only for temporary mod aircraft, including manual control. Ordinary
+   ships and national STO craft keep their native navigation and behaviour tree.
+7. While AI is active, turn it off, drag a waypoint, select a target, issue a
+   maneuver or change one weapon mode. AI must not overwrite the new order.
+   Previous modes on other weapons return. Radiator operation alone keeps AI.
+8. AI-off cancels only AI-owned disengagement; explicit manual Disengage stays.
+   Toggle AI rapidly before its first tick: no stuck Idle weapons or stale gate.
+   Reactivating AI preserves the current attack/egress phase, not a second pass.
+9. Dense friendly formations must still obey native collision avoidance. Test
+   mother loss, approaching escorts, projectile volleys, fuel exhaustion, multiple
+   carriers, two battles, and live-to-autoresolve cleanup. Record lowest range,
+   actual shots, remaining dv, damaged/lost aircraft, FPS and [Aircraft AI] logs.
+
+0.5.0 live acceptance (2026-10-22; not yet run)
+
+A. Load existing ExitSave. Confirm 16 aircraft, old damage and paid jobs unchanged.
+   A legacy top-tier carrier receives 50 supply sorties exactly once. Save under
+   a NEW name and reload; reserve must not regenerate after it has been consumed.
+B. Plan a wave before combat. No aircraft should initially occupy normal ship slots.
+   Finish formation selection, pause, then click Launch Carrier Aircraft.
+   Aircraft appear near each present mother with continuous velocity and orientation.
+   Other ships' positions, headings, waypoints and formation must not reset.
+C. A mother initially in the ordinary reinforcement queue cannot launch until
+   physically present. After native reinforcement, its unused plan remains launchable.
+   Repeated clicks do not create additional aircraft. Aircraft deaths/retreats do
+   not unlock extra ordinary reinforcements. Default separate aircraft limit is 64.
+D. End a battle without launching: stock, fuel, ammo and reserve remain unchanged.
+   Destroy a mother with pending aircraft: pending aircraft perish with it.
+   Launched survivors still follow the existing same-battle carrier transfer rules.
+E. Spend fuel/ammo with no physical damage: after battle the mother automatically
+   restores fuel and ammunition and spends one supply sortie per affected aircraft.
+   Ready aircraft may fly in the next battle without a shipyard visit.
+F. Chip armor or damage a component/system: fuel and ammo may refill but actual
+   damage and repair hours remain. That aircraft still needs paid shipyard repair.
+   Destroyed aircraft must never be replaced by onboard supplies.
+G. Exhaust reserve, including a partially served wave: prioritize healthy aircraft;
+   remaining unsupplied aircraft cannot receive a free fresh combat copy.
+   Test light/middle/top carrier capacities 20/35/50, multiple carriers and transfers.
+H. Dock and open fleet Aircraft Service. Quote actual issued supply resources and
+   repairs separately; one fleet action may restock reserve even with zero repairs.
+   Declining, insufficient funds and repeated clicks do not spend or restore twice.
+I. Initial autoresolve, live-to-autoresolve, cancellation, second battle and reload:
+   Reject an initial simulation: restore the SAME reservation before manual setup;
+   no aircraft initially enter the battlefield; launch button still works once.
+   preserve inventory identities and one-wave rule, clean all temporary ship states,
+   avoid duplicate supply consumption and never alter an original save on failure.
+
+The following earlier checks remain relevant; historical prebattle launch timing
+and shared native ship-count limits are superseded by A-I above.
+
+Carrier Operations 0.4.0-dev — pending live acceptance
+
+No complete scenario below has been marked passed. Source audits and compilation are not
+substitutes for these checks. Use a disposable campaign/save copy for testing.
+Record game/DLL hashes, settings, other enabled mods and the native player log.
+Current content contains 79 generated templates, six aviation hulls and one-slot,
+four-aircraft hangars. Paired hangars mentioned below are historical 0.3.x behavior.
+The 0.4.0 installation/source packages are in outputs/CarrierOperations-0.4.0-*.zip.
+For an existing preview installation, exit the game and use tools/update_installed_preview.ps1.
+It backs up the previous CarrierOperations installation and located reference saves,
+checks package/file hashes and updates only this mod. It does not alter other mods,
+subscriptions or original save contents. Check work/test-setup for its recorded result.
+
+Partial live evidence from 0.3.1 on 2026-10-21:
+- UMM reports CarrierOperations active and successfully loaded 1/1 mods.
+- Player saved all T1-T4 standards; native shipyard could not build fighters directly.
+- Carrier requires a matching published standard; a paid carrier queue was created.
+- Native saved campaign contains four aircraft designs and four carrier hangar snapshots.
+- UI failures reported: missing 2D drive/radiator overlays rendered white, and
+  a 2x3 weapon grid left a vertical pair unsuitable for vanilla horizontal 2-slot guns.
+
+Partial live evidence from 0.3.2 on 2026-10-21:
+- Carrier completed and the precombat selector appeared; 16 aircraft entered combat.
+- Postcombat aircraft could not relaunch without service; off-yard service was rejected.
+- Save Destroysave02059_2045-7-15 contains 16 survivors, one settled wave and a paid
+  service job with 932.9121 remaining hours. The original archive is backed up unchanged.
+- Original Titan still lacked a usable rotated two-cell placement. Version 0.3.3
+  adds deterministic orientation fallback instead of changing the Titan layout.
+- Paid service completion, another sortie and 0.3.3 UI/geometry changes need testing.
+
+0.3.3 live regression and 0.3.4 fix:
+- The saved postcombat campaign loaded. Opening T1 failed in UpdateSpinnerValue
+  called by EnableDestination: drive at (0,2) has no TMP input in the fixed UI prefab.
+- 0.3.4 restores drive to (0,3), keeps six columns and uses rows 1/3/5 for equipment.
+- Audit actual prefab controls and event targets, not only hull JSON coordinates.
+- Reopen T1-T4, adjust fuel/armor, save/reopen and switch back to a normal ship.
+
+0.3.4/0.3.5 live evidence and remaining service acceptance:
+- Player confirms designer fixed, weapon installation has no observed issue,
+  and service completed on July 23. July 25 save contains 16 ready aircraft and no paid jobs.
+- Player additionally confirmed seeing the service ETA and completion notification
+  in 0.3.5. These individual observations do not complete all multi-carrier boundary checks.
+- New fleet service panel must quote all unpaid carriers in one action, preserve
+  existing paid jobs and skip ready aircraft. Repeated clicks must never duplicate payment.
+- Joining/leaving ships or changing damage while the quote is open requires a new confirmation.
+- Check two carriers sharing a station, including a competing fleet already paid:
+  aggregate costs, station fairness and dates must match actual daily completions.
+- Fleet detail/list must show service ETA beside native resupply/repair status,
+  restore native text after completion and show pauses at an inactive/incorrect yard.
+- Reports must distinguish partial/all-paid-work completion and select the current fleet;
+  save/reload must not repeat a completed service notification.
+- Reports follow the native repair-complete notification preferences.
+
+0.4.0 new content and compatibility targets (not yet live-accepted):
+- Six hulls: Light Carrier 0/2/6, Light Aviation Warship 2/2/5,
+  Fleet Carrier 0/4/8, Aviation Battleship 2/4/7,
+  Expeditionary Supercarrier 0/6/10 and Aviation Capital Ship 3/2/8
+  (nose weapons / hull weapons / ordinary utility slots).
+- Each branch's engineering costs are 2,500 / 5,000 / 10,000 RP. Low tier needs
+  Project_FleetCombatants plus Fighter T1; middle needs Project_ShipsoftheLine
+  plus its corresponding low project; top needs Project_Titans plus its middle project.
+  These are initial balance values. No project is granted complete by the mod.
+- Native load initialization discovers newly installed guaranteed projects with
+  satisfied prerequisites. Verify the two light projects become available in the
+  existing advanced campaign; middle/top new variants must still be researched in order.
+  A previously completed CO_Project_Supercarrier remains completed.
+- One hangar now occupies one ordinary utility cell, carries four aircraft and adds
+  2 MC; complete infrastructure is 200 t / 12 crew / 2 MW. New installation is restricted
+  to the six aviation hulls. Legacy service templates remain zero-mass/crew/power placeholders.
+- Existing real ships retain their original inventory slot identities and counts.
+  A former pair must not turn into two four-aircraft hangars, receive free new stock,
+  acquire duplicate infrastructure mass/crew or charge again for previously paid aircraft.
+- T1-T4 sizes/masses: 22x5 m / 24 t, 20x4.5 m / 22 t,
+  20x4.5 m / 20 t and 18x4 m / 16 t. Old aircraft equipment slot indices and the
+  native spinner-equipped drive location (0,3) remain unchanged.
+- T1/T2 retain their former thickness budgets. T3/T4 use thickness equivalent to
+  20/8/4 Adamantane nose/lateral/tail layers; different materials use their own layer thickness.
+- Normal missile/conventional torpedo rack fixed mass is 3 t; spherical nuclear
+  torpedo rack fixed mass is 4 t. Projectile mass, count, physics and damage remain unchanged.
+- Loading refreshes physical mass caches for the existing frozen equipment version.
+  It must not replace that version with the current standard, clear damage, restore
+  fuel/ammunition, grant research, change inventory count or finish/reprice paid service work.
+- Aircraft mesh/collider dimensions were checked offline against native asset data.
+  Test collision and firing in Unity separately. Temporary carrier models are proportional
+  rescalings of the alien mothership; exact physical width/shape equality is not claimed.
+- Launch remains a precombat choice and one wave per battle. In-battle carrier launch
+  through reinforcement is only a code investigation; no reinforcement-button feature is shipped.
+
+1. Load and designer
+   Confirm UMM patches load, templates/localization/icons appear, both languages
+   fit the new panels, and ordinary ship design still works.
+   Save T1–T4 standards with required research. Check whitelist, armor and one-slot
+   hangar placement on each eligible aviation hull. Ordinary non-carrier hulls must
+   reject new hangar installation; old saved references must load compatibly.
+   Carrier save without a matching aircraft standard must fail.
+   Change a standard after saving a carrier: the carrier retains its old loadout.
+   On Titan install a four-cell weapon plus a two-cell weapon in the right column.
+   Save/reopen, remove and reinstall both; normal horizontal placements must still work.
+   Check compact aircraft layouts, short dropdown labels, and rejection of multi-cell guns.
+   On all five new hulls test both two-cell weapon orientation families, four-cell
+   batteries where present, complete two/three-cell nose mounts and native icon display.
+   On an old Supercarrier blueprint verify weapon/utility slot IDs and all stored entries survive.
+   Change Adamantane to other armor types and check thickness-based limits; the T3/T4
+   reference is 20/8/4 layers, not a universal layer count for every armor material.
+
+2. Paid construction and capacity
+   Compare a carrier with zero, one and two single-slot hangars.
+   Verify per-hangar 4-aircraft resource cost, construction work and 2 MC, including
+   future MC while queued. Try unpaid, cancelled and completed queue entries.
+   Only actual paid completion grants inventory. Repeated callbacks must not.
+   Inspect mass, delta v and acceleration; launch/loss/fuel changes must not
+   accumulate double mass corrections. Check command-bridge fleet MC behavior.
+   Automatic combat-rating copies must not add strategic inventory or expenses.
+   Compare old main+legacy-service and new main-only installations: complete empty
+   hardware must be charged once. Legacy service placeholders add no capacity or MC.
+
+3. Launch
+   At final precombat resolution select 0, some and all ready aircraft.
+   Use Launch All and Clear All across multiple carriers; exceed the battle limit and
+   confirm the displayed selected count and preserved manual adjustment controls.
+   Verify bidding uses carrier fleet delta v, spawn occurs afterward, and ships
+   appear near their own carrier without changing national STO stock.
+   Check combat fleet size limit, invalid selection, damaged/depowered module,
+   mixed aircraft standards after transfer, and prevention of a second wave.
+   Test a mixed large-ship/aircraft fleet against native initial deployment ordering
+   and battle limits; record whether aircraft fall into reserve. Do not assume an
+   in-battle hangar launch has been implemented because native reinforcement exists.
+   Check native ship views, weapon mounts, colliders, firing and manual control.
+
+4. Settlement
+   Cover no damage, armor-only damage, system damage, ammo use, fuel use,
+   badly damaged, destroyed aircraft, manual disengagement and autoresolve.
+   Cancel a pending battle: reserved stock returns without work.
+   Destroy the original carrier with/without compatible receiving capacity.
+   Receiving capacity includes destroyed placeholders with no paid service job;
+   it must never evict a living aircraft or a paid rebuild target.
+   Split/rebuild fleets after combat; same-battle transfer must still work.
+   Inspect that no CO_Sortie temporary ships/templates remain in campaign saves.
+   Retry settlement callbacks; stock and casualty totals must not change twice.
+
+5. Paid service and second sortie
+   Inspect quote against frozen design price × damage and build hours × damage.
+   Insufficient resources, departed carrier, changed quote and repeated clicks
+   must not charge incorrectly. Ordinary ship repair must not clear this debt.
+   Pay once; leave the shipyard, wait, return to the original yard, and verify
+   paused days earn no work. Inactivate shipyard or enter battle to pause it.
+   Same-day duplicate updates must not add hours twice.
+   Use the fleet action bar and switch between carriers without losing selection.
+   Multiple operational shipyards share maintenance capacity across paid carriers.
+   Test extra facilities, inactive facilities, industrial-only factories, multiple
+   carriers and partially completed aircraft; each aircraft receives at most 24 hours/day.
+   Load the existing 0.3.2 paid job: do not recharge or grant a duplicate same-day tick.
+   Complete service: survivor fuel returns to full, destroyed aircraft rebuild,
+   inventory mass updates once and a later battle permits another sortie.
+
+6. Save/load
+   Exercise both plain and compressed native saves, new campaigns, an old save
+   with no mod extension, switching campaigns and saving during a service job.
+   Compare inventory/design IDs, damage, fuel, paid resources, remaining hours,
+   last processed day and fixed carrier MC before/after restart.
+   Compare pre-0.4.0 aircraft cached mass against the recomputed hull/rack mass;
+   a deliberate physics correction is expected, a changed frozen equipment list is not.
+   Confirm main/mate legacy slot bindings and aircraft counts remain unchanged.
+   Old real ships must not receive aircraft for newly freed designer capacity.
+   Intentionally malformed extension in a disposable copy must fail closed and
+   must not erase a previous valid save. Verify file-write failure preserves it.
+   Saving during unsettled flight/payment must be rejected before native writes.
+   Test 2003 and standard starts. Test with the user's other enabled mods.
+
+7. Scope reminders
+   Dedicated attack/withdrawal AI, carrier combat-rating contributions,
+   aircraft refits and AI-faction deployment are unfinished. Do not mark
+   these successful merely because native controls work.
+   The service panel is a separate ledger, not a native damaged utility module.
+   Strict compilation and static/source/asset audits are separate evidence from
+   actual game execution. A previous version's successful UI check is not acceptance
+   of 0.4.0 hulls, new geometry, old-save cache migration or every boundary case.

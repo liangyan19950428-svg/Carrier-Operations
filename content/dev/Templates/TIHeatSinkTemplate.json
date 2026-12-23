@@ -1,0 +1,162 @@
+[
+  {
+    "dataName": "CO_FighterWaterHeatSink",
+    "displayName": "Aircraft Water Heat Sink",
+    "heatCapacity_GJ": 2.0,
+    "mass_tons": 5.0,
+    "requiredProjectName": "Project_Warships",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_WaterHeatSink",
+    "friendlyName": "Aircraft Water Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterPotassiumHeatSink",
+    "displayName": "Aircraft Potassium Heat Sink",
+    "heatCapacity_GJ": 2.2,
+    "mass_tons": 4.1,
+    "requiredProjectName": "Project_PotassiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_PotassiumHeatSink",
+    "friendlyName": "Aircraft Potassium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterSodiumHeatSink",
+    "displayName": "Aircraft Sodium Heat Sink",
+    "heatCapacity_GJ": 7.4,
+    "mass_tons": 4.6,
+    "requiredProjectName": "Project_SodiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_SodiumHeatSink",
+    "friendlyName": "Aircraft Sodium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterLithiumHeatSink",
+    "displayName": "Aircraft Lithium Heat Sink",
+    "heatCapacity_GJ": 10.5,
+    "mass_tons": 2.56,
+    "requiredProjectName": "Project_LithiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_LithiumHeatSink",
+    "friendlyName": "Aircraft Lithium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterMoltenSaltHeatSink",
+    "displayName": "Aircraft Molten Salt Heat Sink",
+    "heatCapacity_GJ": 18.0,
+    "mass_tons": 9.7,
+    "requiredProjectName": "Project_MoltenSaltHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.25,
+      "metals": 0.75
+    },
+    "iconResource": "shipbuildericons/ICO_MoltenSaltHeatSink",
+    "friendlyName": "Aircraft Molten Salt Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterExoticHeatSink",
+    "displayName": "Aircraft Exotic Heat Sink",
+    "heatCapacity_GJ": 36.0,
+    "mass_tons": 5.0,
+    "requiredProjectName": "Project_ExoticHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 0.95,
+      "exotics": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_ExoticHeatSink",
+    "friendlyName": "Aircraft Exotic Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavyWaterHeatSink",
+    "displayName": "Aircraft Heavy Water Heat Sink",
+    "heatCapacity_GJ": 4.0,
+    "mass_tons": 10.0,
+    "requiredProjectName": "Project_Warships",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "water": 1
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyWaterHeatSink",
+    "friendlyName": "Aircraft Heavy Water Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavyPotassiumHeatSink",
+    "displayName": "Aircraft Heavy Potassium Heat Sink",
+    "heatCapacity_GJ": 4.4,
+    "mass_tons": 8.2,
+    "requiredProjectName": "Project_PotassiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyPotassiumHeatSink",
+    "friendlyName": "Aircraft Heavy Potassium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavySodiumHeatSink",
+    "displayName": "Aircraft Heavy Sodium Heat Sink",
+    "heatCapacity_GJ": 14.8,
+    "mass_tons": 9.2,
+    "requiredProjectName": "Project_SodiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_HeavySodiumHeatSink",
+    "friendlyName": "Aircraft Heavy Sodium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavyLithiumHeatSink",
+    "displayName": "Aircraft Heavy Lithium Heat Sink",
+    "heatCapacity_GJ": 21.0,
+    "mass_tons": 5.12,
+    "requiredProjectName": "Project_LithiumHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 1
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyLithiumHeatSink",
+    "friendlyName": "Aircraft Heavy Lithium Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavyMoltenSaltHeatSink",
+    "displayName": "Aircraft Heavy Molten Salt Heat Sink",
+    "heatCapacity_GJ": 36.0,
+    "mass_tons": 19.4,
+    "requiredProjectName": "Project_MoltenSaltHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "volatiles": 0.25,
+      "metals": 0.75
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyMoltenSaltHeatSink",
+    "friendlyName": "Aircraft Heavy Molten Salt Heat Sink"
+  },
+  {
+    "dataName": "CO_FighterHeavyExoticHeatSink",
+    "displayName": "Aircraft Heavy Exotic Heat Sink",
+    "heatCapacity_GJ": 72.0,
+    "mass_tons": 10.0,
+    "requiredProjectName": "Project_ExoticHeatSink",
+    "crew": 0,
+    "weightedBuildMaterials": {
+      "metals": 0.95,
+      "exotics": 0.05
+    },
+    "iconResource": "shipbuildericons/ICO_HeavyExoticHeatSink",
+    "friendlyName": "Aircraft Heavy Exotic Heat Sink"
+  }
+]

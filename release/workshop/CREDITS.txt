@@ -1,0 +1,17 @@
+Carrier Operations / 航母与舰载机
+
+Terra Invicta is developed by Pavonis Interactive and published by Hooded Horse.
+Ship and habitat models referenced by the mod remain in the player's game installation. No base-game asset bundles or assemblies are redistributed in this package.
+
+The mod uses Unity Mod Manager and its Harmony runtime. The loader must be installed separately; loader or game binaries are not bundled here.
+Some original project icons, the six aviation facility layout sprites and the Workshop cover were created with AI assistance.
+
+游戏：Pavonis Interactive / Hooded Horse。
+模组引用本地原版船舰与设施模型，上传包不分发原版资源包或程序集。
+代码加载依赖单独安装的 Unity Mod Manager 及其 Harmony 运行时。
+部分项目图标、六款航空设施贴图与创意工坊封面使用 AI 辅助生成。
+
+Links / 参考链接
+https://wiki.hoodedhorse.com/Terra_Invicta/Mods
+https://wiki.hoodedhorse.com/Terra_Invicta/Modding
+https://github.com/newman55/unity-mod-manager

@@ -1,0 +1,89 @@
+Carrier aircraft designer integration - native UI slice
+======================================================
+
+Entry and editing
+  Fleets -> native Ship Designer -> hull dropdown:
+    "舰载机 T1..." / "Carrier aircraft T1..." through T4, grouped after ships.
+  Only researched CO hulls appear. noShipyardBuild remains true; the faction's
+  ordinary allowedShipHulls cache is not changed.
+  Selecting a tier opens its current standard in a new native draft. With no
+  published design, it opens an empty craft and defaults to SS_Interceptor.
+  Armor, utility, weapon, engine and propellant editing reuse the original UI.
+  Module catalog hiding uses the explicit aircraft allowlist, without the stock
+  exoFighterPart restriction; normal engine/power-plant compatibility still applies.
+  The native automatic strategic-ship designer is replaced for aircraft by
+  "装配基础方案" / "Load baseline". Configuration/aircraft-design-examples.config
+  supplies the recipe. Missing files, missing templates, locked parts, bad slot
+  assignments and invalid equipment combinations produce a visible native
+  notification with details in its tooltip, leaving the current draft unchanged.
+  A successful baseline loads an editable draft only; publication is a separate
+  explicit click. It grants no research, inventory, resources or free refits.
+  CO engine count controls are hidden/blocked while the first release supports
+  only the explicitly whitelisted single-engine variants.
+  Native 30 km/s strategic-range save warning is not applied to these aircraft.
+  The tank slot description reads AircraftPropulsion.TankMassTons(design).
+  All labels use the active Chinese or English style detected from native text.
+
+Publication and history
+  Native TIFactionState.SaveShipDesign and faction.shipDesigns remain the storage
+  route. Every published draft receives a unique dataName from native ResetDesigner.
+  refitIteration is a numeric monotonic per-faction/per-tier revision, starting at 1.
+  Names can be changed by the player; they do not identify the current standard.
+  Existing templates are never incremented through native refit-save logic.
+  Latest revision is current; older designs are flagged obsolete and retained.
+  The obsolete toggle cannot make multiple current standards for one tier.
+  CanDeleteDesign rejects CO designs, protecting manual and automatic cleanup.
+  Native TIFactionState load code re-registers every saved shipDesigns template;
+  current revision is derived from those saved fields, with no separate unsaved cache.
+
+  Publish checks: valid aircraft template, researched hull, unlocked parts, explicit
+  allowlist, valid raw slot entries, unique/category-correct slots, armor layer
+  limits, single-engine and power compatibility, and no collision with a globally
+  registered native design identity, including another faction's templates.
+  SaveShipDesignAction.Execute checks CO configurations before native
+  CacheTemplateValues can dereference raw entries. Opening a saved standard also
+  validates its source before ResetDesigner replaces the current draft.
+  AircraftDesignLibrary.Snapshot(faction, design) returns an immutable Core
+  DesignSnapshot with a compact explicit payload, avoiding recursive game-state
+  serialization. This is available for the future hangar binding.
+
+Shipyard separation
+  Construction manager's single faction.shipDesigns list read is filtered only
+  within that UI method by an anchored Harmony transpiler; unexpected IL fails
+  patch initialization instead of guessing.
+  CO preset/selected designs are removed from construction-manager selection.
+  AddShipToShipyardQueue separately rejects CO fighter hulls, covering non-UI calls.
+
+Verified native interfaces (installed Assembly-CSharp 1.0.53b)
+  FleetsScreenController.AllowedShipHulls / PopulateClassSelectionDropdown /
+  OnClassSelectionDropdownChanged / LoadExistingShipTemplate / ResetDesigner /
+  LoadShipTemplateIntoUI / FilterAvailableShipModules /
+  UpdateShipDesignDataPanelAndImage / UpdateModuleDataPanel / SaveDesign /
+  OnSaveDesignClicked / CanSaveCurrentDesign / UpdateConstructionManager.
+  TIFactionState.SaveShipDesign / AddShipToShipyardQueue / UnlockedShipPart.
+  TISpaceShipTemplate.CanDeleteDesign / ClearUnusedTemplates.
+  ToggleObsoleteShipDesignAction.Execute.
+
+  Native module entries and fire-mode entries are structs. Loading an old design
+  through LoadShipTemplateIntoUI copies their values into new lists and copies
+  armor values into the new draft; it does not edit the saved source design.
+  Temporary native refitting and paired-hangar loading exemptions are restored
+  in finally/finalizer paths, including when native UI loading throws.
+
+Scope and verification limits
+  Source compiles against the installed game with C#5 and warnings as errors.
+  Requires UnityEngine.UI.dll, UnityEngine.UIModule.dll, Unity.TextMeshPro.dll.
+  Main.Load must call AircraftBaselineDesigns.Initialize(configurationDirectory)
+  after loading settings. No hard-coded machine path is used at runtime.
+  tests/Designer/verify_native_contracts.py independently checks method signatures,
+  private reflection fields, save/cleanup behavior and the exact single IL anchor
+  against the installed game. All 32 checks passed on the installed assembly.
+  It does not execute the new mod assembly.
+  No installation, game process manipulation or real save modification was done.
+  This patch has not yet been visually exercised in a running game.
+  Unexpected native UI exceptions during loading are not a transactional restore
+  of the previous unsaved draft; the saved source template remains separate.
+  Publication currently saves blueprints only. It does not install new designs into
+  hangars, damage existing hangar modules, pay refit resources, launch aircraft or
+  resolve campaign inventory. The UI tooltip explicitly describes that behavior.
+  Do not label it as a fully playable carrier system or a verified save migration.

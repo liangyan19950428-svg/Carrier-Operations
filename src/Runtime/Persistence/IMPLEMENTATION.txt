@@ -1,0 +1,61 @@
+Same-save carrier inventory persistence
+
+Main.Load must call, before PatchAll:
+  CarrierSaveIntegration.Initialize(CarrierInventory.ExportJson,
+      CarrierInventory.ImportJson, CarrierInventory.Reset, CarrierInventory.Reconcile);
+
+The native 1.0.53b save format uses FullSerializer. The runtime appends exactly one
+root property, CarrierOperationsInventory, to its fsData SaveStructure object.
+Envelope schema 1 contains an inventory JSON object, not a separate file. Native
+plain-JSON and compressed GZip paths both pass through this hook.
+
+Native SaveAllGameStates opens its file before calling Serialize. Its Harmony
+prefix therefore exports, checks duplicate properties/non-finite values/size and
+parses the complete mod envelope before the original method can open the file.
+Blocked or invalid inventory returns false with the native saving-failed dialog.
+Native writing is redirected to a uniquely reserved file in the same absolute
+directory, retaining the original .json/.gz suffix. Only native success commits
+via File.Replace (existing target) or File.Move (new target). There is no fallback
+which deletes the old save. Failure preserves the old target and returns false.
+Only the exact owned temporary path can be cleaned up. If native plain-save code
+leaves an open stream after failure, cleanup is logged as incomplete and that
+temporary file may remain; it never replaces the old target.
+The requested path and notification preference are restored before returning.
+The save list is refreshed after commit, so its final state uses the original path.
+
+Loading:
+  ClearAllGameStates marks a transition without resetting retained inventory.
+  Both clear/load entry points discard stale runtime deployments and ECM bindings.
+  Deserialize captures the extension only inside LoadAllGameStates, so metadata
+  inspection or an unrelated deserialization cannot switch the active inventory.
+  Successful LoadAllGameStates imports after native gamestates assignment and
+  before PostGlobalGameStateCreateInit_2 and native ship/template initialization.
+  GameControl.Initialize is reached after PostGlobal/Canvas/Init4/Startup5. Its
+  prefix reconciles entity/design references, then marks the campaign ready.
+  Only a confirmed new campaign resets data. A successful old save with no
+  extension imports null. Explicit null, unknown schema, duplicate keys and
+  broken data are errors, not legacy saves.
+
+The inventory callbacks must validate a detached DTO completely before committing,
+and Reconcile must perform validation before any changes. A failed load/import/
+reconciliation blocks saving and campaign UI initialization, retains the previous
+or imported data, logs the cause and returns to the main menu with a failure dialog.
+IsInventoryLoaded is true after the early import. Cost/template hooks must use this
+gate so previous-campaign bindings cannot leak into native initialization.
+IsCampaignReady is stricter: player operations and combat must use this gate.
+Main.Active still governs whether the feature is enabled.
+
+An installed runtime with the mod disabled refuses to load a save containing its
+inventory instead of dropping that inventory. Completely uninstalling the runtime
+cannot preserve an extension the unmodified game does not know; retain modded saves.
+
+Verification:
+  tests/Persistence/compile.ps1 compiles all runtime code with C#5/warnaserror and
+  builds the 18 independent lifecycle/envelope/file-transaction tests as a library,
+  including rejection of empty native output before replacing an existing save. Application
+  control previously blocked new executables: these tests have NOT been executed,
+  nor invoked indirectly through a host process.
+  verify_native_contracts.py checks 13 native serializer/lifecycle contracts and
+  records the installed assembly hash, without executing the new assembly.
+  No game installation, actual game save, or player campaign was modified.
+  Native lifecycle/API inspection and compilation are not live Harmony/save tests.

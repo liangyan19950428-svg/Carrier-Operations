@@ -1,0 +1,155 @@
+Carrier Operations: paid aircraft service
+
+Integration
+- Native OperationCanvasController.UpdateOperationBar adds an Aircraft service
+  button to the fleet operation bar, only for an owned fleet with carrier stock.
+  It clones a native operation button, uses the original STO launch icon and
+  native hover description, and opens a fleet-wide quote/progress panel.
+- The native list manager counts and destroys extra transform children. A prefix
+  detaches our extra button before the native pool refresh; the postfix attaches
+  the same instance afterward. Changing fleet or hiding the bar closes the panel.
+  The cloned click event is replaced, including persistent listeners. The UI-only
+  IOperation is never registered or saved as a native fleet operation.
+- The quote lists aircraft count, frozen materials and remaining work. A
+  separate Pay and start action rechecks the ship, ownership, yard, inventory,
+  duplicate job and affordability. A changed quote needs another confirmation.
+- FleetAircraftService includes fleet membership and existing paid job IDs in
+  confirmation identity. One validated inventory transaction commits all unpaid
+  jobs after one aggregate compensated debit; ready carriers and paid jobs remain.
+- CarrierServiceStatus forecasts all active jobs at each relevant station using
+  per-aircraft caps and recomputed daily fair shares. Today is eligible only for
+  jobs whose lastProcessedDay is earlier; new jobs begin tomorrow. Paused work
+  has no promised finish date. Forecasts use detached data and never advance work.
+- Native fleet detail/list operation rows show date/paused status without adding
+  serialized operations. Native order text is preserved and font/wrapping restored.
+- Daily committed completions emit native reports grouped by current fleet,
+  using LogOurFleetRepaired preferences and SelectFleetNoCamera. Partial completion
+  is explicit. Removed jobs cannot trigger another report after reload; old saves
+  whose jobs already completed receive no retroactive report.
+- All native construction and repair/refit controls retain their own behavior.
+- No Main initialization call is required; PatchAll finds these patches.
+
+Economics and work
+- Repair materials = installed frozen aircraft construction resources multiplied
+  by remaining damage. A destroyed airframe has full damage and full cost.
+- Only the seven native space resources are accepted; no Boost substitution,
+  automatic resource grants, free rebuild, or blueprint upgrade.
+- Physical repair work = aircraft constructionHours * damage. Fuel/ammunition
+  service work is separate and is added to the same paid job's remaining hours.
+  Each completed, powered, operating
+  shipbuilding facility provides one independent maintenance workstation with
+  24 work-hours/day. Non-shipbuilding factories provide no workstation.
+- The entire station's budget is allocated once, in one ledger transaction,
+  across eligible paid carrier jobs using max-min fair shares. Short jobs return
+  surplus to larger jobs. Aircraft keep their stored order within each job; each
+  can receive at most 24 hours/day. Unused hours pass to the next aircraft that
+  day. Native build queues continue unchanged alongside the maintenance work.
+- The quote/progress panel shows station workstations, competing carriers,
+  current allocated work-hours/day and an estimated number of daily updates.
+  Estimates assume current allocation; facility/other-job changes affect them.
+- The paid start date gets no immediate work. Same-day/earlier-day callbacks
+  do not advance work. Missed or paused days never accumulate catch-up work.
+- Service requires docking at an active shipyard owned by the same faction,
+  using native AllowsShipConstruction and CompletedShipyards/active checks.
+  Transit, combat, loss of the yard, shutdown or leaving port pauses the job.
+  A paid job resumes at the original habId. Yard transfer/refunds/cancellation
+  and automatic AI purchases are not implemented in this slice.
+- Completion clears repairHours/damage/requiresRebuild, keeps the exact installed
+  aircraft snapshot, refills propellantFraction and ammunitionFraction to 1,
+  clears supply debt only after its work completes, removes the paid job, and
+  refreshes carrier mass/MC/propulsion.
+  Carrier deployment refuses outstanding paid service jobs.
+
+Finite carrier supply (0.5.0)
+- Carrier capacities start at 20/35/50 servicing cycles for light/fleet/capital
+  hulls. Legacy carriers initialize once; current reserve and issued-resource
+  debt persist. Initialization never removes old physical damage or paid jobs.
+- Only actually launched survivors with expended fuel/ammunition use a cycle,
+  with healthy aircraft first. Recovered survivors use the receiving carrier's
+  reserve. Operational hangar and surviving carrier checks are required.
+- Passive supply resets fuel/ammunition and their separate service debt only.
+  It never repairs physical damage, rebuilds a lost plane or changes its design.
+  Healthy resupplied aircraft can launch again; damaged aircraft still need a yard.
+- Costs use actual propellant spent and projectile rounds spent per weapon. The
+  native resource conversion and magazine materials apply, including any changed
+  faction propellant composition. Supplied resources become a reserve-restock
+  liability, instead of silently charging or fabricating campaign resources.
+- The fleet quote includes both aircraft work and reserve restock. All carriers
+  share one compensated payment and detached inventory commit. Reserve-only
+  purchases are allowed at an owned running yard, replenish immediately and do
+  not create empty repair jobs. Existing paid jobs cannot be paid a second time.
+- Reserves are abstract servicing cycles and a material debt; this preview does
+  not yet add a separate physical reserve-store mass to carrier displacement.
+
+Expedition supply visibility (2026-10-23 feedback)
+- CarrierSupplyStatus reads persisted remaining/capacity fields from the current
+  owned fleet's surviving, distinct carrier members. It creates only a detached
+  presentation snapshot. No yard eligibility, quote, transaction, initialization,
+  payment or reserve replenishment is performed while viewing the status.
+- Fleet detail and fleet-list native operation rows include the aggregate
+  "Aircraft supplies remaining/capacity cycles". During travel the same summary
+  is attached to the native transfer text instead, because the game hides the
+  normal operation row. The list's separate transit ticker is also patched so
+  its redraw cannot leave the summary missing until another fleet event.
+- One-second unscaled UI refresh updates counts even when campaign time is
+  paused. Existing repair/refuel/transfer text and date information are retained.
+  Native font and wrapping settings return when the extra status is absent.
+  A hidden sibling's last rendered text is never recaptured as a native prefix.
+- The fleet Aircraft service operation's native hover description includes up
+  to four individual carriers' current reserves and the total. Away from a yard,
+  opening its panel still displays the total and up to eight individual carriers,
+  with any omitted count disclosed. Each ship has its own stock; the fleet total
+  does not grant pooled reserve access or permit remote paid replenishment.
+- Zero reserves remain visible as 0/capacity. Unknown legacy supply schema is
+  reported as pending synchronization, not initialized or replaced by the UI.
+- tests/Maintenance/audit_supply_visibility.py passes 33 source/native contracts
+  and independent presentation scenarios. The strict C#5 warning-as-error build
+  passed. These checks do not execute the compiled mod. Live verification of text
+  fit at different display resolutions, travel/stationary switching, and updated
+  counts after combat remains required; no game or save was changed by the audit.
+
+Persistence and payment integrity
+- serviceJobs live in the same embedded inventory document as all aircraft,
+  including paid resources, work targets, original yard and last processed day.
+- No schema migration or new payment is required for a 0.3.2 paid job. Its existing
+  targets, price and lastProcessedDay carry forward. Loading on its last processed
+  day does not grant extra work at the new rate.
+- TransactionWithPayment validates the whole detached inventory candidate
+  before charging and commits after payment. Root's payment commit gate blocks
+  nested mutations and synchronous native save events during the payment window.
+- Native PayCost has no rollback. CompensatedPayment records only touched
+  resource balances and the full dedicated transaction-history label. If PayCost
+  or its resource-update event throws, those values are restored exactly before
+  the exception escapes; partially debited resources are not refunded twice.
+- Native event listeners may already have observed the attempted payment. Their
+  arbitrary side effects cannot be undone; no Boost launch events are permitted.
+- The daily adapter retains job/debt on error. It never grants aircraft as
+  recovery behavior. Cached mass/MC refresh failures are logged and require
+  investigation; the paid ledger remains authoritative.
+
+Validation scope
+- Entire runtime compiled with Windows .NET Framework C#5 and /warnaserror.
+- tests/Maintenance contains 32 compile-only C# test cases, including the existing
+  payment/ledger tests plus station fairness, per-aircraft caps, parallel work,
+  partial-day overflow, estimates and existing paid-job day-gate compatibility.
+- Tests compile to a DLL only. They have NOT executed: Windows application
+  control previously blocked newly generated executables, and it is not bypassed.
+- Native APIs were checked against installed Terra Invicta 1.0.53b decompilation.
+  The 12 read-only checks in tests/Maintenance/verify_native_contracts.py passed;
+  native-contract-results.json records the installed assembly hash.
+  No decompiled native source is included in this distributable directory.
+- audit_parallel_service.py passed 22 read-only source/native/save contracts and
+  independent scheduling-model checks. It does not execute the compiled mod.
+- The 0.5.0 finite-supply audit passed 25 source/native/save contracts and 500
+  independent randomized allocation/accounting cases. Latest real save files
+  were read and hash-checked only; no save was modified or run in the game.
+- User's 0.3.2 test confirmed paid service UI, away-from-yard rejection and the
+  block on redeployment before service. New fleet-bar UI and parallel daily work
+  received subsequent player confirmation in 0.3.4: designer and weapon placement
+  worked, and the paid service completed on July 23. Fleet batch/date/report UI
+  in 0.3.5 still requires live testing.
+- The read-only Destroysave02059_2045-7-15 audit found 8 active Spaceworks at hab
+  115088 and one already-paid 16-aircraft job on ship 147854, with 932.9120916
+  work-hours outstanding. Current stored-order scheduling forecasts 8 daily
+  updates, approximately 2045-07-23 if uninterrupted. It is not simply hours
+  divided by 192, because each remaining aircraft is capped at 24 hours/day.

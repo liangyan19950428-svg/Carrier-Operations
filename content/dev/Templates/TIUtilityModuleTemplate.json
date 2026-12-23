@@ -1,0 +1,305 @@
+[
+  {
+    "dataName": "CO_AviationCommandBridge",
+    "friendlyName": "Carrier Command Bridge",
+    "crew": 24,
+    "mass_tons": 150,
+    "grouping": 14,
+    "requiredProjectName": "CO_Project_AviationCommand",
+    "minConsTier": 2,
+    "powerRequirement_MW": 5,
+    "weightedBuildMaterials": {
+      "metals": 0.95,
+      "nobleMetals": 0.05
+    },
+    "specialModuleRules": [
+      "ReduceFleetMCConsumption"
+    ],
+    "specialModuleValue": 0.8,
+    "iconResource": "shipbuildericons/ICO_FlagBridge"
+  },
+  {
+    "dataName": "CO_FighterECM1",
+    "friendlyName": "Aircraft ECM Mk1",
+    "crew": 0,
+    "mass_tons": 2,
+    "grouping": 9,
+    "requiredProjectName": "Project_ECM1",
+    "minConsTier": 0,
+    "powerRequirement_MW": 2,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.4,
+      "nobleMetals": 0.4
+    },
+    "specialModuleRules": [
+      "ECM"
+    ],
+    "specialModuleValue": 0.2,
+    "iconResource": "shipbuildericons/ICO_ECM_A"
+  },
+  {
+    "dataName": "CO_FighterECM2",
+    "friendlyName": "Aircraft ECM Mk2",
+    "crew": 0,
+    "mass_tons": 2,
+    "grouping": 9,
+    "requiredProjectName": "Project_ECM2",
+    "minConsTier": 0,
+    "powerRequirement_MW": 3,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.4,
+      "nobleMetals": 0.4
+    },
+    "specialModuleRules": [
+      "ECM"
+    ],
+    "specialModuleValue": 0.4,
+    "iconResource": "shipbuildericons/ICO_ECM_B"
+  },
+  {
+    "dataName": "CO_FighterECM3",
+    "friendlyName": "Aircraft ECM Mk3",
+    "crew": 0,
+    "mass_tons": 2,
+    "grouping": 9,
+    "requiredProjectName": "Project_ECM3",
+    "minConsTier": 0,
+    "powerRequirement_MW": 4,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.4,
+      "nobleMetals": 0.4
+    },
+    "specialModuleRules": [
+      "ECM"
+    ],
+    "specialModuleValue": 0.6,
+    "iconResource": "shipbuildericons/ICO_ECM_C"
+  },
+  {
+    "dataName": "CO_FighterTargeting1",
+    "friendlyName": "Aircraft Targeting Computer Mk1",
+    "crew": 0,
+    "mass_tons": 1,
+    "grouping": 10,
+    "requiredProjectName": "Project_TargetingComputer1",
+    "minConsTier": 0,
+    "powerRequirement_MW": 1,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.6,
+      "nobleMetals": 0.3
+    },
+    "specialModuleRules": [
+      "TargetingComputer"
+    ],
+    "specialModuleValue": 0.1,
+    "iconResource": "shipbuildericons/ICO_TargetingComputer1"
+  },
+  {
+    "dataName": "CO_FighterTargeting2",
+    "friendlyName": "Aircraft Targeting Computer Mk2",
+    "crew": 0,
+    "mass_tons": 1,
+    "grouping": 10,
+    "requiredProjectName": "Project_TargetingComputer2",
+    "minConsTier": 0,
+    "powerRequirement_MW": 1,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.6,
+      "nobleMetals": 0.3
+    },
+    "specialModuleRules": [
+      "TargetingComputer"
+    ],
+    "specialModuleValue": 0.3,
+    "iconResource": "shipbuildericons/ICO_TargetingComputer2"
+  },
+  {
+    "dataName": "CO_FighterTargeting3",
+    "friendlyName": "Aircraft Targeting Computer Mk3",
+    "crew": 0,
+    "mass_tons": 1,
+    "grouping": 10,
+    "requiredProjectName": "Project_TargetingComputer3",
+    "minConsTier": 0,
+    "powerRequirement_MW": 1,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.6,
+      "nobleMetals": 0.3
+    },
+    "specialModuleRules": [
+      "TargetingComputer"
+    ],
+    "specialModuleValue": 0.5,
+    "iconResource": "shipbuildericons/ICO_TargetingComputer3"
+  },
+  {
+    "dataName": "CO_HangarT1",
+    "friendlyName": "Temporary Flight Deck",
+    "crew": 12,
+    "mass_tons": 200,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT1",
+    "minConsTier": 1,
+    "powerRequirement_MW": 2,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_MarineAssaultUnit"
+  },
+  {
+    "dataName": "CO_HangarServiceT1",
+    "friendlyName": "Temporary Flight Deck Retired Service Bay",
+    "crew": 0,
+    "mass_tons": 0,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT1",
+    "minConsTier": 1,
+    "powerRequirement_MW": 0,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_RepairBay"
+  },
+  {
+    "dataName": "CO_HangarT2",
+    "friendlyName": "Standard Aviation Hangar",
+    "crew": 12,
+    "mass_tons": 200,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT2",
+    "minConsTier": 1,
+    "powerRequirement_MW": 2,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_MarineAssaultUnit"
+  },
+  {
+    "dataName": "CO_HangarServiceT2",
+    "friendlyName": "Standard Aviation Hangar Retired Service Bay",
+    "crew": 0,
+    "mass_tons": 0,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT2",
+    "minConsTier": 1,
+    "powerRequirement_MW": 0,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_RepairBay"
+  },
+  {
+    "dataName": "CO_HangarT3",
+    "friendlyName": "Integrated Support Hangar",
+    "crew": 12,
+    "mass_tons": 200,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT3",
+    "minConsTier": 1,
+    "powerRequirement_MW": 2,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_MarineAssaultUnit"
+  },
+  {
+    "dataName": "CO_HangarServiceT3",
+    "friendlyName": "Integrated Support Hangar Retired Service Bay",
+    "crew": 0,
+    "mass_tons": 0,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT3",
+    "minConsTier": 1,
+    "powerRequirement_MW": 0,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_RepairBay"
+  },
+  {
+    "dataName": "CO_HangarT4",
+    "friendlyName": "Automated Aviation Hangar",
+    "crew": 12,
+    "mass_tons": 200,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT4",
+    "minConsTier": 1,
+    "powerRequirement_MW": 2,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_MarineAssaultUnit"
+  },
+  {
+    "dataName": "CO_HangarServiceT4",
+    "friendlyName": "Automated Aviation Hangar Retired Service Bay",
+    "crew": 0,
+    "mass_tons": 0,
+    "grouping": -1,
+    "requiredProjectName": "CO_Project_FighterT4",
+    "minConsTier": 1,
+    "powerRequirement_MW": 0,
+    "noCombatRepair": true,
+    "weightedBuildMaterials": {
+      "volatiles": 0.1,
+      "metals": 0.7,
+      "nobleMetals": 0.2
+    },
+    "specialModuleRules": [],
+    "iconResource": "shipbuildericons/ICO_RepairBay"
+  },
+  {
+    "dataName": "CO_FighterECMProtectorate",
+    "friendlyName": "Aircraft Shield ECM",
+    "crew": 0,
+    "mass_tons": 2,
+    "grouping": 9,
+    "requiredProjectName": "CO_Project_ShieldOfRestraint",
+    "minConsTier": 0,
+    "powerRequirement_MW": 3,
+    "weightedBuildMaterials": {
+      "volatiles": 0.2,
+      "metals": 0.4,
+      "nobleMetals": 0.4
+    },
+    "specialModuleRules": [
+      "ECM"
+    ],
+    "specialModuleValue": 0.5,
+    "iconResource": "shipbuildericons/ICO_ECM_B"
+  }
+]

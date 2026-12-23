@@ -1,0 +1,50 @@
+CO schematic white rectangle repair — 2026-10-21
+
+Observed evidence
+- User screenshot shows a white rectangle over the otherwise valid ship overview.
+- Current Player.log contains missing ui_spacecombat/OBJ_battle_hydra_MS_mini_
+  DeLavalx1..6_A, Pulsex1_A, spike_ON_A and earth_JET_mini_DeLavalx1_A/Pulsex1_A.
+- Native SetDriveImage(TISpaceShipTemplate,Image) always requests the drive layer.
+  Unlike its state overload, it does not suppress this layer for simple hulls.
+- CO_Supercarrier correctly remains a human hull, so native human component
+  layers are requested even though its art is the original alien mothership.
+- AssetLoader caches/assigns the missing null Sprite. A still-visible Unity UI
+  Image displays a white rectangle. This is a missing 2D overlay, not a bad 3D drive.
+
+Verified existing artwork
+- The actual installed ui_spacecombat bundle contains both original silhouettes
+  and their head/mid/tail A/B/C Sprites. Mini layers are 512x128; full ship art is
+  1024x512. Neither mothership nor fighter has human drive/radiator overlay assets.
+- Keep these original art layers and native armor/damage indicators unchanged.
+  No replacement artwork is generated, copied into the mod, or redistributed.
+
+Implementation scope
+- ShipSchematicPatches.cs gates on exactly CO_Supercarrier and CO_FighterT1..T4,
+  plus their original model and combatUI paths and Main.Active.
+- Suppress the missing overlay at the shared template/state image entry points,
+  including direct radiator extend/retract event routes. Hide the overlay GameObject
+  because some callers subsequently set Image.enabled=true.
+- Remember only affected Images in a weak table; when a UI object is reused for a
+  normal ship, restore its former activeSelf before native rendering continues.
+- Fleet detail loads full-size layers directly. A thread-local scope around
+  UpdateIndividualDataScreen identifies only that CO ship's two overlay Images;
+  the assignment prefix skips only these two. A Harmony finalizer restores the
+  exact prior scope on normal return, nested calls and exceptions.
+- The same scoped behavior covers combat SetSelectedShipPanel and its nested
+  SetSelectedShipRadiators update, including standalone radiator events. Native
+  combat code explicitly reactivates overlays after assignment; its finalizer
+  hides those same two Images again before returning/restoring the outer scope.
+- No broad missing-asset filtering, fabricated resource paths, alien/simpleHull
+  changes, drive statistics changes or weapon-slot changes.
+- Independent drive/radiator art damage overlays are unavailable on the reused
+  silhouettes; module data, damage grid, hull damage images and real systems remain.
+
+Validation
+- audit_schematic_contracts.py checks native overload signatures, direct large-image
+  call sites, Image assignment behavior and original resource manifest entries.
+- All 21 static checks pass. The first audit correctly detected two additional
+  combat callers; they were inspected and covered before the final passing run.
+- Actual bundle Sprite objects were additionally inspected read-only with UnityPy.
+- New DLL was not loaded and the game was not launched for this repair. Parent
+  owns compilation and installation. User must verify design UI, switching from
+  CO back to ordinary hulls, ship detail and combat before live acceptance.

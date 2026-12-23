@@ -1,0 +1,41 @@
+[
+  {
+    "dataName": "CO_StarlightCustodians",
+    "friendlyName": "Starlight Custodians",
+    "illustrationResource": "illustrations/Event_DebrisDuty",
+    "requiresAliens": false,
+    "logPublicity": "target",
+    "alertPublicity": "target",
+    "repeatable": "OncePerCampaign",
+    "numOptions": 1,
+    "forceEvent": false,
+    "reqEventUnlock": true,
+    "baseWeight": 0,
+    "altBaseWeight": {},
+    "targetType": "faction",
+    "hitAllQualifyingTargets": false,
+    "firstTargetNotificationOnly": false,
+    "global_cooldown_months": 0,
+    "target_cooldown_months": 0,
+    "targetConditions": [],
+    "targetWeightModifiers": [],
+    "sameSecondaryForAllTargets": false,
+    "secondaryStateConditions": [],
+    "secondaryWeightModifiers": [
+      {},
+      {},
+      {}
+    ],
+    "eventOptions": [
+      {
+        "baseAIPreference": 1,
+        "outcomes": [
+          {
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "monthlyWeightDelta": 0
+  }
+]
